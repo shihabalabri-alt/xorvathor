@@ -15932,3 +15932,47 @@ window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:
 </script>
 </body>
 </html>
+
+<script src="https://google.com" async defer></script>
+
+<!-- Floating Google Sign-In Box (Top Right) -->
+<div id="google-auth-box" style="position: fixed; top: 16px; right: 16px; z-index: 9999; background: #18181b; padding: 8px 12px; border-radius: 10px; border: 1px solid #3f3f46; display: flex; align-items: center; gap: 10px; color: white; font-family: sans-serif; font-size: 14px;">
+  <div id="g_id_onload"
+       data-client_id="https://googleusercontent.com"
+       data-callback="handleGoogleSignIn"
+       data-auto_prompt="false">
+  </div>
+  <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-size="medium"></div>
+  <div id="user-profile" style="display: none; align-items: center; gap: 8px;">
+    <img id="user-pic" src="" alt="Profile" style="width: 28px; height: 28px; border-radius: 50%;" />
+    <span id="user-name"></span>
+    <button onclick="signOutGoogle()" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12px;">Sign out</button>
+  </div>
+</div>
+
+<script>
+  function handleGoogleSignIn(response) {
+    const payload = JSON.parse(atob(response.credential.split('.')[1]));
+    localStorage.setItem('tesserra_user', JSON.stringify(payload));
+    showUser(payload);
+  }
+
+  function showUser(user) {
+    document.querySelector('.g_id_signin').style.display = 'none';
+    const profile = document.getElementById('user-profile');
+    profile.style.display = 'flex';
+    document.getElementById('user-pic').src = user.picture;
+    document.getElementById('user-name').textContent = user.given_name || user.name;
+  }
+
+  function signOutGoogle() {
+    localStorage.removeItem('tesserra_user');
+    document.getElementById('user-profile').style.display = 'none';
+    document.querySelector('.g_id_signin').style.display = 'block';
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('tesserra_user');
+    if (saved) showUser(JSON.parse(saved));
+  });
+</script>
