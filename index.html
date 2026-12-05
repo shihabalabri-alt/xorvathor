@@ -1071,6 +1071,21 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .prMax{border-color:rgba(127,165,255,.55);box-shadow:0 0 0 1px rgba(127,165,255,.25),0 18px 50px rgba(80,120,255,.12)}
 .prBadgeMax{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;color:#0b0d1c!important}
 .prMaxBtn{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;border-color:transparent!important;color:#0b0d1c!important}
+.prMineBox{border:1px solid rgba(255,178,122,.35);background:rgba(255,154,82,.07);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:15px;color:var(--ink)}
+.prMineBox[hidden]{display:none}
+.prBuy.prMine{opacity:.75;pointer-events:none}
+.tsPlanBadge{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:rgba(255,236,214,.08);color:#b9ab9b;flex:none}
+.tsPB-pro{background:linear-gradient(135deg,#ff9a52,#ff7a3d);color:#1c0d03}
+.tsPB-max{background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+.tsPB-trial{background:rgba(88,214,180,.16);color:#58d6b4}
+#navList a.nav.tsNavLock{opacity:.55}
+#navList a.nav.tsNavLock .tick{display:none}
+#navList a.nav.tsNavLock::after{content:"🔒";font-size:11px;margin-left:auto}
+.page.tsLocked>*:not(.tsLockBox){filter:blur(7px);opacity:.35;pointer-events:none;user-select:none}
+.tsLockBox{position:sticky;top:12px;z-index:5;max-width:560px;margin:24px auto 28px;padding:26px 24px;border-radius:20px;background:#0e0b10;border:1px solid rgba(255,178,122,.35);box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center;font-family:Inter,system-ui,sans-serif}
+.tsLockBox .tsH2{font-size:24px}
+.tsLockBox .tsRow a{text-decoration:none}
+.tsLockIc{font-size:34px;margin-bottom:6px}
 .prThanks{border:1px solid rgba(88,214,180,.45);background:rgba(88,214,180,.08);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px}
 .prThanks[hidden]{display:none}
 .prFaq details{border-bottom:1px solid var(--line);padding:12px 2px}
@@ -16033,7 +16048,7 @@ function gLoad(){return new Promise(res=>{if(GG){res(GG);return}gWait.push(res);
 /* Google's token is base64url and UTF-8: read it so names in every language (Arabic too) come through */
 function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),x=atob(b+'==='.slice((b.length+3)%4)),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
 function onGoogle(r){let p;try{p=jwt(r.credential)}catch(e){if(gMsg)gMsg.textContent=tr('Google sign-in did not work. Please try again.');return}
- save({via:'google',id:p.sub,name:p.given_name||p.name||'',pic:p.picture||'',email:p.email||'',av:prof&&prof.av||0});done(gAfter)}
+ save({via:'google',id:p.sub,name:p.given_name||p.name||'',pic:p.picture||'',email:p.email||'',av:prof&&prof.av||0});done(gAfter);sbGoogle(r.credential)}
 /* v45: our own Google button, in the site's colours. Google's own button lies on top of it, invisible: a click on it is
    Google's sign-in (the one Google allows for this site), and the answer comes to onGoogle like before. */
 const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -16062,7 +16077,7 @@ function sbErr(e){const m=String(e&&e.message||e||'');
  if(/fetch|network/i.test(m))return 'No connection. Check your internet and try again.';
  return m||'Something went wrong. Please try again.'}
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-function fromUser(u){const md=u&&u.user_metadata||{};save({via:'email',id:u.id,name:md.name||String(u.email||'').split('@')[0],email:u.email||'',av:prof&&prof.av||0})}
+function fromUser(u){const md=u&&u.user_metadata||{};save({via:'email',id:u.id,name:md.name||String(u.email||'').split('@')[0],email:u.email||'',since:u.created_at||'',av:prof&&prof.av||0});loadPlan()}
 /* the card and its parts */
 function card0(){signBox.textContent='';signBox.hidden=false;const card=el('div','tsSignCard');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
  const x=btn('tsX','×',()=>{signBox.hidden=true});x.setAttribute('aria-label','Close');card.appendChild(x);
@@ -16174,9 +16189,9 @@ function newPass(after,user){const card=card0();
   catch(err){busy(go,false,GO);msg.textContent=tr(sbErr(err))}});
  onEnter([p1,p2],go);card.appendChild(go);const msg=msgEl(card);
  setTimeout(()=>p1.focus(),60)}
-function save(p){prof=Object.assign({t:Date.now()},p);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}syncNav();chip()}
+function save(p){prof=Object.assign({t:Date.now()},p);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}syncNav();chip();try{planUI()}catch(e){}}
 function done(after){signBox.hidden=true;enter(after)}
-function signOut(){try{if(GG&&prof&&prof.via==='google')GG.disableAutoSelect()}catch(e){}try{if(prof&&prof.via==='email'){if(SBc)SBc.auth.signOut().catch(()=>{});localStorage.removeItem('tesserra-auth')}}catch(e){}prof=null;try{localStorage.removeItem(KEY);localStorage.removeItem('tesserra_user')}catch(e){}chip();show()}
+function signOut(){try{if(GG&&prof&&prof.via==='google')GG.disableAutoSelect()}catch(e){}try{if(prof&&(prof.via==='email'||prof.via==='google')){if(SBc)SBc.auth.signOut().catch(()=>{});localStorage.removeItem('tesserra-auth')}}catch(e){}prof=null;try{localStorage.removeItem(KEY);localStorage.removeItem('tesserra_user')}catch(e){}chip();show()}
 
 /* ---------------- in and out ---------------- */
 function enter(go){if(!prof){signIn(go,'up');return}hide();if(go==='kiln'){setTimeout(()=>{try{window.LAB_AI&&LAB_AI.open()}catch(e){}},120)}else if(go)location.hash=go}
@@ -16192,6 +16207,44 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFr
 /* automated test browsers go straight in, unless a test asks for the front page */
 let skip=false;try{skip=navigator.webdriver&&localStorage.getItem('tesserra-show')!=='1'}catch(e){}
 chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
+/* v46: plans. The server (Supabase table subscriptions, written only by the Stripe webhook) says free, pro or max.
+   A new account has 7 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
+   4D Craft and the W-Scanner game; the rest shows a lock and the way to Pro. */
+const DAY=864e5,TRIAL_DAYS=7;
+const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world']);
+function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
+async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
+ if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
+async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')){const c=await sb();if(c){const{data:se}=await c.auth.getSession();const ses=se&&se.session;
+  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end').maybeSingle();
+   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||''})}}}}catch(e){}planUI()}
+function planOf(){if(!prof)return'none';if(prof.plan==='pro'||prof.plan==='max')return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
+function trialEnd(){const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
+window.TESSERRA_PLAN=()=>planOf();
+function planUI(){const pl=planOf();H.dataset.plan=pl;
+ /* the pricing page: the plan you have, and how long the trial still runs */
+ D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Go Pro'))});
+ let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
+ if(sec&&!box){box=el('div','prMineBox');box.id='prMineBox';const pl0=sec.querySelector('.prPlans');sec.insertBefore(box,pl0)}
+ if(box){const left=Math.max(0,Math.ceil((trialEnd()-Date.now())/DAY));
+  box.textContent=pl==='max'?tr('You have Tesserra Max. Thank you!'):pl==='pro'?tr('You have Tesserra Pro. Thank you!'):pl==='trial'?tr('Your free trial: ')+left+' '+tr(left===1?'day left. Everything is open.':'days left. Everything is open.'):pl==='free'?tr('Your free trial has ended. Go Pro or Max to open everything again.'):'';box.hidden=!box.textContent}
+ /* the badge by your name in the menu */
+ const me=D.querySelector('#tsChip .tsChipMe');if(me){let bd=me.querySelector('.tsPlanBadge');if(!bd){bd=el('span','tsPlanBadge');me.appendChild(bd)}
+  bd.textContent=pl==='max'?'MAX':pl==='pro'?'PRO':pl==='trial'?tr('TRIAL'):'FREE';bd.className='tsPlanBadge tsPB-'+pl}
+ /* locks in the menu */
+ D.querySelectorAll('#navList a.nav').forEach(a=>a.classList.toggle('tsNavLock',pl==='free'&&LOCK.has(a.dataset.id)));
+ gate()}
+function gate(){const id=location.hash.replace('#','');D.querySelectorAll('.tsLockBox').forEach(x=>x.remove());D.querySelectorAll('.page.tsLocked').forEach(x=>x.classList.remove('tsLocked'));
+ if(planOf()!=='free'||!LOCK.has(id))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
+ const b=el('div','tsLockBox');b.appendChild(el('div','tsLockIc','🔒'));b.appendChild(el('h2','tsH2','This is part of Tesserra Pro'));
+ b.appendChild(el('p','tsP','Your 7-day free trial has ended. Go Pro to open all 16 lessons, every 4D game, the exercises and the final quiz, and Kiln Pro.'));
+ const r=el('div','tsRow');const go=el('a','tsBtn tsPri tsBig','See Pro and Max');go.href='#pricing';r.appendChild(go);const bk=el('a','tsBtn tsGhost tsBig','Lessons 1 to 4');bk.href='#lesson-1';r.appendChild(bk);b.appendChild(r);
+ sec.insertBefore(b,sec.firstChild)}
+addEventListener('hashchange',()=>setTimeout(gate,0));
+planUI();loadPlan();
+/* back from Stripe: the webhook may need a few seconds, so ask again for a little while */
+try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new URLSearchParams(location.search).get('paid');const again=()=>{loadPlan().then(()=>{if(planOf()!==want&&++n<12)setTimeout(again,3000)})};setTimeout(again,1500)}}catch(e){}
+
 /* v44: Go Pro and Go Max open Stripe with the explorer's email filled in, and their account id to match the payment to them */
 (function(){const bs=[...D.querySelectorAll('.prBuy')];bs.forEach(b=>{b.dataset.base=b.getAttribute('href')});
  const set=b=>{let u=b.dataset.base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
