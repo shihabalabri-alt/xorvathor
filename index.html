@@ -1021,6 +1021,11 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .tsGoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px;padding:11px 16px;background:#1a1512;color:#ebdfd0;border-color:rgba(255,236,214,.18);font-weight:500}
 .tsGoogle:hover{background:#231c17;border-color:rgba(255,178,122,.45);transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .tsGoogle svg{flex:none}
+.tsGWrapX{position:relative;margin:4px 0 2px}
+.tsGWrapX .tsGoogle{margin:0}
+.tsGOver{position:absolute;inset:0;opacity:.01;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.tsGOver>div,.tsGOver iframe{transform:scale(1.25);transform-origin:center}
+.tsGWrapX:hover .tsGoogle{background:#231c17;border-color:rgba(255,178,122,.45);transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
 /* v42: email and password */
 .tsBlue{background:#2f6fed;color:#fff;border-color:#2f6fed}
 .tsBlue:hover{background:#2560da;transform:translateY(-1px);box-shadow:0 6px 24px rgba(47,111,237,.35)}
@@ -16029,17 +16034,12 @@ function gLoad(){return new Promise(res=>{if(GG){res(GG);return}gWait.push(res);
 function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),x=atob(b+'==='.slice((b.length+3)%4)),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
 function onGoogle(r){let p;try{p=jwt(r.credential)}catch(e){if(gMsg)gMsg.textContent=tr('Google sign-in did not work. Please try again.');return}
  save({via:'google',id:p.sub,name:p.given_name||p.name||'',pic:p.picture||'',email:p.email||'',av:prof&&prof.av||0});done(gAfter)}
-/* v43: our own Google button, in the site's colours. It opens Google's sign-in window (the OAuth token client)
-   and reads the name, email and picture from Google's userinfo. */
+/* v45: our own Google button, in the site's colours. Google's own button lies on top of it, invisible: a click on it is
+   Google's sign-in (the one Google allows for this site), and the answer comes to onGoogle like before. */
 const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-function gClick(after){gAfter=after;const m=gMsg,bad=()=>{if(m)m.textContent=tr('Google sign-in did not work. Please try again.')};if(m)m.textContent='';
- let oa=null;try{oa=window.google&&google.accounts&&google.accounts.oauth2}catch(e){}
- if(!oa){if(m)m.textContent=tr('Google is still loading. Try again in a moment.');gLoad();return}
- try{oa.initTokenClient({client_id:GID,scope:'openid email profile',
-   callback:async r=>{if(!r||!r.access_token){bad();return}
-    try{const u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(x=>{if(!x.ok)throw 0;return x.json()});
-     save({via:'google',id:u.sub,name:u.given_name||u.name||'',pic:u.picture||'',email:u.email||'',av:prof&&prof.av||0});done(gAfter)}catch(e){bad()}},
-   error_callback:e=>{if(!e||e.type!=='popup_closed')bad()}}).requestAccessToken()}catch(e){bad()}}
+function gClick(after){gAfter=after;const m=gMsg;if(m)m.textContent='';
+ if(!GG){if(m)m.textContent=tr('Google is still loading. Try again in a moment.');gLoad();return}
+ try{GG.prompt(n=>{try{if(n&&(n.isNotDisplayed&&n.isNotDisplayed()||n.isSkippedMoment&&n.isSkippedMoment())&&m)m.textContent=tr('Press the Google button again.')}catch(e){}})}catch(e){}}
 
 /* v42: email and password accounts with Supabase Auth.
    Sign up: name, email, password -> a code is sent to the email -> the code confirms the account.
@@ -16078,7 +16078,8 @@ function linkRow(card,txt,fn,cls){const r=el('div',cls||'tsCenterRow');const b=b
 function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=after;const up=mode==='up';const card=card0();
  card.appendChild(el('h2','tsH2',up?'Create your Tesserra account':'Welcome back'));
  card.appendChild(el('p','tsP',up?'Sign up with Google, or with your email and a password.':'Sign in with Google, or with your email and password.'));
- const gbn=btn('tsBtn tsGoogle',up?'Sign up with Google':'Sign in with Google',()=>gClick(after));gbn.insertAdjacentHTML('afterbegin',GLOGO);card.appendChild(gbn);
+ const gwr=el('div','tsGWrapX'),gbn=btn('tsBtn tsGoogle',up?'Sign up with Google':'Sign in with Google',()=>gClick(after));gbn.insertAdjacentHTML('afterbegin',GLOGO);gwr.appendChild(gbn);
+ const gov=el('div','tsGOver');gov.setAttribute('aria-hidden','true');gwr.appendChild(gov);card.appendChild(gwr);
  card.appendChild(el('div','tsOr','or'));
  const nm=up?field(card,'Your name','text','name','For example: Star Rider'):null;if(nm)nm.maxLength=30;
  const em=field(card,'Email','email','email','you@example.com');
@@ -16115,7 +16116,7 @@ function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=afte
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')gg.click()});gs.appendChild(gg);
  gs.appendChild(el('p','tsNote','A guest profile stays on this device only.'));
  card.appendChild(el('p','tsNote','Your password is kept safe and never shown to anyone.'));
- gLoad();
+ gLoad().then(g=>{if(!g||!gov.isConnected)return;try{g.renderButton(gov,{type:'standard',theme:'filled_black',size:'large',shape:'pill',text:up?'signup_with':'signin_with',locale:(H.lang||'en'),width:Math.max(200,Math.min(400,gwr.clientWidth||320))})}catch(e){}});
  sb();setTimeout(()=>{try{(nm||em).focus()}catch(e){}},60)}
 
 /* the code from the email: type 'signup' (confirm a new account) or 'recovery' (a forgotten password) */
