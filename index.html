@@ -1017,6 +1017,18 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .tsGuest:hover{color:#b9ab9b}
 .tsGuestBox[hidden]{display:none}
 .tsPic{border-radius:50%;object-fit:cover;flex:none}
+/* v42: email and password */
+.tsBlue{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.tsBlue:hover{background:#2560da;transform:translateY(-1px);box-shadow:0 6px 24px rgba(47,111,237,.35)}
+.tsBtn:disabled{opacity:.6;cursor:default;transform:none!important;box-shadow:none!important}
+.tsLinkBtn{background:none;border:0;color:#ffb27a;font:inherit;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px}
+.tsLinkBtn:hover{text-decoration:underline}
+.tsLinkBtn:disabled{color:#7d7064;cursor:default;text-decoration:none}
+.tsFgRow{display:flex;justify-content:flex-end;margin-top:6px}
+.tsCenterRow{display:flex;justify-content:center;margin-top:10px}
+.tsCode{text-align:center;font-size:26px!important;letter-spacing:.35em;font-family:'JetBrains Mono',monospace;padding:12px!important}
+.tsDoneMark{width:56px;height:56px;margin:4px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#58d6b4;background:rgba(88,214,180,.12);border:1px solid rgba(88,214,180,.4)}
+.tsSignCard .tsInput+.tsLbl{margin-top:12px}
 .tsMsg{min-height:0;margin:8px 0 0;font-size:13px;color:#ffb27a}
 .tsMsg:empty{display:none}
 .tsOr{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:12px;color:#7d7064;text-transform:uppercase;letter-spacing:.16em}
@@ -15926,7 +15938,7 @@ function syncNav(){if(!O)return;navSign.hidden=!!prof;navUp.hidden=!!prof;navEnt
 /* the explorer's picture: the Google photo, or the 4D picture they picked */
 function meIcon(size){const svg=()=>{const s=el('span');s.style.display='inline-flex';s.innerHTML=avSvg(prof&&prof.av||0,size);return s};
  if(prof&&prof.pic){const i=el('img','tsPic');i.src=prof.pic;i.width=i.height=size;i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.replaceWith(svg());return i}return svg()}
-function showName(n){if(!prof)return;if(prof.via==='local'||prof.via==='google'){n.textContent=prof.name||tr('Explorer');return}n.textContent=tr('Explorer');
+function showName(n){if(!prof)return;if(prof.via==='local'||prof.via==='google'||prof.via==='email'){n.textContent=prof.name||tr('Explorer');return}n.textContent=tr('Explorer');
  claudeMe().then(m=>{if(m&&m.name)n.textContent=m.name})}
 
 /* ---------------- the stars ---------------- */
@@ -15993,15 +16005,67 @@ function gLoad(){return new Promise(res=>{if(GG){res(GG);return}gWait.push(res);
 function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),x=atob(b+'==='.slice((b.length+3)%4)),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
 function onGoogle(r){let p;try{p=jwt(r.credential)}catch(e){if(gMsg)gMsg.textContent=tr('Google sign-in did not work. Please try again.');return}
  save({via:'google',id:p.sub,name:p.given_name||p.name||'',pic:p.picture||'',email:p.email||'',av:prof&&prof.av||0});done(gAfter)}
-/* mode 'up' (Sign up) or 'in' (Sign in) */
-function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=after;signBox.textContent='';signBox.hidden=false;const card=el('div','tsSignCard');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
- const up=mode==='up';
+/* v42: email and password accounts with Supabase Auth.
+   Sign up: name, email, password -> a code is sent to the email -> the code confirms the account.
+   Sign in: email and password. Forgot password: a code by email -> Create a new password -> the blue Confirm button.
+   SB_URL and SB_KEY are the project's address and its public (anon) key: safe to be in the page. */
+const SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
+let SBc=null,SBp=null;
+function sb(){if(SBc)return Promise.resolve(SBc);if(!SB_URL||!SB_KEY||SB_URL.indexOf('__')===0)return Promise.resolve(null);if(SBp)return SBp;
+ SBp=new Promise(res=>{const s=D.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.async=true;
+  s.onload=()=>{try{SBc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'tesserra-auth',detectSessionInUrl:false}})}catch(e){SBc=null}SBp=null;res(SBc)};
+  s.onerror=()=>{s.remove();SBp=null;res(null)};D.head.appendChild(s)});return SBp}
+function sbErr(e){const m=String(e&&e.message||e||'');
+ if(/invalid login/i.test(m))return 'The email or the password is wrong.';
+ if(/not confirmed/i.test(m))return 'NOTCONF';
+ if(/already registered|already exists/i.test(m))return 'This email already has an account. Sign in instead.';
+ if(/expired|invalid.*(otp|token|code)|(otp|token).*(expired|invalid)/i.test(m))return 'That code is wrong or too old. Check it, or send a new one.';
+ if(/rate limit|too many|security purposes|after \d+ seconds/i.test(m))return 'Too many tries. Wait a minute, then try again.';
+ if(/should be different/i.test(m))return 'The new password must be different from the old one.';
+ if(/password should|weak|at least/i.test(m))return 'Choose a stronger password: at least 8 characters.';
+ if(/fetch|network/i.test(m))return 'No connection. Check your internet and try again.';
+ return m||'Something went wrong. Please try again.'}
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function fromUser(u){const md=u&&u.user_metadata||{};save({via:'email',id:u.id,name:md.name||String(u.email||'').split('@')[0],email:u.email||'',av:prof&&prof.av||0})}
+/* the card and its parts */
+function card0(){signBox.textContent='';signBox.hidden=false;const card=el('div','tsSignCard');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
  const x=btn('tsX','×',()=>{signBox.hidden=true});x.setAttribute('aria-label','Close');card.appendChild(x);
- const top=el('div','tsSignTop');top.innerHTML=LOGO;card.appendChild(top);
+ const top=el('div','tsSignTop');top.innerHTML=LOGO;card.appendChild(top);signBox.appendChild(card);signBox.onclick=e=>{if(e.target===signBox)signBox.hidden=true};return card}
+function field(card,label,type,ac,ph){card.appendChild(el('label','tsLbl',label));const i=el('input','tsInput');i.type=type;if(ac)i.autocomplete=ac;i.setAttribute('aria-label',tr(label));if(ph)i.placeholder=tr(ph);
+ i.addEventListener('keydown',e=>e.stopPropagation());card.appendChild(i);return i}
+function msgEl(card){const m=el('p','tsMsg');m.setAttribute('role','status');card.appendChild(m);return m}
+function busy(b,on,txt){b.disabled=on;b.textContent=tr(txt)}
+function onEnter(inputs,b){inputs.forEach(i=>i&&i.addEventListener('keydown',e=>{if(e.key==='Enter')b.click()}))}
+function linkRow(card,txt,fn,cls){const r=el('div',cls||'tsCenterRow');const b=btn('tsLinkBtn',txt,fn);r.appendChild(b);card.appendChild(r);return b}
+
+/* mode 'up' (Sign up) or 'in' (Sign in) */
+function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=after;const up=mode==='up';const card=card0();
  card.appendChild(el('h2','tsH2',up?'Create your Tesserra account':'Welcome back'));
- card.appendChild(el('p','tsP',up?'Sign up with your Google account. It takes one click.':'Sign in with your Google account.'));
+ card.appendChild(el('p','tsP',up?'Sign up with Google, or with your email and a password.':'Sign in with Google, or with your email and password.'));
  const gw=el('div','tsGWrap');gw.appendChild(el('span','tsNote','Loading Google…'));card.appendChild(gw);
- const msg=el('p','tsMsg');msg.setAttribute('role','status');card.appendChild(msg);gMsg=msg;
+ card.appendChild(el('div','tsOr','or'));
+ const nm=up?field(card,'Your name','text','name','For example: Star Rider'):null;if(nm)nm.maxLength=30;
+ const em=field(card,'Email','email','email','you@example.com');
+ const pw=field(card,'Password','password',up?'new-password':'current-password',up?'At least 8 characters':'');
+ if(!up)linkRow(card,'Forgot password?',()=>forgot(after,em.value.trim()),'tsFgRow');
+ const GO=up?'Create account':'Sign in';
+ const go=btn('tsBtn tsPri tsBig tsGo',GO,async()=>{msg.textContent='';
+  const e=em.value.trim().toLowerCase(),p=pw.value,n=nm?nm.value.replace(/\s+/g,' ').trim():'';
+  if(up&&!n){msg.textContent=tr('Write your name first.');nm.focus();return}
+  if(!emailOk(e)){msg.textContent=tr('Write a real email address.');em.focus();return}
+  if(up&&p.length<8){msg.textContent=tr('The password needs at least 8 characters.');pw.focus();return}
+  if(!p){msg.textContent=tr('Write your password.');pw.focus();return}
+  if(SB_URL.indexOf('__')===0){msg.textContent=tr('Email sign-in is almost ready. Please use Google for now.');return}
+  busy(go,true,up?'Creating your account…':'Signing in…');const c=await sb();
+  if(!c){busy(go,false,GO);msg.textContent=tr('Email sign-in could not load. Check your internet, or use Google.');return}
+  try{if(up){const{data,error}=await c.auth.signUp({email:e,password:p,options:{data:{name:n}}});if(error)throw error;
+     if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){busy(go,false,GO);msg.textContent=tr('This email already has an account. Sign in instead.');return}
+     if(data.session){fromUser(data.user);done(after);return}
+     codeStep(after,e,'signup');return}
+   const{data,error}=await c.auth.signInWithPassword({email:e,password:p});if(error)throw error;fromUser(data.user);done(after)}
+  catch(err){const t=sbErr(err);busy(go,false,GO);
+   if(t==='NOTCONF'){try{await c.auth.resend({type:'signup',email:e})}catch(x){}codeStep(after,e,'signup');return}msg.textContent=tr(t)}});
+ onEnter([nm,em,pw],go);card.appendChild(go);const msg=msgEl(card);gMsg=msg;
  const sw=el('p','tsSwitch');sw.appendChild(el('span','',up?'Already have an account?':'New to Tesserra?'));sw.appendChild(D.createTextNode(' '));
  sw.appendChild(btn('',up?'Sign in':'Sign up',()=>signIn(after,up?'in':'up')));card.appendChild(sw);
  /* a guest: an explorer name and a 4D picture kept on this device */
@@ -16011,18 +16075,74 @@ function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=afte
  const inp=el('input','tsInput');inp.type='text';inp.maxLength=20;inp.autocomplete='nickname';inp.setAttribute('aria-label',tr('Your explorer name'));inp.placeholder=tr('For example: Star Rider');gs.appendChild(inp);
  gs.appendChild(el('div','tsLbl','Pick your 4D picture'));const row=el('div','tsAvs');let av=prof&&prof.av||0;
  AV.forEach((a,i)=>{const b=btn('tsAv'+(i===av?' on':''),'',()=>{av=i;row.querySelectorAll('.tsAv').forEach((y,j)=>y.classList.toggle('on',j===i))});b.innerHTML=avSvg(i,30);b.setAttribute('aria-label',a.k);row.appendChild(b)});gs.appendChild(row);
- const go=btn('tsBtn tsPri tsBig tsGo','Start exploring',()=>{const n=inp.value.replace(/\s+/g,' ').trim().slice(0,20);if(!n){msg.textContent=tr('Write a name first.');inp.focus();return}save({via:'local',name:n,av});done(after)});
- inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go.click()});gs.appendChild(go);
+ const gg=btn('tsBtn tsPri tsBig tsGo','Start exploring',()=>{const n=inp.value.replace(/\s+/g,' ').trim().slice(0,20);if(!n){msg.textContent=tr('Write a name first.');inp.focus();return}save({via:'local',name:n,av});done(after)});
+ inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')gg.click()});gs.appendChild(gg);
  gs.appendChild(el('p','tsNote','A guest profile stays on this device only.'));
- card.appendChild(el('p','tsNote','Tesserra only uses your Google name and picture. No password is kept here.'));
- signBox.appendChild(card);signBox.onclick=e=>{if(e.target===signBox)signBox.hidden=true};
+ card.appendChild(el('p','tsNote','Your password is kept safe and never shown to anyone.'));
  gLoad().then(g=>{if(!gw.isConnected)return;gw.textContent='';
-  if(!g){msg.textContent=tr('Google sign-in could not load. Check your internet, or continue as a guest.');return}
+  if(!g){gw.appendChild(el('span','tsNote','Google sign-in could not load. Use your email, or continue as a guest.'));return}
   try{g.renderButton(gw,{type:'standard',theme:'filled_black',size:'large',shape:'pill',text:up?'signup_with':'signin_with',logo_alignment:'left',locale:(H.lang||'en'),width:Math.max(200,Math.min(320,gw.clientWidth||300))})}
-  catch(e){msg.textContent=tr('Google sign-in could not load. Check your internet, or continue as a guest.')}})}
+  catch(e){gw.appendChild(el('span','tsNote','Google sign-in could not load. Use your email, or continue as a guest.'))}});
+ sb();setTimeout(()=>{try{(nm||em).focus()}catch(e){}},60)}
+
+/* the code from the email: type 'signup' (confirm a new account) or 'recovery' (a forgotten password) */
+function codeStep(after,email,type){const rec=type==='recovery',card=card0();
+ card.appendChild(el('h2','tsH2',rec?'Check your email':'Confirm your email'));
+ const p=el('p','tsP');p.appendChild(el('span','','We sent a code to'));p.appendChild(D.createTextNode(' '));const b=el('b','',email);b.setAttribute('data-notr','');p.appendChild(b);p.appendChild(D.createTextNode('. '));p.appendChild(el('span','','Write the code here.'));card.appendChild(p);
+ card.appendChild(el('label','tsLbl','The code from your email'));
+ const code=el('input','tsInput tsCode');code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=10;code.placeholder='123456';code.setAttribute('aria-label',tr('The code from your email'));
+ code.addEventListener('keydown',e=>e.stopPropagation());code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'').slice(0,10)});card.appendChild(code);
+ const GO=rec?'Next':'Confirm my email';
+ const go=btn('tsBtn tsPri tsBig tsGo',GO,async()=>{msg.textContent='';const t=code.value.trim();if(t.length<6){msg.textContent=tr('Write the code from the email.');code.focus();return}
+  busy(go,true,'Checking…');const c=await sb();if(!c){busy(go,false,GO);msg.textContent=tr('No connection. Check your internet and try again.');return}
+  try{const{data,error}=await c.auth.verifyOtp({email,token:t,type:rec?'recovery':'signup'});if(error)throw error;
+   if(rec){newPass(after,data.user);return}fromUser(data.user);done(after)}
+  catch(err){busy(go,false,GO);msg.textContent=tr(sbErr(err))}});
+ onEnter([code],go);card.appendChild(go);const msg=msgEl(card);
+ let left=0;const RS='Send a new code';
+ const rs=linkRow(card,RS,async()=>{const c=await sb();if(!c)return;rs.disabled=true;msg.textContent='';
+  try{const{error}=rec?await c.auth.resetPasswordForEmail(email):await c.auth.resend({type:'signup',email});if(error)throw error;msg.textContent=tr('A new code is on its way.');cool()}
+  catch(err){rs.disabled=false;msg.textContent=tr(sbErr(err))}});
+ function cool(){left=60;rs.disabled=true;const tick=()=>{if(!rs.isConnected)return;if(left<=0){rs.disabled=false;rs.textContent=tr(RS);return}rs.textContent=tr(RS)+' ('+left+')';left--;setTimeout(tick,1000)};tick()}
+ cool();
+ linkRow(card,'Use a different email',()=>rec?forgot(after,email):signIn(after,'up'));
+ card.appendChild(el('p','tsNote','The email can take a minute. Look in your spam folder too.'));
+ setTimeout(()=>code.focus(),60)}
+
+/* Forgot password? -> the email -> a code */
+function forgot(after,email0){const card=card0();
+ card.appendChild(el('h2','tsH2','Forgot your password?'));
+ card.appendChild(el('p','tsP','Write your email. We will send you a code so you can make a new password.'));
+ const em=field(card,'Email','email','email','you@example.com');if(email0)em.value=email0;
+ const GO='Send the code';
+ const go=btn('tsBtn tsPri tsBig tsGo',GO,async()=>{msg.textContent='';const e=em.value.trim().toLowerCase();if(!emailOk(e)){msg.textContent=tr('Write a real email address.');em.focus();return}
+  busy(go,true,'Sending…');const c=await sb();if(!c){busy(go,false,GO);msg.textContent=tr('No connection. Check your internet and try again.');return}
+  try{const{error}=await c.auth.resetPasswordForEmail(e);if(error)throw error;codeStep(after,e,'recovery')}
+  catch(err){busy(go,false,GO);msg.textContent=tr(sbErr(err))}});
+ onEnter([em],go);card.appendChild(go);const msg=msgEl(card);
+ linkRow(card,'Back to sign in',()=>signIn(after,'in'));
+ setTimeout(()=>em.focus(),60)}
+
+/* Create a new password -> the blue Confirm button */
+function newPass(after,user){const card=card0();
+ card.appendChild(el('h2','tsH2','Create a new password'));
+ card.appendChild(el('p','tsP','Choose a new password for your Tesserra account.'));
+ const p1=field(card,'New password','password','new-password','At least 8 characters');
+ const p2=field(card,'Write it again','password','new-password','');
+ const GO='Confirm';
+ const go=btn('tsBtn tsBlue tsBig tsGo',GO,async()=>{msg.textContent='';const a=p1.value,b=p2.value;
+  if(a.length<8){msg.textContent=tr('The password needs at least 8 characters.');p1.focus();return}
+  if(a!==b){msg.textContent=tr('The two passwords are not the same.');p2.focus();return}
+  busy(go,true,'Saving…');const c=await sb();if(!c){busy(go,false,GO);return}
+  try{const{data,error}=await c.auth.updateUser({password:a});if(error)throw error;
+   const ok=card0();const d=el('div','tsDoneMark','✓');ok.appendChild(d);ok.appendChild(el('h2','tsH2','Your password is changed'));ok.appendChild(el('p','tsP','You are signed in. Taking you into Tesserra…'));
+   fromUser(data.user||user);setTimeout(()=>done(after),1400)}
+  catch(err){busy(go,false,GO);msg.textContent=tr(sbErr(err))}});
+ onEnter([p1,p2],go);card.appendChild(go);const msg=msgEl(card);
+ setTimeout(()=>p1.focus(),60)}
 function save(p){prof=Object.assign({t:Date.now()},p);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}syncNav();chip()}
 function done(after){signBox.hidden=true;enter(after)}
-function signOut(){try{if(GG&&prof&&prof.via==='google')GG.disableAutoSelect()}catch(e){}prof=null;try{localStorage.removeItem(KEY);localStorage.removeItem('tesserra_user')}catch(e){}chip();show()}
+function signOut(){try{if(GG&&prof&&prof.via==='google')GG.disableAutoSelect()}catch(e){}try{if(prof&&prof.via==='email'){if(SBc)SBc.auth.signOut().catch(()=>{});localStorage.removeItem('tesserra-auth')}}catch(e){}prof=null;try{localStorage.removeItem(KEY);localStorage.removeItem('tesserra_user')}catch(e){}chip();show()}
 
 /* ---------------- in and out ---------------- */
 function enter(go){if(!prof){signIn(go,'up');return}hide();if(go==='kiln'){setTimeout(()=>{try{window.LAB_AI&&LAB_AI.open()}catch(e){}},120)}else if(go)location.hash=go}
