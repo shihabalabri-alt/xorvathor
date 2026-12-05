@@ -1063,6 +1063,9 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .prBtn.pri{background:linear-gradient(135deg,#ff9a52,#ff7a3d)!important;border-color:transparent!important;color:#1c0d03!important}
 .prBtn[aria-disabled="true"]{opacity:.6;pointer-events:none}
 .prSafe{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--soft);margin-top:10px}
+.prMax{border-color:rgba(127,165,255,.55);box-shadow:0 0 0 1px rgba(127,165,255,.25),0 18px 50px rgba(80,120,255,.12)}
+.prBadgeMax{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;color:#0b0d1c!important}
+.prMaxBtn{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;border-color:transparent!important;color:#0b0d1c!important}
 .prThanks{border:1px solid rgba(88,214,180,.45);background:rgba(88,214,180,.08);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px}
 .prThanks[hidden]{display:none}
 .prFaq details{border-bottom:1px solid var(--line);padding:12px 2px}
@@ -2079,47 +2082,64 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 
 <!-- ================= PLANS AND PRICING ================= -->
 <section class="page" id="p-pricing">
-  <span class="tag">Tesserra Pro</span>
+  <span class="tag">Tesserra Pro and Max</span>
   <h1>Plans and pricing</h1>
-  <p class="lead">Tesserra is free to learn. Go Pro to get the strongest Kiln and more, and to help Tesserra grow.</p>
-  <div class="prThanks" id="prThanks" hidden role="status"><b>Thank you for going Pro!</b> Your payment went through. A receipt is on its way to your email.</div>
+  <p class="lead">Try everything free for 7 days. Then keep learning for free, or go Pro or Max for the strongest Kiln and every 4D game.</p>
+  <div class="prThanks" id="prThanks" hidden role="status"><b id="prThanksT">Thank you!</b> Your payment went through. A receipt is on its way to your email.</div>
   <div class="prPlans">
     <div class="prPlan">
       <div class="prName">Explorer</div>
       <div class="prPrice"><b>Free</b></div>
-      <p class="prSub">Everything you need to learn 4D.</p>
+      <p class="prSub">7 days with everything, then the basics stay free.</p>
       <ul class="prList">
-        <li>All 16 lessons and quizzes</li>
-        <li>The 4D lab and the shape library</li>
-        <li>4D Craft, the practice world and the W-Scanner game</li>
-        <li>Kiln, the AI of Tesserra</li>
+        <li>7-day free trial of everything in Pro</li>
+        <li>After the trial: Kiln Lite, a few questions a day</li>
+        <li>Lessons 1 to 4 and the basics</li>
+        <li>The 4D lab and two games</li>
         <li>Read aloud and every language</li>
       </ul>
-      <a class="btn prBtn" href="#home">Keep exploring</a>
+      <a class="btn prBtn" href="#home">Start free</a>
     </div>
     <div class="prPlan prBest">
-      <span class="prBadge">Pro</span>
+      <span class="prBadge">Most popular</span>
       <div class="prName">Tesserra Pro</div>
       <div class="prPrice"><b>$4.99</b><span>/ month</span></div>
-      <p class="prSub">For explorers who want more.</p>
+      <p class="prSub">For explorers who want it all.</p>
       <ul class="prList">
-        <li>Everything in Explorer</li>
-        <li>Kiln Pro: a stronger AI that thinks deeper <span class="prSoon">Soon</span></li>
-        <li>Bigger 4D games and worlds with Kiln <span class="prSoon">Soon</span></li>
-        <li>Your games and art saved to your account <span class="prSoon">Soon</span></li>
-        <li>New Pro features first</li>
-        <li>Support Tesserra and help it grow</li>
+        <li>Everything in Explorer, with no limits on lessons</li>
+        <li>Kiln Pro: a strong AI for questions, ideas and help</li>
+        <li>All 16 lessons, quizzes and exercises</li>
+        <li>Every 4D game, with the new ones too</li>
+        <li>Kiln builds 4D games and art with you</li>
+        <li>Your games and art saved to your account</li>
       </ul>
-      <a class="btn pri prBtn" id="prBuy" href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Go Pro</a>
+      <a class="btn pri prBtn prBuy" data-plan="pro" href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Go Pro</a>
+      <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
+    </div>
+    <div class="prPlan prMax">
+      <span class="prBadge prBadgeMax">Max</span>
+      <div class="prName">Tesserra Max</div>
+      <div class="prPrice"><b>$19.99</b><span>/ month</span></div>
+      <p class="prSub">The strongest Tesserra there is.</p>
+      <ul class="prList">
+        <li>Everything in Pro</li>
+        <li>Kiln Max: our strongest AI, that thinks deepest</li>
+        <li>Kiln searches the web for fresh answers</li>
+        <li>Kiln builds the biggest 4D games and worlds</li>
+        <li>The most Kiln messages every day</li>
+        <li>New games and features first, before anyone</li>
+      </ul>
+      <a class="btn prBtn prMaxBtn prBuy" data-plan="max" href="https://buy.stripe.com/test_aFa8wP8qteyhaNkgIv14401" target="_blank" rel="noopener">Go Max</a>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
     </div>
   </div>
   <h2>Questions</h2>
   <div class="prFaq">
-    <details><summary>How do I pay?</summary><p>Press Go Pro. Stripe opens a safe payment page where you pay by card. Tesserra never sees your card number.</p></details>
-    <details><summary>Can I cancel?</summary><p>Yes, any time. You keep Pro until the end of the month you paid for.</p></details>
-    <details><summary>What stays free?</summary><p>All the lessons, games, the lab and Kiln stay free. Pro adds more on top.</p></details>
-    <details><summary>Which email do I use?</summary><p>Use the same email as your Google account on Tesserra, so we can match your Pro plan to you.</p></details>
+    <details><summary>How does the free trial work?</summary><p>When you make an account, you get 7 days with everything in Pro. No card is needed. After 7 days you keep the free plan, or you choose Pro or Max.</p></details>
+    <details><summary>How do I pay?</summary><p>Press Go Pro or Go Max. Stripe opens a safe payment page where you pay by card. Tesserra never sees your card number.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, any time. You keep your plan until the end of the month you paid for.</p></details>
+    <details><summary>What is the difference between Pro and Max?</summary><p>Both open every lesson and game. Max gives you Kiln Max, our strongest AI: it thinks deeper, searches the web, builds bigger games and you can ask it the most each day.</p></details>
+    <details><summary>Which email do I use?</summary><p>Use the same email as your Tesserra account, so your plan is matched to you.</p></details>
   </div>
 </section>
 
@@ -16171,11 +16191,11 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFr
 /* automated test browsers go straight in, unless a test asks for the front page */
 let skip=false;try{skip=navigator.webdriver&&localStorage.getItem('tesserra-show')!=='1'}catch(e){}
 chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
-/* v41: Go Pro opens Stripe with the explorer's Google email filled in, and their Google id to match the payment to them */
-(function(){const b=D.getElementById('prBuy');if(!b)return;const base=b.href;
- const set=()=>{let u=base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
- set();b.addEventListener('pointerdown',set);b.addEventListener('focus',set);
- try{const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'){D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
+/* v44: Go Pro and Go Max open Stripe with the explorer's email filled in, and their account id to match the payment to them */
+(function(){const bs=[...D.querySelectorAll('.prBuy')];bs.forEach(b=>{b.dataset.base=b.getAttribute('href')});
+ const set=b=>{let u=b.dataset.base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
+ bs.forEach(b=>{set(b);b.addEventListener('pointerdown',()=>set(b));b.addEventListener('focus',()=>set(b))});
+ try{const sp=new URLSearchParams(location.search),p=sp.get('paid');if(p){const t=D.getElementById('prThanksT');if(t)t.textContent=tr(p==='max'?'Welcome to Tesserra Max!':'Welcome to Tesserra Pro!');D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
 window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 
