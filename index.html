@@ -949,6 +949,9 @@ ul.kgThink li::marker{color:var(--teal)}
 .kgEx{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;color:var(--acc2);background:#0d0a09;border:1px dashed var(--line2);border-radius:10px;padding:8px 10px}
 /* ---- v32: Tesserra's front page and sign-in (dark: only the stars may be white) ---- */
 html.tsOn,html.tsOn body{overflow:hidden}
+/* a visitor who has not signed in never sees the site behind the front page, not even while the page loads */
+html.tsWait{background:#030409}
+html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 #tsLand{position:fixed;inset:0;z-index:9500;display:none;background:#030409;color:#ebdfd0;font-family:Inter,system-ui,sans-serif}
 #tsLand.on{display:block}
 #tsSky{position:absolute;inset:0;display:block}
@@ -1005,8 +1008,15 @@ html.tsOn,html.tsOn body{overflow:hidden}
 .tsSignCard .tsP{font-size:14.5px;margin-bottom:16px}
 .tsX{position:absolute;right:10px;top:8px;background:none;border:0;color:#b9ab9b;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:8px}
 .tsX:hover{background:rgba(255,236,214,.08)}
-.tsClaude{width:100%;background:#1c1512;color:#ffe2c9;border-color:rgba(255,178,122,.35);padding:11px 16px}
-.tsClaude:hover{background:#271b15}
+.tsGWrap{display:flex;justify-content:center;align-items:center;min-height:44px;margin:4px 0 2px}
+.tsGWrap .tsNote{margin:0}
+.tsSwitch{margin:16px 0 0;font-size:13.5px;color:#b9ab9b}
+.tsSwitch button{background:none;border:0;color:#ffb27a;font:inherit;font-weight:600;cursor:pointer;padding:2px 4px;border-radius:6px}
+.tsSwitch button:hover{text-decoration:underline}
+.tsGuest{background:none;border:0;color:#8f8172;font:inherit;font-size:12.5px;cursor:pointer;margin-top:12px;text-decoration:underline;padding:2px 4px}
+.tsGuest:hover{color:#b9ab9b}
+.tsGuestBox[hidden]{display:none}
+.tsPic{border-radius:50%;object-fit:cover;flex:none}
 .tsMsg{min-height:0;margin:8px 0 0;font-size:13px;color:#ffb27a}
 .tsMsg:empty{display:none}
 .tsOr{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:12px;color:#7d7064;text-transform:uppercase;letter-spacing:.16em}
@@ -1078,6 +1088,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 </script>
 </head>
 <body>
+<script>try{if(!localStorage.getItem('tesserra-profile')&&!localStorage.getItem('tesserra_user')&&!navigator.webdriver){document.documentElement.classList.add('tsWait');setTimeout(function(){document.documentElement.classList.remove('tsWait')},20000)}}catch(e){}</script>
 <script>try{if(localStorage.getItem('4dlab-bg')!=='plain')document.documentElement.classList.add('space')}catch(e){document.documentElement.classList.add('space')}</script>
 <div id="space" aria-hidden="true"><canvas id="spFar"></canvas><canvas id="spGal"></canvas><canvas id="spLive"></canvas></div>
 <nav id="side">
@@ -15789,13 +15800,16 @@ window.KILN_SOUND={fx,music,stop,muted:()=>muted,setMuted,playing:()=>cur?cur.st
    - The front page: thousands of stars on a canvas. They move away from the mouse (or a finger) without a click and float back.
      Scrolling changes their shape: a galaxy, a tesseract turning in 4D (XW and YZ planes, projected 4D -> 3D -> 2D), Kiln's spark,
      a Clifford torus turning in 4D, and the Tesserra mark. Each part of the page tells one thing the site can do.
-   - Sign in: "Continue with Claude" (the viewer's Claude name and picture, through the page's user capability, when Claude shares them),
-     or an explorer name and a 4D picture kept on this device. No password and no email.
+   - v40: Sign in and Sign up with Google (Google Identity Services: the button, one click, the name and picture from Google's token),
+     or a guest explorer name and a 4D picture kept on this device. Sign in and Sign up are two doors into the same Google flow.
    - Shown to a visitor who has not signed in. A signed-in visitor goes straight in; "Front page" in the menu shows it again. */
 (function(){'use strict';
 const D=document,H=D.documentElement,PI=Math.PI,KEY='tesserra-profile';
 const tr=s=>{try{const L=window.LAB_I18N;return L&&L.t&&L.lang&&L.lang!=='eng'?(L.t(s)||s):s}catch(e){return s}};
 let prof=null;try{prof=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const GID='36050131428-57c5ojfn4bvo1v5lp36kk5v2cergtbpk.apps.googleusercontent.com';
+/* the old floating Google box kept its user in 'tesserra_user': carry that user over once */
+try{const old=JSON.parse(localStorage.getItem('tesserra_user')||'null');if(old&&old.sub&&!prof){prof={t:Date.now(),via:'google',id:old.sub,name:old.given_name||old.name||'',pic:old.picture||'',email:old.email||'',av:0};localStorage.setItem(KEY,JSON.stringify(prof))}localStorage.removeItem('tesserra_user')}catch(e){}
 const AV=[{k:'tesseract',c:'#ff9a52'},{k:'hypersphere',c:'#7fd3ff'},{k:'16-cell',c:'#c792ff'},{k:'duocylinder',c:'#58d6b4'},{k:'24-cell',c:'#ffd45e'},{k:'spark',c:'#ff7aa8'}];
 function avSvg(i,size){const a=AV[i%AV.length],s=size||28,c=a.c;let g='';
  if(a.k==='tesseract')g='<rect x="5" y="5" width="12" height="12"/><rect x="11" y="11" width="12" height="12"/><path d="M5 5l6 6M17 5l6 6M5 17l6 6M17 17l6 6"/>';
@@ -15816,12 +15830,12 @@ const SECTIONS=[
  {shape:'spark',k:'KILN',h:'An AI that builds with you',p:'Tell Kiln your idea. He designs 4D games, draws 4D art, makes the music and even changes the colours of the whole site.',b:'Meet Kiln',go:'kiln'},
  {shape:'torus',k:'PLAY',h:'Worlds with one more direction',p:'Walk through 4D Craft, fly, race and fight bosses in games that slide through the fourth direction. Share your games with a code.',b:'Play 4D Craft',go:'#craft'},
  {shape:'logo',end:true}];
-let O,SC,CV,cx,signBox,navSign,navEnter,secs=[],open=false;
+let O,SC,CV,cx,signBox,navSign,navUp,navEnter,secs=[],open=false;
 function build(){O=el('div');O.id='tsLand';O.setAttribute('aria-label','Tesserra');
  CV=el('canvas');CV.id='tsSky';CV.setAttribute('aria-hidden','true');O.appendChild(CV);
  const nav=el('header','tsNav');const br=el('a','tsBrand');br.href='#';br.innerHTML=LOGO;const bn=el('span','tsName','Tesserra');bn.setAttribute('data-notr','');br.appendChild(bn);br.onclick=e=>{e.preventDefault();SC.scrollTo({top:0,behavior:'smooth'})};nav.appendChild(br);
  const links=el('nav','tsLinks');[['Learn',1],['Kiln',2],['Play',3]].forEach(([l,i])=>{const a=btn('tsLink',l,()=>goSec(i));if(l==='Kiln')a.setAttribute('data-notr','');links.appendChild(a)});nav.appendChild(links);
- nav.appendChild(el('span','tsSp'));navSign=btn('tsBtn tsGhost','Sign in',()=>signIn());nav.appendChild(navSign);navEnter=btn('tsBtn tsPri','Enter Tesserra',()=>enter());nav.appendChild(navEnter);O.appendChild(nav);
+ nav.appendChild(el('span','tsSp'));navSign=btn('tsBtn tsGhost','Sign in',()=>signIn(null,'in'));nav.appendChild(navSign);navUp=btn('tsBtn tsPri','Sign up',()=>signIn(null,'up'));nav.appendChild(navUp);navEnter=btn('tsBtn tsPri','Enter Tesserra',()=>enter());nav.appendChild(navEnter);O.appendChild(nav);
  SC=el('div','tsScroll');O.appendChild(SC);
  SECTIONS.forEach((S,i)=>{const s=el('section','tsSec'+(S.hero?' tsHero':S.end?' tsEnd':' tsSide'+(i%2?' tsLeft':' tsRight')));s.dataset.i=i;
   if(S.hero){const t=el('h1','tsTitle','Tesserra');t.setAttribute('data-notr','');s.appendChild(t);s.appendChild(el('p','tsTag','Step into the fourth dimension.'));
@@ -15836,9 +15850,12 @@ function build(){O=el('div');O.id='tsLand';O.setAttribute('aria-label','Tesserra
  D.body.appendChild(O);sky();reveal();syncNav()}
 function reveal(){const h=SC.clientHeight;secs.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('tsIn',r.top<h*.72&&r.bottom>h*.2)})}
 function goSec(i){const s=secs[i];if(s)SC.scrollTo({top:s.offsetTop,behavior:'smooth'})}
-function syncNav(){if(!O)return;navSign.hidden=!!prof;navEnter.querySelector?0:0;const old=O.querySelector('.tsNav .tsMe');if(old)old.remove();
- if(prof){const me=el('span','tsMe');me.innerHTML=avSvg(prof.av||0,22);const n=el('b','',' ');n.setAttribute('data-notr','');me.appendChild(n);showName(n);navEnter.before(me)}}
-function showName(n){if(!prof)return;if(prof.via==='local'){n.textContent=prof.name;return}n.textContent=tr('Explorer');
+function syncNav(){if(!O)return;navSign.hidden=!!prof;navUp.hidden=!!prof;navEnter.hidden=!prof;const old=O.querySelector('.tsNav .tsMe');if(old)old.remove();
+ if(prof){const me=el('span','tsMe');me.appendChild(meIcon(22));const n=el('b','',' ');n.setAttribute('data-notr','');me.appendChild(n);showName(n);navEnter.before(me)}}
+/* the explorer's picture: the Google photo, or the 4D picture they picked */
+function meIcon(size){const svg=()=>{const s=el('span');s.style.display='inline-flex';s.innerHTML=avSvg(prof&&prof.av||0,size);return s};
+ if(prof&&prof.pic){const i=el('img','tsPic');i.src=prof.pic;i.width=i.height=size;i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.replaceWith(svg());return i}return svg()}
+function showName(n){if(!prof)return;if(prof.via==='local'||prof.via==='google'){n.textContent=prof.name||tr('Explorer');return}n.textContent=tr('Explorer');
  claudeMe().then(m=>{if(m&&m.name)n.textContent=m.name})}
 
 /* ---------------- the stars ---------------- */
@@ -15894,88 +15911,69 @@ function start(){if(!raf&&open){T0=T0||performance.now();raf=requestAnimationFra
 /* ---------------- sign in ---------------- */
 let USER;
 function claudeMe(){if(USER===undefined){USER=null;try{if(window.claude&&claude.use)USER=claude.use('user').then(u=>u&&u.me?u.me():null).catch(()=>null)}catch(e){USER=null}}return Promise.resolve(USER).then(x=>x)}
-function signIn(after){if(!O)build();signBox.textContent='';signBox.hidden=false;const card=el('div','tsSignCard');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
+/* Google: load Google's script the first time the card opens, then draw Google's own button in the card */
+let GG=null,gWait=[],gAfter,gMsg=null;
+function gLoad(){return new Promise(res=>{if(GG){res(GG);return}gWait.push(res);if(gWait.length>1)return;
+ const fin=g=>{GG=g;const w=gWait;gWait=[];w.forEach(f=>f(g))};
+ const s=D.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=()=>{try{google.accounts.id.initialize({client_id:GID,callback:onGoogle,auto_select:false,cancel_on_tap_outside:true});fin(google.accounts.id)}catch(e){fin(null)}};
+ s.onerror=()=>{s.remove();fin(null)};D.head.appendChild(s)})}
+/* Google's token is base64url and UTF-8: read it so names in every language (Arabic too) come through */
+function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),x=atob(b+'==='.slice((b.length+3)%4)),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+function onGoogle(r){let p;try{p=jwt(r.credential)}catch(e){if(gMsg)gMsg.textContent=tr('Google sign-in did not work. Please try again.');return}
+ save({via:'google',id:p.sub,name:p.given_name||p.name||'',pic:p.picture||'',email:p.email||'',av:prof&&prof.av||0});done(gAfter)}
+/* mode 'up' (Sign up) or 'in' (Sign in) */
+function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=after;signBox.textContent='';signBox.hidden=false;const card=el('div','tsSignCard');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');
+ const up=mode==='up';
  const x=btn('tsX','×',()=>{signBox.hidden=true});x.setAttribute('aria-label','Close');card.appendChild(x);
- const top=el('div','tsSignTop');top.innerHTML=LOGO;card.appendChild(top);card.appendChild(el('h2','tsH2','Sign in to Tesserra'));card.appendChild(el('p','tsP','Pick how you want to come in.'));
- const cl=btn('tsBtn tsClaude','Continue with Claude',async()=>{cl.disabled=true;msg.textContent='';const m=await claudeMe();cl.disabled=false;
-  if(m&&m.id){save({via:'claude',av:prof&&prof.av||0});msg.textContent='';done(after)}else{msg.textContent=tr('Claude did not share your name here. Make an explorer name instead.');inp.focus()}});
- card.appendChild(cl);const msg=el('p','tsMsg');msg.setAttribute('role','status');card.appendChild(msg);
- card.appendChild(el('div','tsOr','or'));card.appendChild(el('label','tsLbl','Your explorer name'));
- const inp=el('input','tsInput');inp.type='text';inp.maxLength=20;inp.autocomplete='nickname';inp.setAttribute('aria-label',tr('Your explorer name'));inp.placeholder=tr('For example: Star Rider');card.appendChild(inp);
- card.appendChild(el('div','tsLbl','Pick your 4D picture'));const row=el('div','tsAvs');let av=prof&&prof.av||0;
- AV.forEach((a,i)=>{const b=btn('tsAv'+(i===av?' on':''),'',()=>{av=i;row.querySelectorAll('.tsAv').forEach((y,j)=>y.classList.toggle('on',j===i))});b.innerHTML=avSvg(i,30);b.setAttribute('aria-label',a.k);row.appendChild(b)});card.appendChild(row);
+ const top=el('div','tsSignTop');top.innerHTML=LOGO;card.appendChild(top);
+ card.appendChild(el('h2','tsH2',up?'Create your Tesserra account':'Welcome back'));
+ card.appendChild(el('p','tsP',up?'Sign up with your Google account. It takes one click.':'Sign in with your Google account.'));
+ const gw=el('div','tsGWrap');gw.appendChild(el('span','tsNote','Loading Google…'));card.appendChild(gw);
+ const msg=el('p','tsMsg');msg.setAttribute('role','status');card.appendChild(msg);gMsg=msg;
+ const sw=el('p','tsSwitch');sw.appendChild(el('span','',up?'Already have an account?':'New to Tesserra?'));sw.appendChild(D.createTextNode(' '));
+ sw.appendChild(btn('',up?'Sign in':'Sign up',()=>signIn(after,up?'in':'up')));card.appendChild(sw);
+ /* a guest: an explorer name and a 4D picture kept on this device */
+ const gb=btn('tsGuest','Continue as a guest instead',()=>{gb.hidden=true;gs.hidden=false;inp.focus()});card.appendChild(gb);
+ const gs=el('div','tsGuestBox');gs.hidden=true;card.appendChild(gs);
+ gs.appendChild(el('div','tsOr','guest'));gs.appendChild(el('label','tsLbl','Your explorer name'));
+ const inp=el('input','tsInput');inp.type='text';inp.maxLength=20;inp.autocomplete='nickname';inp.setAttribute('aria-label',tr('Your explorer name'));inp.placeholder=tr('For example: Star Rider');gs.appendChild(inp);
+ gs.appendChild(el('div','tsLbl','Pick your 4D picture'));const row=el('div','tsAvs');let av=prof&&prof.av||0;
+ AV.forEach((a,i)=>{const b=btn('tsAv'+(i===av?' on':''),'',()=>{av=i;row.querySelectorAll('.tsAv').forEach((y,j)=>y.classList.toggle('on',j===i))});b.innerHTML=avSvg(i,30);b.setAttribute('aria-label',a.k);row.appendChild(b)});gs.appendChild(row);
  const go=btn('tsBtn tsPri tsBig tsGo','Start exploring',()=>{const n=inp.value.replace(/\s+/g,' ').trim().slice(0,20);if(!n){msg.textContent=tr('Write a name first.');inp.focus();return}save({via:'local',name:n,av});done(after)});
- inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go.click()});card.appendChild(go);
- card.appendChild(el('p','tsNote','No password and no email. Your profile stays on this device.'));
- signBox.appendChild(card);signBox.onclick=e=>{if(e.target===signBox)signBox.hidden=true};setTimeout(()=>inp.focus(),60)}
+ inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go.click()});gs.appendChild(go);
+ gs.appendChild(el('p','tsNote','A guest profile stays on this device only.'));
+ card.appendChild(el('p','tsNote','Tesserra only uses your Google name and picture. No password is kept here.'));
+ signBox.appendChild(card);signBox.onclick=e=>{if(e.target===signBox)signBox.hidden=true};
+ gLoad().then(g=>{if(!gw.isConnected)return;gw.textContent='';
+  if(!g){msg.textContent=tr('Google sign-in could not load. Check your internet, or continue as a guest.');return}
+  try{g.renderButton(gw,{type:'standard',theme:'filled_black',size:'large',shape:'pill',text:up?'signup_with':'signin_with',logo_alignment:'left',locale:(H.lang||'en'),width:Math.max(200,Math.min(320,gw.clientWidth||300))})}
+  catch(e){msg.textContent=tr('Google sign-in could not load. Check your internet, or continue as a guest.')}})}
 function save(p){prof=Object.assign({t:Date.now()},p);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}syncNav();chip()}
 function done(after){signBox.hidden=true;enter(after)}
-function signOut(){prof=null;try{localStorage.removeItem(KEY)}catch(e){}chip();show()}
+function signOut(){try{if(GG&&prof&&prof.via==='google')GG.disableAutoSelect()}catch(e){}prof=null;try{localStorage.removeItem(KEY);localStorage.removeItem('tesserra_user')}catch(e){}chip();show()}
 
 /* ---------------- in and out ---------------- */
-function enter(go){if(!prof){signIn(go);return}hide();if(go==='kiln'){setTimeout(()=>{try{window.LAB_AI&&LAB_AI.open()}catch(e){}},120)}else if(go)location.hash=go}
-function show(){if(!O)build();open=true;O.classList.add('on');H.classList.add('tsOn');syncNav();SC.scrollTop=0;scrollY0=0;reveal();start();setTimeout(()=>{try{O.querySelector('.tsHero .tsPri').focus({preventScroll:true})}catch(e){}},50)}
+function enter(go){if(!prof){signIn(go,'up');return}hide();if(go==='kiln'){setTimeout(()=>{try{window.LAB_AI&&LAB_AI.open()}catch(e){}},120)}else if(go)location.hash=go}
+function show(){if(!O)build();open=true;O.classList.add('on');H.classList.add('tsOn');H.classList.remove('tsWait');syncNav();SC.scrollTop=0;scrollY0=0;reveal();start();setTimeout(()=>{try{O.querySelector('.tsHero .tsPri').focus({preventScroll:true})}catch(e){}},50)}
 function hide(){if(!O)return;open=false;O.classList.remove('on');H.classList.remove('tsOn');if(raf)cancelAnimationFrame(raf);raf=0}
 /* the explorer in the menu of the site: the picture, the name, Front page and Sign out */
 function chip(){const side=D.querySelector('#side .brand');if(!side)return;let c=D.getElementById('tsChip');if(!prof){if(c)c.remove();return}
- if(!c){c=el('div');c.id='tsChip';side.after(c)}c.textContent='';const me=el('button','tsChipMe');me.type='button';me.innerHTML=avSvg(prof.av||0,20);const n=el('b','',' ');n.setAttribute('data-notr','');me.appendChild(n);showName(n);c.appendChild(me);
+ if(!c){c=el('div');c.id='tsChip';side.after(c)}c.textContent='';const me=el('button','tsChipMe');me.type='button';me.appendChild(meIcon(20));const n=el('b','',' ');n.setAttribute('data-notr','');me.appendChild(n);showName(n);c.appendChild(me);
  const m=el('div','tsChipMenu');m.hidden=true;m.appendChild(btn('tsChipItem','Front page',()=>{m.hidden=true;show()}));m.appendChild(btn('tsChipItem','Sign out',()=>{m.hidden=true;signOut()}));c.appendChild(m);me.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden}}
 D.addEventListener('click',()=>{const m=D.querySelector('.tsChipMenu');if(m)m.hidden=true});
 addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'&&signBox&&!signBox.hidden){signBox.hidden=true;e.stopPropagation()}},true);
 D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else start()});
 /* automated test browsers go straight in, unless a test asks for the front page */
 let skip=false;try{skip=navigator.webdriver&&localStorage.getItem('tesserra-show')!=='1'}catch(e){}
-chip();if(!prof&&!skip)show();
+chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
 window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 
 </script>
-</body>
-</html>
-
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
-<!-- Floating Google Sign-In Box (Top Right) -->
-<div id="google-auth-box" style="position: fixed; top: 16px; right: 16px; z-index: 9999; background: #18181b; padding: 8px 12px; border-radius: 10px; border: 1px solid #3f3f46; display: flex; align-items: center; gap: 10px; color: white; font-family: sans-serif; font-size: 14px;">
-  <div id="g_id_onload"
-        data-client_id="36050131428-57c5ojfn4bvo1v5lp36kk5v2cergtbpk.apps.googleusercontent.com"
-       data-callback="handleGoogleSignIn"
-       data-auto_prompt="false">
-  </div>
-  <div class="g_id_signin" data-type="standard" data-theme="filled_black" data-size="medium"></div>
-  <div id="user-profile" style="display: none; align-items: center; gap: 8px;">
-    <img id="user-pic" src="" alt="Profile" style="width: 28px; height: 28px; border-radius: 50%;" />
-    <span id="user-name"></span>
-    <button onclick="signOutGoogle()" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12px;">Sign out</button>
-  </div>
-</div>
-
-<script>
-  function handleGoogleSignIn(response) {
-    const payload = JSON.parse(atob(response.credential.split('.')[1]));
-    localStorage.setItem('tesserra_user', JSON.stringify(payload));
-    showUser(payload);
-  }
-
-  function showUser(user) {
-    document.querySelector('.g_id_signin').style.display = 'none';
-    const profile = document.getElementById('user-profile');
-    profile.style.display = 'flex';
-    document.getElementById('user-pic').src = user.picture;
-    document.getElementById('user-name').textContent = user.given_name || user.name;
-  }
-
-  function signOutGoogle() {
-    localStorage.removeItem('tesserra_user');
-    document.getElementById('user-profile').style.display = 'none';
-    document.querySelector('.g_id_signin').style.display = 'block';
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('tesserra_user');
-    if (saved) showUser(JSON.parse(saved));
-  });
-</script>
+<!-- Stripe subscription -->
 <a href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" style="background: #635bff; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block; font-family: sans-serif;">
   Subscribe to intotesserra ($4.99/mo)
 </a>
+</body>
+</html>
