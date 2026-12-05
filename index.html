@@ -1029,6 +1029,29 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .tsAv.on{border-color:#ff9a52;background:#2a1a0f;box-shadow:0 0 0 2px rgba(255,141,69,.25)}
 .tsGo{width:100%;margin-top:16px}
 .tsNote{margin:12px 0 0;font-size:12px;color:#8f8172}
+/* ---- v41: plans and pricing ---- */
+.prPlans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:8px 0 22px}
+.prPlan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;background:var(--card,#16120f)}
+.prPlan.prBest{border-color:#ff9a52;box-shadow:0 0 0 1px rgba(255,154,82,.35),0 18px 50px rgba(255,120,50,.12)}
+.prBadge{position:absolute;top:-11px;left:22px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#ff9a52,#ff7a3d);color:#1c0d03}
+.prName{font-size:15px;font-weight:600;color:var(--mute);margin:2px 0 6px}
+.prPrice{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.prPrice b{font-size:40px;line-height:1.1;font-weight:600;color:var(--ink)}
+.prPrice span{color:var(--mute);font-size:14px}
+.prSub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.prList{list-style:none;margin:0 0 20px!important;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.prList li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;margin:0!important}
+.prList li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:rgba(88,214,180,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2358d6b4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.prSoon{font-size:11px;font-weight:600;color:#ffb27a;border:1px solid rgba(255,178,122,.35);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.prBtn{justify-content:center;width:100%;padding:11px 16px!important;font-size:15px!important;font-weight:600;text-decoration:none;border-radius:999px!important;box-sizing:border-box}
+.prBtn.pri{background:linear-gradient(135deg,#ff9a52,#ff7a3d)!important;border-color:transparent!important;color:#1c0d03!important}
+.prBtn[aria-disabled="true"]{opacity:.6;pointer-events:none}
+.prSafe{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--soft);margin-top:10px}
+.prThanks{border:1px solid rgba(88,214,180,.45);background:rgba(88,214,180,.08);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px}
+.prThanks[hidden]{display:none}
+.prFaq details{border-bottom:1px solid var(--line);padding:12px 2px}
+.prFaq summary{cursor:pointer;font-weight:500;font-size:15px}
+.prFaq details p{margin:8px 0 2px;color:var(--mute);font-size:14.5px}
 /* the explorer in the site's menu */
 #tsChip{position:relative;margin:2px 10px 8px}
 .tsChipMe{display:flex;align-items:center;gap:8px;width:100%;background:var(--card,#16120f);border:1px solid var(--line,#2f2620);color:var(--ink,#ebdfd0);border-radius:10px;padding:6px 10px;font:inherit;font-size:13.5px;cursor:pointer;text-align:start}
@@ -1133,6 +1156,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
     <a class="lcard" href="#exercises"><div class="n">PRACTICE</div><div class="t">Exercises</div><div class="d">Count, predict and calculate your way through 4D.</div></a>
     <a class="lcard" href="#shapes"><div class="n">RESOURCES</div><div class="t">Shape library</div><div class="d">All six regular 4D shapes, live and rotating.</div></a>
     <a class="lcard" href="#facts"><div class="n">RESOURCES</div><div class="t">4D fact file</div><div class="d">The numbers, rules and records of 4D on one page.</div></a>
+    <a class="lcard" href="#pricing"><div class="n">PRO</div><div class="t">Tesserra Pro</div><div class="d">The strongest Kiln and more. See the plans and prices.</div></a>
     <a class="lcard" href="#prefs"><div class="n">SETTINGS</div><div class="t">Language</div><div class="d">Read Tesserra in your own language.</div></a>
   </div>
 </section>
@@ -2037,6 +2061,52 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   <div class="gl" id="glossGrid"></div>
 </section>
 
+<!-- ================= PLANS AND PRICING ================= -->
+<section class="page" id="p-pricing">
+  <span class="tag">Tesserra Pro</span>
+  <h1>Plans and pricing</h1>
+  <p class="lead">Tesserra is free to learn. Go Pro to get the strongest Kiln and more, and to help Tesserra grow.</p>
+  <div class="prThanks" id="prThanks" hidden role="status"><b>Thank you for going Pro!</b> Your payment went through. A receipt is on its way to your email.</div>
+  <div class="prPlans">
+    <div class="prPlan">
+      <div class="prName">Explorer</div>
+      <div class="prPrice"><b>Free</b></div>
+      <p class="prSub">Everything you need to learn 4D.</p>
+      <ul class="prList">
+        <li>All 16 lessons and quizzes</li>
+        <li>The 4D lab and the shape library</li>
+        <li>4D Craft, the practice world and the W-Scanner game</li>
+        <li>Kiln, the AI of Tesserra</li>
+        <li>Read aloud and every language</li>
+      </ul>
+      <a class="btn prBtn" href="#home">Keep exploring</a>
+    </div>
+    <div class="prPlan prBest">
+      <span class="prBadge">Pro</span>
+      <div class="prName">Tesserra Pro</div>
+      <div class="prPrice"><b>$4.99</b><span>/ month</span></div>
+      <p class="prSub">For explorers who want more.</p>
+      <ul class="prList">
+        <li>Everything in Explorer</li>
+        <li>Kiln Pro: a stronger AI that thinks deeper <span class="prSoon">Soon</span></li>
+        <li>Bigger 4D games and worlds with Kiln <span class="prSoon">Soon</span></li>
+        <li>Your games and art saved to your account <span class="prSoon">Soon</span></li>
+        <li>New Pro features first</li>
+        <li>Support Tesserra and help it grow</li>
+      </ul>
+      <a class="btn pri prBtn" id="prBuy" href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Go Pro</a>
+      <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
+    </div>
+  </div>
+  <h2>Questions</h2>
+  <div class="prFaq">
+    <details><summary>How do I pay?</summary><p>Press Go Pro. Stripe opens a safe payment page where you pay by card. Tesserra never sees your card number.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, any time. You keep Pro until the end of the month you paid for.</p></details>
+    <details><summary>What stays free?</summary><p>All the lessons, games, the lab and Kiln stay free. Pro adds more on top.</p></details>
+    <details><summary>Which email do I use?</summary><p>Use the same email as your Google account on Tesserra, so we can match your Pro plan to you.</p></details>
+  </div>
+</section>
+
 <!-- ================= SETTINGS ================= -->
 <section class="page" id="p-prefs">
   <span class="tag">Settings</span>
@@ -2216,6 +2286,7 @@ const NAV=[
  ['Build',[['make-4d','How to make 4D','tool']]],
  ['Practice',[['lab','4D lab','flask'],['exercises','Exercises','pencil'],['quiz','Final quiz','check']]],
  ['Resources',[['shapes','Shape library','shapes'],['facts','4D fact file','facts'],['glossary','Glossary','abc']]],
+ ['Tesserra Pro',[['pricing','Plans and pricing','star']]],
  ['Settings',[['prefs','Settings and language','gear']]]];
 const TITLES={};
 $('navList').innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,t,ic])=>{TITLES[id]=[g,t];return `<a class="nav" href="#${id}" data-id="${id}">${svg(ic)}<span>${t}</span><span class="tick">✓</span></a>`}).join('')).join('');
@@ -2761,7 +2832,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','lab','exercises','quiz','shapes','facts','glossary','prefs'];
+const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -15834,7 +15905,7 @@ let O,SC,CV,cx,signBox,navSign,navUp,navEnter,secs=[],open=false;
 function build(){O=el('div');O.id='tsLand';O.setAttribute('aria-label','Tesserra');
  CV=el('canvas');CV.id='tsSky';CV.setAttribute('aria-hidden','true');O.appendChild(CV);
  const nav=el('header','tsNav');const br=el('a','tsBrand');br.href='#';br.innerHTML=LOGO;const bn=el('span','tsName','Tesserra');bn.setAttribute('data-notr','');br.appendChild(bn);br.onclick=e=>{e.preventDefault();SC.scrollTo({top:0,behavior:'smooth'})};nav.appendChild(br);
- const links=el('nav','tsLinks');[['Learn',1],['Kiln',2],['Play',3]].forEach(([l,i])=>{const a=btn('tsLink',l,()=>goSec(i));if(l==='Kiln')a.setAttribute('data-notr','');links.appendChild(a)});nav.appendChild(links);
+ const links=el('nav','tsLinks');[['Learn',1],['Kiln',2],['Play',3],['Pricing','#pricing']].forEach(([l,i])=>{const a=btn('tsLink',l,()=>typeof i==='string'?enter(i):goSec(i));if(l==='Kiln')a.setAttribute('data-notr','');links.appendChild(a)});nav.appendChild(links);
  nav.appendChild(el('span','tsSp'));navSign=btn('tsBtn tsGhost','Sign in',()=>signIn(null,'in'));nav.appendChild(navSign);navUp=btn('tsBtn tsPri','Sign up',()=>signIn(null,'up'));nav.appendChild(navUp);navEnter=btn('tsBtn tsPri','Enter Tesserra',()=>enter());nav.appendChild(navEnter);O.appendChild(nav);
  SC=el('div','tsScroll');O.appendChild(SC);
  SECTIONS.forEach((S,i)=>{const s=el('section','tsSec'+(S.hero?' tsHero':S.end?' tsEnd':' tsSide'+(i%2?' tsLeft':' tsRight')));s.dataset.i=i;
@@ -15967,13 +16038,14 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFr
 /* automated test browsers go straight in, unless a test asks for the front page */
 let skip=false;try{skip=navigator.webdriver&&localStorage.getItem('tesserra-show')!=='1'}catch(e){}
 chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
+/* v41: Go Pro opens Stripe with the explorer's Google email filled in, and their Google id to match the payment to them */
+(function(){const b=D.getElementById('prBuy');if(!b)return;const base=b.href;
+ const set=()=>{let u=base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
+ set();b.addEventListener('pointerdown',set);b.addEventListener('focus',set);
+ try{const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'){D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
 window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 
 </script>
-<!-- Stripe subscription -->
-<a href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" style="background: #635bff; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block; font-family: sans-serif;">
-  Subscribe to intotesserra ($4.99/mo)
-</a>
 </body>
 </html>
