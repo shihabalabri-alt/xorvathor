@@ -16009,7 +16009,7 @@ function onGoogle(r){let p;try{p=jwt(r.credential)}catch(e){if(gMsg)gMsg.textCon
    Sign up: name, email, password -> a code is sent to the email -> the code confirms the account.
    Sign in: email and password. Forgot password: a code by email -> Create a new password -> the blue Confirm button.
    SB_URL and SB_KEY are the project's address and its public (anon) key: safe to be in the page. */
-const SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
+const SB_URL='https://btgdzgkznhlmjuqndnsd.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0Z2R6Z2t6bmhsbWp1cW5kbnNkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDE4NzMsImV4cCI6MjExMjAxNzg3M30.4zm56qOb8CN2jdyBL3D6tf20gvEhKfuf5uWJmGgdNwo';
 let SBc=null,SBp=null;
 function sb(){if(SBc)return Promise.resolve(SBc);if(!SB_URL||!SB_KEY||SB_URL.indexOf('__')===0)return Promise.resolve(null);if(SBp)return SBp;
  SBp=new Promise(res=>{const s=D.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.async=true;
