@@ -75,14 +75,29 @@ Deno.serve(async (req) => {
       const email = (o.customer_details?.email ?? o.customer_email ?? "").toLowerCase();
       let uid = UUID.test(o.client_reference_id ?? "") ? o.client_reference_id : null;
       if (!uid && email) uid = await userIdByEmail(email);
-      if (!uid) return new Response(JSON.stringify({ skipped: "no account for this payment", email }), { status: 200 });
+      if (!uid) {
+        // paid before making an account: keep it waiting; the account made later with this email claims it (trigger on auth.users)
+        if (!email) return new Response(JSON.stringify({ skipped: "no email" }), { status: 200 });
+        await rest("pending_subscriptions?on_conflict=email", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({ email, plan, status: "active", stripe_customer: o.customer ?? null, stripe_subscription: o.subscription ?? null }),
+        });
+        return new Response(JSON.stringify({ pending: true }), { status: 200 });
+      }
       await upsert({ user_id: uid, email, plan, status: "active", stripe_customer: o.customer ?? null, stripe_subscription: o.subscription ?? null });
     } else if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
       const rows = await rest(`subscriptions?stripe_customer=eq.${encodeURIComponent(o.customer)}&select=user_id`);
-      if (!rows?.length) return new Response(JSON.stringify({ skipped: "unknown customer" }));
       const price = o.items?.data?.[0]?.price?.id;
       const live = ["active", "trialing", "past_due"].includes(o.status) && ev.type !== "customer.subscription.deleted";
       const plan = live ? (PLAN_BY_PRICE[price] ?? "pro") : "free";
+      if (!rows?.length) {
+        // still waiting for its account: keep the waiting row up to date
+        await rest(`pending_subscriptions?stripe_customer=eq.${encodeURIComponent(o.customer)}`, {
+          method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ plan, status: live ? o.status : "canceled" }),
+        });
+        return new Response(JSON.stringify({ skipped: "no account yet" }));
+      }
       for (const r of rows) {
         await upsert({ user_id: r.user_id, plan, status: ev.type === "customer.subscription.deleted" ? "canceled" : o.status, stripe_subscription: o.id, current_period_end: periodEnd(o) });
       }

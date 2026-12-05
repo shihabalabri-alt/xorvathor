@@ -1071,6 +1071,62 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .prMax{border-color:rgba(127,165,255,.55);box-shadow:0 0 0 1px rgba(127,165,255,.25),0 18px 50px rgba(80,120,255,.12)}
 .prBadgeMax{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;color:#0b0d1c!important}
 .prMaxBtn{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;border-color:transparent!important;color:#0b0d1c!important}
+.prAgree{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:-6px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;line-height:1.5;cursor:pointer}
+.prAgree input{width:18px;height:18px;margin-top:2px;accent-color:#ff8d45;flex:none;cursor:pointer}
+.prAgree.prShake{animation:prShake .4s;border-color:#ff8076}
+@keyframes prShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.prAgreeMsg{min-height:0;margin:4px 0 14px;color:#ffb27a;font-size:14px}
+.prAgreeMsg:empty{display:none}
+.prManage{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.prManage[hidden]{display:none}
+.prManage span{color:var(--mute);font-size:14px}
+.prManage .btn{text-decoration:none}
+/* v47: the look of Pro (gold) and Max (violet and blue) */
+html[data-plan="pro"]{--acc:#ffb83d;--acc2:#ffd27a;--accbg:#3a2a0c;--accink:#1f1400}
+html[data-plan="max"]{--acc:#9b8cff;--acc2:#c3b8ff;--accbg:#221c47;--accink:#0b0d1c;--teal:#7fd3ff}
+html[data-plan="pro"] #space::after,html[data-plan="max"] #space::after{content:"";position:absolute;inset:0;pointer-events:none}
+html[data-plan="pro"] #space::after{background:radial-gradient(ellipse at 80% 0%,rgba(255,190,70,.20),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(255,140,40,.14),transparent 60%)}
+html[data-plan="max"] #space::after{background:radial-gradient(ellipse at 85% 5%,rgba(150,120,255,.28),transparent 55%),radial-gradient(ellipse at 5% 95%,rgba(80,160,255,.22),transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(200,120,255,.08),transparent 70%)}
+html[data-plan="pro"]:not(.space){background:radial-gradient(ellipse at 80% 0%,#2a1d08,#0b0908 60%) fixed}
+html[data-plan="max"]:not(.space){background:radial-gradient(ellipse at 80% 0%,#1d1840,#07060f 60%) fixed}
+html[data-plan="max"] #side{background:#0d0b1c;border-color:#2a2550}
+html[data-plan="max"] #top{background:rgba(10,9,24,.9);border-bottom-color:#2a2550}
+html[data-plan="max"] .info,html[data-plan="max"] .lcard{border-color:#2c2754}
+html[data-plan="pro"] #top{box-shadow:inset 0 -1px 0 rgba(255,184,61,.35)}
+html[data-plan="max"] #top{box-shadow:inset 0 -1px 0 rgba(155,140,255,.45)}
+html[data-plan="max"] .btn.pri,html[data-plan="max"] .tsPri{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;border-color:transparent!important;color:#0b0d1c!important}
+html[data-plan="pro"] .btn.pri,html[data-plan="pro"] .tsPri{background:linear-gradient(135deg,#ffd27a,#ffa53d)!important;border-color:transparent!important;color:#1f1400!important}
+html[data-plan="pro"] .nav.on,html[data-plan="max"] .nav.on{box-shadow:inset 3px 0 0 var(--acc)}
+html[data-plan="pro"] #side .brand .logo{box-shadow:0 0 18px rgba(255,184,61,.55)}
+html[data-plan="max"] #side .brand .logo{box-shadow:0 0 22px rgba(155,140,255,.7)}
+html[data-plan="pro"] #side .brand::after,html[data-plan="max"] #side .brand::after{font-size:11px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:999px;margin-left:6px;align-self:center}
+html[data-plan="pro"] #side .brand::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+html[data-plan="max"] #side .brand::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+html[data-plan="pro"] ::selection{background:#7a5a12}
+html[data-plan="max"] ::selection{background:#3f3480}
+/* the welcome */
+.tsWelcome{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,3,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden;animation:tsWIn .4s ease}
+@keyframes tsWIn{from{opacity:0}to{opacity:1}}
+.tsWCard{position:relative;z-index:2;max-width:420px;width:100%;padding:30px 26px 24px;border-radius:24px;background:#0e0b10;text-align:center;font-family:Inter,system-ui,sans-serif;animation:tsWPop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tsWPop{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.tsW-pro .tsWCard{border:1px solid rgba(255,184,61,.55);box-shadow:0 0 0 1px rgba(255,184,61,.15),0 30px 100px rgba(255,150,40,.25)}
+.tsW-max .tsWCard{border:1px solid rgba(155,140,255,.6);box-shadow:0 0 0 1px rgba(155,140,255,.2),0 30px 110px rgba(120,110,255,.35)}
+.tsWCrown{font-size:54px;line-height:1;margin-bottom:8px;animation:tsWFloat 2.4s ease-in-out infinite}
+@keyframes tsWFloat{50%{transform:translateY(-6px) rotate(-4deg)}}
+.tsWKick{font-size:12px;letter-spacing:.24em;font-weight:700;margin-bottom:6px}
+.tsW-pro .tsWKick{color:#ffd27a}.tsW-max .tsWKick{color:#c3b8ff}
+.tsWCard .tsH2{font-size:30px;margin-bottom:8px}
+.tsWList{list-style:none;padding:0;margin:4px 0 20px;text-align:start;display:flex;flex-direction:column;gap:8px;color:#e6dccf}
+.tsWList li::before{content:"✦ ";color:#ffb83d}
+.tsW-max .tsWList li::before{color:#9b8cff}
+.tsWCard .tsBtn{width:100%}
+.tsW-pro .tsWCard .tsPri{background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+.tsW-max .tsWCard .tsPri{background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+.tsWSpark{position:absolute;top:-10px;width:8px;height:8px;border-radius:2px;z-index:1;animation:tsWFall linear infinite;opacity:.9}
+.tsW-pro .tsWSpark{background:#ffc24a}.tsW-pro .tsWSpark:nth-child(3n){background:#ff8d45}.tsW-pro .tsWSpark:nth-child(4n){background:#fff1c9}
+.tsW-max .tsWSpark{background:#9b8cff}.tsW-max .tsWSpark:nth-child(3n){background:#7fd3ff}.tsW-max .tsWSpark:nth-child(4n){background:#ff9de0}
+@keyframes tsWFall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.tsWSpark{display:none}.tsWCrown,.tsWCard,.tsWelcome{animation:none}}
 .prMineBox{border:1px solid rgba(255,178,122,.35);background:rgba(255,154,82,.07);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:15px;color:var(--ink)}
 .prMineBox[hidden]{display:none}
 .prBuy.prMine{opacity:.75;pointer-events:none}
@@ -2153,11 +2209,15 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
     </div>
   </div>
+  <label class="prAgree" id="prAgree"><input type="checkbox" id="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. I understand my plan starts right away, renews every month until I cancel, and <b>payments are non-refundable</b>.</span></label>
+  <p class="prAgreeMsg" id="prAgreeMsg" role="status"></p>
+  <div class="prManage" id="prManage"><a class="btn" id="prPortal" href="https://billing.stripe.com/p/login/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Manage my subscription</a><span>See receipts, change your card, or cancel.</span></div>
   <h2>Questions</h2>
   <div class="prFaq">
+    <details><summary>Can I get my money back?</summary><p>No. Plans start right away, so all payments are final and non-refundable. You can cancel any time, and you keep your plan until the end of the month you paid for. See the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</p></details>
     <details><summary>How does the free trial work?</summary><p>When you make an account, you get 7 days with everything in Pro. No card is needed. After 7 days you keep the free plan, or you choose Pro or Max.</p></details>
     <details><summary>How do I pay?</summary><p>Press Go Pro or Go Max. Stripe opens a safe payment page where you pay by card. XorVathor never sees your card number.</p></details>
-    <details><summary>Can I cancel?</summary><p>Yes, any time. You keep your plan until the end of the month you paid for.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes, any time, from Manage my subscription on this page. You keep your plan until the end of the month you paid for, and you are not charged again.</p></details>
     <details><summary>What is the difference between Pro and Max?</summary><p>Both open every lesson and game. Max gives you Kiln Max, our strongest AI: it thinks deeper, searches the web, builds bigger games and you can ask it the most each day.</p></details>
     <details><summary>Which email do I use?</summary><p>Use the same email as your XorVathor account, so your plan is matched to you.</p></details>
   </div>
@@ -16221,7 +16281,17 @@ async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')
 function planOf(){if(!prof)return'none';if(prof.plan==='pro'||prof.plan==='max')return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
 function trialEnd(){const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
 window.TESSERRA_PLAN=()=>planOf();
-function planUI(){const pl=planOf();H.dataset.plan=pl;
+/* v47: the first time a plan is Pro or Max on this device: a welcome, with what opened */
+function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===pl)return;upd({welcomed:pl});
+ const w=el('div','tsWelcome tsW-'+pl);w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');const c=el('div','tsWCard');
+ c.appendChild(el('div','tsWCrown',pl==='max'?'💎':'👑'));c.appendChild(el('div','tsWKick',pl==='max'?'XORVATHOR MAX':'XORVATHOR PRO'));
+ c.appendChild(el('h2','tsH2',pl==='max'?'Welcome to Max!':'Welcome to Pro!'));
+ c.appendChild(el('p','tsP',pl==='max'?'You have the strongest XorVathor. Here is what is open for you now:':'Thank you for going Pro. Here is what is open for you now:'));
+ const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Every lesson, game and quiz','The biggest 4D games and worlds','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Every 4D game','Your games and art saved','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
+ const go=btn('tsBtn tsPri tsBig','Let\u2019s go',()=>w.remove());c.appendChild(go);w.appendChild(c);
+ for(let i=0;i<40;i++){const p=el('i','tsWSpark');p.style.left=Math.random()*100+'%';p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';p.style.animationDuration=(2.4+Math.random()*2).toFixed(2)+'s';w.appendChild(p)}
+ w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
+function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);const mg=D.getElementById('prManage');if(mg)mg.hidden=!(pl==='pro'||pl==='max');
  /* the pricing page: the plan you have, and how long the trial still runs */
  D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Go Pro'))});
  let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
@@ -16248,7 +16318,12 @@ try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new 
 /* v44: Go Pro and Go Max open Stripe with the explorer's email filled in, and their account id to match the payment to them */
 (function(){const bs=[...D.querySelectorAll('.prBuy')];bs.forEach(b=>{b.dataset.base=b.getAttribute('href')});
  const set=b=>{let u=b.dataset.base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
- bs.forEach(b=>{set(b);b.addEventListener('pointerdown',()=>set(b));b.addEventListener('focus',()=>set(b))});
+ bs.forEach(b=>{set(b);b.addEventListener('pointerdown',()=>set(b));b.addEventListener('focus',()=>set(b));
+  b.addEventListener('click',e=>{const m=D.getElementById('prAgreeMsg'),box=D.getElementById('prAgreeBox');if(m)m.textContent='';
+   if(!prof||prof.via==='local'){e.preventDefault();if(m)m.textContent=tr('Make a free account first, so your plan is saved to you.');signIn('#pricing','up');return}
+   if(box&&!box.checked){e.preventDefault();if(m)m.textContent=tr('Please tick the box to agree to the Terms and Conditions first.');const a=D.getElementById('prAgree');if(a){a.classList.remove('prShake');void a.offsetWidth;a.classList.add('prShake')}return}
+   set(b)})});
+ const po=D.getElementById('prPortal');if(po){const pb=po.getAttribute('href');const ps=()=>{po.href=pb+(prof&&prof.email?'?prefilled_email='+encodeURIComponent(prof.email):'')};ps();po.addEventListener('pointerdown',ps)}
  try{const sp=new URLSearchParams(location.search),p=sp.get('paid');if(p){const t=D.getElementById('prThanksT');if(t)t.textContent=tr(p==='max'?'Welcome to XorVathor Max!':'Welcome to XorVathor Pro!');D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
 window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
