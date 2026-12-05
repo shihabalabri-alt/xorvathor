@@ -1165,9 +1165,76 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .xgPad button.xgHint{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a,0 0 18px rgba(255,184,61,.7);animation:xgHint .8s ease-in-out infinite alternate}
 @keyframes xgHint{to{box-shadow:0 0 0 2px #ffd27a,0 0 4px rgba(255,184,61,.3)}}
 .tag.xgTagMax{background:#221c47;color:#c3b8ff}
-#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
+#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
 #navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
-#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+/* v49: game upgrades */
+.xgOver{align-items:stretch;justify-content:flex-start}
+.xgOverIn{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:center;margin:auto;max-width:980px;width:100%}
+.xgMain{flex:1.4 1 320px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.xgSide{flex:1 1 250px;display:flex;flex-direction:column;gap:12px;max-width:360px;width:100%}
+.xgBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.xgDaily{font-size:15px;padding:12px 18px}
+.xgScore{font:800 clamp(38px,6vw,64px)/1 'JetBrains Mono',ui-monospace,monospace;color:#fff;text-shadow:0 0 30px rgba(255,255,255,.35);margin:4px 0}
+.xgNew{font:800 15px Inter,system-ui,sans-serif;color:#ffd27a;letter-spacing:.06em;animation:xgPulse 1s ease-in-out infinite alternate}
+@keyframes xgPulse{to{opacity:.55;transform:scale(1.04)}}
+.xgRank{font-size:13px;color:#a9a4c8;min-height:18px}
+.xgBoard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:start}
+.xgTabs{display:flex;gap:6px;margin-bottom:8px}
+.xgTabs button{flex:1;border:1px solid rgba(255,255,255,.12);background:transparent;color:#cfcbe6;border-radius:9px;padding:6px 8px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.xgTabs button.on{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.xgList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;min-height:60px}
+.xgList li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;font-size:13px;color:#e6e3f5}
+.xgList li:nth-child(odd){background:rgba(255,255,255,.03)}
+.xgList li span{width:24px;text-align:center;font-weight:700;color:#a9a4c8}
+.xgList li b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xgList li i{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700}
+.xgList li.me{background:rgba(255,210,122,.14)!important;color:#ffe3a6}
+.xgList li.xgDim{color:#8f8aa8;font-size:12.5px;line-height:1.5;justify-content:center;text-align:center;background:none!important}
+.xgMedals{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.xgMedals span{position:relative;font-size:20px;filter:grayscale(1) brightness(.45);cursor:help}
+.xgMedals span.on{filter:none;text-shadow:0 0 12px rgba(255,210,122,.7)}
+.xgMedals span i{display:none}
+.xgMedals em{width:100%;text-align:center;font-style:normal;font-size:12px;color:#a9a4c8}
+.xgToasts{position:absolute;right:12px;top:64px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;z-index:3}
+.xgToast{display:flex;flex-direction:column;gap:2px;max-width:280px;padding:10px 14px;border-radius:12px;background:rgba(14,11,24,.92);border:1px solid rgba(255,255,255,.14);color:#fff;font:13px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:xgTIn .35s cubic-bezier(.2,1.4,.4,1)}
+.xgToast b{font-weight:700}.xgToast span{color:#cfcbe6;font-size:12px}
+.xgToast.xgTAch{border-color:rgba(255,210,122,.6);box-shadow:0 0 24px rgba(255,190,80,.3),0 10px 30px rgba(0,0,0,.5)}
+.xgToast.out{opacity:0;transform:translateX(20px);transition:.5s}
+@keyframes xgTIn{from{opacity:0;transform:translateX(40px) scale(.9)}}
+.xgTools button{font-size:16px}
+.xgGL{image-rendering:auto}
+.xg:fullscreen{background:#000;padding:12px;display:flex;flex-direction:column;overflow:auto}
+.xg:fullscreen .xgBox{flex:1;height:auto;min-height:0}
+.xg:-webkit-full-screen{background:#000;padding:12px;display:flex;flex-direction:column}
+.xg:-webkit-full-screen .xgBox{flex:1;height:auto}
+/* the Game Hall */
+.xgHallTop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 18px}
+.xgHallTop div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.xgHallTop b{font-size:15px}.xgHallTop span{font-size:13px;color:var(--mute)}
+.xgCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.xgCard{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.xgCard:hover{transform:translateY(-3px)}
+.xgC-pro:hover{border-color:rgba(255,184,61,.6);box-shadow:0 14px 40px rgba(255,160,50,.15)}
+.xgC-max:hover{border-color:rgba(155,140,255,.7);box-shadow:0 14px 40px rgba(120,110,255,.22)}
+.xgCArt{height:120px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.xgC-pro .xgCArt{background:radial-gradient(circle at 30% 20%,rgba(255,210,122,.45),transparent 60%),radial-gradient(circle at 80% 90%,rgba(255,120,60,.35),transparent 60%),#1a1209}
+.xgC-max .xgCArt{background:radial-gradient(circle at 25% 25%,rgba(127,165,255,.5),transparent 60%),radial-gradient(circle at 80% 85%,rgba(255,120,220,.35),transparent 60%),#0d0b1c}
+.xgCArt span{font-size:54px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));transition:transform .3s}
+.xgCard:hover .xgCArt span{transform:scale(1.15) rotate(-6deg)}
+.xgCBody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.xgCTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xgCTop h3{margin:0;font-size:19px}
+.xgCTop em{font:700 10px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.1em;padding:3px 8px;border-radius:999px}
+.xgC-pro .xgCTop em{background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+.xgC-max .xgCTop em{background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+.xgCBody p{margin:0;color:var(--mute);font-size:14px;line-height:1.5;flex:1}
+.xgCStats{display:flex;gap:6px}
+.xgCStats span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:10px;background:rgba(255,255,255,.04);font-size:11px;color:var(--mute)}
+.xgCStats b{font:700 15px 'JetBrains Mono',ui-monospace,monospace;color:var(--ink)}
+.xgCGo{font-weight:700;color:var(--acc2)}
+.xgCNeed{color:var(--mute)}
+.xgCLocked .xgCArt span{filter:grayscale(.7) brightness(.7)}
 .tsLockBox.tsLockMax{border-color:rgba(155,140,255,.5)}
 @media (max-width:640px){.xgBox{height:min(62vh,520px);min-height:360px}.xgHud{gap:4px 14px;padding:10px 12px}.xgHud b{font-size:14px}.xgPad button{min-width:40px;height:40px}}
 .prMineBox{border:1px solid rgba(255,178,122,.35);background:rgba(255,154,82,.07);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:15px;color:var(--ink)}
@@ -2142,6 +2209,27 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 </section>
 
 <!-- ================= PRO AND MAX GAMES ================= -->
+<section class="page" id="p-arcade">
+  <span class="tag amber">XorVathor games</span>
+  <h1>Game Hall</h1>
+  <p class="lead">Five 4D games you won't find anywhere else. Each one has a daily challenge that is the same for every player, a world top 10, and six medals to win.</p>
+  <div class="xgHall"></div>
+</section>
+
+<section class="page" id="p-slice-diver">
+  <span class="tag xgTagMax">Max game</span>
+  <h1>Slice Diver</h1>
+  <p class="lead">Dive down a tunnel full of real 4D objects, drawn live on your graphics card. You see only their 3D slice. Shift your W and they grow, shrink and vanish.</p>
+  <div class="xgRoot" data-xg="diver"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Every object is 4D</h3><p>The hyperspheres, tesseracts, duocylinders and spheritori in the tunnel are true four-dimensional shapes, spinning in the XW plane. The screen shows the 3D slice of each one at your W, so they change shape as they turn and as you move.</p></div>
+    <div class="info"><h3>Dodging through W</h3><p>A hypersphere is biggest at its own W and shrinks to nothing a little way off. Move your W away from an object's W and its slice gets smaller, then disappears. You fly straight through the place where it was.</p></div>
+    <div class="info"><h3>Phase walls</h3><p>Red phase walls fill the whole tunnel, so you can't steer around them. They are thin in W, so shift your W outside the red band on the gauge and they vanish. Each one you pass through is worth 250 points.</p></div>
+    <div class="info"><h3>The W gauge</h3><p>The bar on the right shows the W range each object fills in the next 30 metres: grey for objects, red for walls and gold dots for orbs. The triangle is your W. Keep it in the gaps and on the gold.</p></div>
+  </div>
+</section>
+
 <section class="page" id="p-shadow-lock">
   <span class="tag amber">Pro game</span>
   <h1>Shadow Lock</h1>
@@ -2288,6 +2376,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Kiln Pro: a strong AI for questions, ideas and help</li>
         <li>All 16 lessons, quizzes and exercises</li>
         <li>Pro games: Shadow Lock and the W-Drift 4D maze</li>
+        <li>World top 10, daily challenges and medals in every game</li>
         <li>Kiln builds 4D games and art with you</li>
         <li>Your games and art saved to your account</li>
       </ul>
@@ -2303,7 +2392,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Everything in Pro</li>
         <li>Kiln Max: our strongest AI, that thinks deepest</li>
         <li>Kiln searches the web for fresh answers</li>
-        <li>Max games: Orbit Zero (real 4D gravity) and Hypersnake</li>
+        <li>Max games: Slice Diver (a live 3D world of 4D objects), Orbit Zero (real 4D gravity) and Hypersnake</li>
         <li>Kiln builds the biggest 4D games and worlds</li>
         <li>The most Kiln messages every day</li>
         <li>New games and features first, before anyone</li>
@@ -2500,7 +2589,7 @@ const svg=(n)=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
 const NAV=[
  ['Overview',[['home','Home','home'],['basics','The basics','seed'],['what-is-4d','What is 4D','info']]],
  ['Play',[['craft','4D Craft','blocks'],['world','4D practice world','globe'],['game','W-Scanner game','game']]],
- ['Pro and Max games',[['shadow-lock','Shadow Lock','rot'],['w-drift','W-Drift maze','grid'],['orbit-zero','Orbit Zero','planet'],['hypersnake','Hypersnake','game']]],
+ ['Pro and Max games',[['arcade','Game Hall','star'],['shadow-lock','Shadow Lock','rot'],['w-drift','W-Drift maze','grid'],['slice-diver','Slice Diver','flip'],['orbit-zero','Orbit Zero','planet'],['hypersnake','Hypersnake','game']]],
  ['Lessons 1 to 6',[['lesson-1','1 · Building dimensions','cube'],['lesson-2','2 · The fourth direction','dir'],['lesson-3','3 · Shadows','lamp'],['lesson-4','4 · Slices','knife'],['lesson-5','5 · Rotation in 4D','rot'],['lesson-6','6 · The six 4D shapes','star']]],
  ['Lessons 7 to 16',[["lesson-7", "7 · Measuring in 4D", "ruler"], ["lesson-8", "8 · Counting every part", "grid"], ["lesson-9", "9 · The hypersphere", "ball"], ["lesson-10", "10 · Unfolding: nets", "net"], ["lesson-11", "11 · 4D tricks", "flip"], ["lesson-12", "12 · A 4D world", "planet"], ["lesson-13", "13 · Time and spacetime", "clock"], ["lesson-14", "14 · Five dimensions and more", "stairs"], ["lesson-15", "15 · The story of 4D", "scroll"], ["lesson-16", "16 · 4D at work", "chip"]]],
  ['Build',[['make-4d','How to make 4D','tool']]],
@@ -3052,7 +3141,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','shadow-lock','w-drift','orbit-zero','hypersnake','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
+const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','shadow-lock','w-drift','slice-diver','orbit-zero','hypersnake','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -16376,7 +16465,7 @@ chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
    4D Craft and the W-Scanner game; the rest shows a lock and the way to Pro. */
 const DAY=864e5,TRIAL_DAYS=7;
 const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','shadow-lock','w-drift']);
-const MAXONLY=new Set(['orbit-zero','hypersnake']);
+const MAXONLY=new Set(['slice-diver','orbit-zero','hypersnake']);
 function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
@@ -16392,7 +16481,7 @@ function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===p
  c.appendChild(el('div','tsWCrown',pl==='max'?'💎':'👑'));c.appendChild(el('div','tsWKick',pl==='max'?'XORVATHOR MAX':'XORVATHOR PRO'));
  c.appendChild(el('h2','tsH2',pl==='max'?'Welcome to Max!':'Welcome to Pro!'));
  c.appendChild(el('p','tsP',pl==='max'?'You have the strongest XorVathor. Here is what is open for you now:':'Thank you for going Pro. Here is what is open for you now:'));
- const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Max games: Orbit Zero and Hypersnake','Every Pro game, lesson and quiz','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Pro games: Shadow Lock and W-Drift','Your games and art saved','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
+ const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Max games: Slice Diver, Orbit Zero, Hypersnake','Every Pro game, lesson and quiz','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Pro games: Shadow Lock and W-Drift','World rankings and daily challenges','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
  const go=btn('tsBtn tsPri tsBig','Let\u2019s go',()=>w.remove());c.appendChild(go);w.appendChild(c);
  for(let i=0;i<40;i++){const p=el('i','tsWSpark');p.style.left=Math.random()*100+'%';p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';p.style.animationDuration=(2.4+Math.random()*2).toFixed(2)+'s';w.appendChild(p)}
  w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
@@ -16412,7 +16501,7 @@ function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);const mg=D.get
 function gate(){const id=location.hash.replace('#','');D.querySelectorAll('.tsLockBox').forEach(x=>x.remove());D.querySelectorAll('.page.tsLocked').forEach(x=>x.classList.remove('tsLocked'));
  const pl0=planOf(),mx=MAXONLY.has(id);if(mx?pl0==='max':(pl0!=='free'||!LOCK.has(id)))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
  const b=el('div','tsLockBox'+(mx?' tsLockMax':''));b.appendChild(el('div','tsLockIc',mx?'💎':'🔒'));b.appendChild(el('h2','tsH2',mx?'This is a XorVathor Max game':'This is part of XorVathor Pro'));
- b.appendChild(el('p','tsP',mx?'Orbit Zero and Hypersnake are made for Max. Go Max to play them, with every Pro game and Kiln Max.':'Your 7-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
+ b.appendChild(el('p','tsP',mx?'Slice Diver, Orbit Zero and Hypersnake are made for Max. Go Max to play them, with every Pro game and Kiln Max.':'Your 7-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
  const r=el('div','tsRow');const go=el('a','tsBtn tsPri tsBig','See Pro and Max');go.href='#pricing';r.appendChild(go);const bk=el('a','tsBtn tsGhost tsBig','Lessons 1 to 4');bk.href='#lesson-1';r.appendChild(bk);b.appendChild(r);
  sec.insertBefore(b,sec.firstChild)}
 addEventListener('hashchange',()=>setTimeout(gate,0));
@@ -16430,7 +16519,7 @@ try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new 
    set(b)})});
  const po=D.getElementById('prPortal');if(po){const pb=po.getAttribute('href');const ps=()=>{po.href=pb+(prof&&prof.email?'?prefilled_email='+encodeURIComponent(prof.email):'')};ps();po.addEventListener('pointerdown',ps)}
  try{const sp=new URLSearchParams(location.search),p=sp.get('paid');if(p){const t=D.getElementById('prThanksT');if(t)t.textContent=tr(p==='max'?'Welcome to XorVathor Max!':'Welcome to XorVathor Pro!');D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
-window.TESSERRA={show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
+window.TESSERRA={sb,show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 
 </script>
