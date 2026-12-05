@@ -1,4 +1,4 @@
-// Tesserra: Stripe tells this function when someone pays, changes plan or cancels.
+// XorVathor: Stripe tells this function when someone pays, changes plan or cancels.
 // It checks Stripe's signature, then writes the person's plan into public.subscriptions.
 // Secrets (Supabase project secrets): STRIPE_WEBHOOK_SECRET. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY come with every function.
 
