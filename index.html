@@ -1127,6 +1127,49 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .tsW-max .tsWSpark{background:#9b8cff}.tsW-max .tsWSpark:nth-child(3n){background:#7fd3ff}.tsW-max .tsWSpark:nth-child(4n){background:#ff9de0}
 @keyframes tsWFall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.tsWSpark{display:none}.tsWCrown,.tsWCard,.tsWelcome{animation:none}}
+/* v48: Pro and Max games */
+.xg{margin:6px 0 16px}
+.xgBox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#06050b;height:min(70vh,600px);min-height:400px}
+.xg-pro .xgBox{border-color:rgba(255,184,61,.4);box-shadow:0 0 50px rgba(255,160,50,.08)}
+.xg-max .xgBox{border-color:rgba(155,140,255,.5);box-shadow:0 0 60px rgba(120,110,255,.14)}
+.page .xgBox canvas{filter:none}
+.xgBox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.xgHud{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 16px;pointer-events:none;font-family:'JetBrains Mono',ui-monospace,monospace;color:#ecebf7}
+.xgHud div{display:flex;flex-direction:column;line-height:1.15}
+.xgHud span{font-size:10px;letter-spacing:.16em;opacity:.55}
+.xgHud b{font-size:16px;font-weight:700}
+.xgOver{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:4px;background:rgba(6,5,12,.84);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#e6e3f5;overflow:auto}
+.xgOver[hidden]{display:none}
+.xgTier{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.26em;padding:4px 11px;border-radius:999px}
+.xg-pro .xgTier{background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+.xg-max .xgTier{background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+.xgTitle{font:800 clamp(30px,5.4vw,54px)/1.05 Inter,system-ui,sans-serif;letter-spacing:.07em;margin:10px 0 6px;-webkit-background-clip:text;background-clip:text;color:transparent}
+.xg-pro .xgTitle{background-image:linear-gradient(135deg,#fff1c9,#ffb83d 70%,#ff8d45)}
+.xg-max .xgTitle{background-image:linear-gradient(135deg,#d8e4ff,#9b8cff 55%,#ff9de0)}
+.xgOver p{max-width:580px;margin:3px 0;line-height:1.55;color:#cfcbe6;font-size:15px}
+.xgKeys{font-size:13px;color:#a9a4c8;margin:8px 0 14px;line-height:2}
+.xgKeys b{color:#fff;background:rgba(255,255,255,.09);padding:1px 6px;border-radius:5px;font-family:'JetBrains Mono',ui-monospace,monospace}
+.xgGo{font-size:17px;padding:12px 34px}
+.xg-max .xgGo{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;color:#0b0d1c!important;border-color:transparent!important}
+.xg-pro .xgGo{background:linear-gradient(135deg,#ffd27a,#ffa53d)!important;color:#1f1400!important;border-color:transparent!important}
+.xgBest{font-size:13px;color:#a9a4c8;margin-top:4px}
+.xgMsg{font-size:14px;color:#ffb27a;min-height:18px;margin-top:6px}
+.xgPad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 6px}
+.xgGrp{display:flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.xgGrp>span{font:700 12px 'JetBrains Mono',ui-monospace,monospace;padding:0 7px;color:var(--mute)}
+.xgGrp.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.xgGrp.sel>span{color:var(--acc2)}
+.xgPad button{min-width:44px;height:42px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.xgPad button:hover{border-color:var(--acc)}
+.xgPad button.on{background:var(--accbg);border-color:var(--acc)}
+.xgPad button.xgHint{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a,0 0 18px rgba(255,184,61,.7);animation:xgHint .8s ease-in-out infinite alternate}
+@keyframes xgHint{to{box-shadow:0 0 0 2px #ffd27a,0 0 4px rgba(255,184,61,.3)}}
+.tag.xgTagMax{background:#221c47;color:#c3b8ff}
+#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
+#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+.tsLockBox.tsLockMax{border-color:rgba(155,140,255,.5)}
+@media (max-width:640px){.xgBox{height:min(62vh,520px);min-height:360px}.xgHud{gap:4px 14px;padding:10px 12px}.xgHud b{font-size:14px}.xgPad button{min-width:40px;height:40px}}
 .prMineBox{border:1px solid rgba(255,178,122,.35);background:rgba(255,154,82,.07);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:15px;color:var(--ink)}
 .prMineBox[hidden]{display:none}
 .prBuy.prMine{opacity:.75;pointer-events:none}
@@ -1136,7 +1179,7 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .tsPB-trial{background:rgba(88,214,180,.16);color:#58d6b4}
 #navList a.nav.tsNavLock{opacity:.55}
 #navList a.nav.tsNavLock .tick{display:none}
-#navList a.nav.tsNavLock::after{content:"🔒";font-size:11px;margin-left:auto}
+#navList a.nav.tsNavLock::after{content:"🔒"!important;font-size:11px;margin-left:auto;background:none!important;padding:0!important}
 .page.tsLocked>*:not(.tsLockBox){filter:blur(7px);opacity:.35;pointer-events:none;user-select:none}
 .tsLockBox{position:sticky;top:12px;z-index:5;max-width:560px;margin:24px auto 28px;padding:26px 24px;border-radius:20px;background:#0e0b10;border:1px solid rgba(255,178,122,.35);box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center;font-family:Inter,system-ui,sans-serif}
 .tsLockBox .tsH2{font-size:24px}
@@ -2098,6 +2141,65 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   </div>
 </section>
 
+<!-- ================= PRO AND MAX GAMES ================= -->
+<section class="page" id="p-shadow-lock">
+  <span class="tag amber">Pro game</span>
+  <h1>Shadow Lock</h1>
+  <p class="lead">A tesseract is locked in the fourth dimension. Turn it in the six planes of 4D space until it fits its glowing ghost exactly.</p>
+  <div class="xgRoot" data-xg="shadow"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Six ways to turn</h3><p>In 3D an object turns around a line, so there are three ways to turn it. In 4D an object turns in a flat plane, and four directions make six planes: XY, XZ, YZ, which you know, and XW, YW, ZW, which only exist in 4D.</p></div>
+    <div class="info"><h3>Why it turns inside out</h3><p>In a W turn, part of the tesseract moves toward us in W and grows, while another part moves away and shrinks. That is why the small inner cube seems to swap with the big outer one.</p></div>
+    <div class="info"><h3>Reading the colours</h3><p>Every edge is coloured by the direction it points in when the tesseract is still: X red, Y green, Z blue, W gold. The gold corner is the corner at plus one in every direction.</p></div>
+    <div class="info"><h3>Scoring</h3><p>Each turn is one eighth of a full circle. You get points for every lock you open, more for spare moves and for speed. Running out of moves costs one of three lives. A hint costs 30 points.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-w-drift">
+  <span class="tag amber">Pro game</span>
+  <h1>W-Drift</h1>
+  <p class="lead">A maze in four directions. You can only ever see one flat slice of it. Find the three shards and reach the portal before the drift clock runs out.</p>
+  <div class="xgRoot" data-xg="wdrift"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Slices</h3><p>Each slice is a flat maze in X and Y. A blue triangle in a room is a door up or down in Z. A gold triangle is a door across in W. Use them to jump to another slice.</p></div>
+    <div class="info"><h3>The 4D map</h3><p>The small map shows every slice: Z goes across, W goes up. It shows where you are, which slices hold shards, and the slice with the portal.</p></div>
+    <div class="info"><h3>Phase energy</h3><p>Every jump to another slice uses one point of phase energy. It comes back one point every 2.5 seconds, so plan your route through the fourth dimension.</p></div>
+    <div class="info"><h3>Levels</h3><p>The maze grows from 3 rooms on each side, 81 rooms in all, to 5 on each side: 625 rooms. Each portal you reach adds time to the clock.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-orbit-zero">
+  <span class="tag xgTagMax">Max game</span>
+  <h1>Orbit Zero</h1>
+  <p class="lead">Fly a probe around a 4D star. In four dimensions gravity weakens with the cube of the distance, so no orbit is stable. Keep correcting, and touch every beacon.</p>
+  <div class="xgRoot" data-xg="orbit"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Real 4D physics</h3><p>In our 3D world gravity weakens with the square of the distance, and orbits can last forever. In 4D it weakens with the cube. A tiny push makes an orbit spiral in or fly away, so planets could not exist in a 4D universe.</p></div>
+    <div class="info"><h3>Seeing Z and W</h3><p>The screen shows X and Y, with Z tilted upward. W cannot be shown, so it is a colour: blue for minus W, white for zero, gold for plus W. The gauges on the right show your Z and W and the nearest beacon’s.</p></div>
+    <div class="info"><h3>Catching a beacon</h3><p>A beacon drawn with a solid ring is in your W. A dashed ring is off in W: the label tells you how far. Thrust in W with Q and E until the ring turns solid, then fly into it.</p></div>
+    <div class="info"><h3>Fuel and lives</h3><p>Thrust uses fuel, and each level starts with a full tank. Leftover fuel gives bonus points. Falling into the star or drifting into deep space costs a life.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-hypersnake">
+  <span class="tag xgTagMax">Max game</span>
+  <h1>Hypersnake</h1>
+  <p class="lead">Snake on a 5 by 5 by 5 by 5 board: 625 rooms, all 25 slices on screen at once, and eight directions to turn.</p>
+  <div class="xgRoot" data-xg="snake"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Reading the board</h3><p>The big grid is made of 25 small boards. Boards side by side are one step apart in Z. Boards above and below are one step apart in W. Your slice glows blue, and the slice with food has a pink frame.</p></div>
+    <div class="info"><h3>Eight directions</h3><p>Arrows move in X and Y. Q and E move in Z, to the next board left or right. F and R move in W, to the next board down or up. You can never turn straight back.</p></div>
+    <div class="info"><h3>Your slice</h3><p>On wide screens the big board on the right is your slice. Blue and gold rings mark your body in the slices one step away in Z or W, so you can see what is waiting next door.</p></div>
+    <div class="info"><h3>Food and prisms</h3><p>The line at the bottom tells you how far the food is in each direction. Every 5 meals a rainbow prism appears for a short time: it gives 60 points and cuts your tail by two.</p></div>
+  </div>
+</section>
+
+<script src="games4d.js" defer></script>
+
 <!-- ================= GLOSSARY ================= -->
 
 <!-- ================= FACT FILE ================= -->
@@ -2168,7 +2270,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <div class="prPrice"><b>Free</b></div>
       <p class="prSub">7 days with everything, then the basics stay free.</p>
       <ul class="prList">
-        <li>7-day free trial of everything in Pro</li>
+        <li>7-day free trial of everything in Pro, with the Pro games</li>
         <li>After the trial: Kiln Lite, a few questions a day</li>
         <li>Lessons 1 to 4 and the basics</li>
         <li>The 4D lab and two games</li>
@@ -2185,7 +2287,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Everything in Explorer, with no limits on lessons</li>
         <li>Kiln Pro: a strong AI for questions, ideas and help</li>
         <li>All 16 lessons, quizzes and exercises</li>
-        <li>Every 4D game, with the new ones too</li>
+        <li>Pro games: Shadow Lock and the W-Drift 4D maze</li>
         <li>Kiln builds 4D games and art with you</li>
         <li>Your games and art saved to your account</li>
       </ul>
@@ -2201,6 +2303,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Everything in Pro</li>
         <li>Kiln Max: our strongest AI, that thinks deepest</li>
         <li>Kiln searches the web for fresh answers</li>
+        <li>Max games: Orbit Zero (real 4D gravity) and Hypersnake</li>
         <li>Kiln builds the biggest 4D games and worlds</li>
         <li>The most Kiln messages every day</li>
         <li>New games and features first, before anyone</li>
@@ -2397,6 +2500,7 @@ const svg=(n)=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
 const NAV=[
  ['Overview',[['home','Home','home'],['basics','The basics','seed'],['what-is-4d','What is 4D','info']]],
  ['Play',[['craft','4D Craft','blocks'],['world','4D practice world','globe'],['game','W-Scanner game','game']]],
+ ['Pro and Max games',[['shadow-lock','Shadow Lock','rot'],['w-drift','W-Drift maze','grid'],['orbit-zero','Orbit Zero','planet'],['hypersnake','Hypersnake','game']]],
  ['Lessons 1 to 6',[['lesson-1','1 · Building dimensions','cube'],['lesson-2','2 · The fourth direction','dir'],['lesson-3','3 · Shadows','lamp'],['lesson-4','4 · Slices','knife'],['lesson-5','5 · Rotation in 4D','rot'],['lesson-6','6 · The six 4D shapes','star']]],
  ['Lessons 7 to 16',[["lesson-7", "7 · Measuring in 4D", "ruler"], ["lesson-8", "8 · Counting every part", "grid"], ["lesson-9", "9 · The hypersphere", "ball"], ["lesson-10", "10 · Unfolding: nets", "net"], ["lesson-11", "11 · 4D tricks", "flip"], ["lesson-12", "12 · A 4D world", "planet"], ["lesson-13", "13 · Time and spacetime", "clock"], ["lesson-14", "14 · Five dimensions and more", "stairs"], ["lesson-15", "15 · The story of 4D", "scroll"], ["lesson-16", "16 · 4D at work", "chip"]]],
  ['Build',[['make-4d','How to make 4D','tool']]],
@@ -2948,7 +3052,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
+const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','shadow-lock','w-drift','orbit-zero','hypersnake','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -16271,7 +16375,8 @@ chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
    A new account has 7 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
    4D Craft and the W-Scanner game; the rest shows a lock and the way to Pro. */
 const DAY=864e5,TRIAL_DAYS=7;
-const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world']);
+const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','shadow-lock','w-drift']);
+const MAXONLY=new Set(['orbit-zero','hypersnake']);
 function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
@@ -16287,7 +16392,7 @@ function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===p
  c.appendChild(el('div','tsWCrown',pl==='max'?'💎':'👑'));c.appendChild(el('div','tsWKick',pl==='max'?'XORVATHOR MAX':'XORVATHOR PRO'));
  c.appendChild(el('h2','tsH2',pl==='max'?'Welcome to Max!':'Welcome to Pro!'));
  c.appendChild(el('p','tsP',pl==='max'?'You have the strongest XorVathor. Here is what is open for you now:':'Thank you for going Pro. Here is what is open for you now:'));
- const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Every lesson, game and quiz','The biggest 4D games and worlds','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Every 4D game','Your games and art saved','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
+ const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Max games: Orbit Zero and Hypersnake','Every Pro game, lesson and quiz','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Pro games: Shadow Lock and W-Drift','Your games and art saved','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
  const go=btn('tsBtn tsPri tsBig','Let\u2019s go',()=>w.remove());c.appendChild(go);w.appendChild(c);
  for(let i=0;i<40;i++){const p=el('i','tsWSpark');p.style.left=Math.random()*100+'%';p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';p.style.animationDuration=(2.4+Math.random()*2).toFixed(2)+'s';w.appendChild(p)}
  w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
@@ -16297,17 +16402,17 @@ function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);const mg=D.get
  let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
  if(sec&&!box){box=el('div','prMineBox');box.id='prMineBox';const pl0=sec.querySelector('.prPlans');sec.insertBefore(box,pl0)}
  if(box){const left=Math.max(0,Math.ceil((trialEnd()-Date.now())/DAY));
-  box.textContent=pl==='max'?tr('You have XorVathor Max. Thank you!'):pl==='pro'?tr('You have XorVathor Pro. Thank you!'):pl==='trial'?tr('Your free trial: ')+left+' '+tr(left===1?'day left. Everything is open.':'days left. Everything is open.'):pl==='free'?tr('Your free trial has ended. Go Pro or Max to open everything again.'):'';box.hidden=!box.textContent}
+  box.textContent=pl==='max'?tr('You have XorVathor Max. Thank you!'):pl==='pro'?tr('You have XorVathor Pro. Thank you!'):pl==='trial'?tr('Your free trial: ')+left+' '+tr(left===1?'day left. Everything in Pro is open.':'days left. Everything in Pro is open.'):pl==='free'?tr('Your free trial has ended. Go Pro or Max to open everything again.'):'';box.hidden=!box.textContent}
  /* the badge by your name in the menu */
  const me=D.querySelector('#tsChip .tsChipMe');if(me){let bd=me.querySelector('.tsPlanBadge');if(!bd){bd=el('span','tsPlanBadge');me.appendChild(bd)}
   bd.textContent=pl==='max'?'MAX':pl==='pro'?'PRO':pl==='trial'?tr('TRIAL'):'FREE';bd.className='tsPlanBadge tsPB-'+pl}
  /* locks in the menu */
- D.querySelectorAll('#navList a.nav').forEach(a=>a.classList.toggle('tsNavLock',pl==='free'&&LOCK.has(a.dataset.id)));
+ D.querySelectorAll('#navList a.nav').forEach(a=>a.classList.toggle('tsNavLock',(pl==='free'&&LOCK.has(a.dataset.id))||(pl!=='max'&&MAXONLY.has(a.dataset.id))));
  gate()}
 function gate(){const id=location.hash.replace('#','');D.querySelectorAll('.tsLockBox').forEach(x=>x.remove());D.querySelectorAll('.page.tsLocked').forEach(x=>x.classList.remove('tsLocked'));
- if(planOf()!=='free'||!LOCK.has(id))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
- const b=el('div','tsLockBox');b.appendChild(el('div','tsLockIc','🔒'));b.appendChild(el('h2','tsH2','This is part of XorVathor Pro'));
- b.appendChild(el('p','tsP','Your 7-day free trial has ended. Go Pro to open all 16 lessons, every 4D game, the exercises and the final quiz, and Kiln Pro.'));
+ const pl0=planOf(),mx=MAXONLY.has(id);if(mx?pl0==='max':(pl0!=='free'||!LOCK.has(id)))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
+ const b=el('div','tsLockBox'+(mx?' tsLockMax':''));b.appendChild(el('div','tsLockIc',mx?'💎':'🔒'));b.appendChild(el('h2','tsH2',mx?'This is a XorVathor Max game':'This is part of XorVathor Pro'));
+ b.appendChild(el('p','tsP',mx?'Orbit Zero and Hypersnake are made for Max. Go Max to play them, with every Pro game and Kiln Max.':'Your 7-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
  const r=el('div','tsRow');const go=el('a','tsBtn tsPri tsBig','See Pro and Max');go.href='#pricing';r.appendChild(go);const bk=el('a','tsBtn tsGhost tsBig','Lessons 1 to 4');bk.href='#lesson-1';r.appendChild(bk);b.appendChild(r);
  sec.insertBefore(b,sec.firstChild)}
 addEventListener('hashchange',()=>setTimeout(gate,0));
