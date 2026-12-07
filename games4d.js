@@ -932,7 +932,7 @@ void main(){
   }
 
   /* ================= THE GAME HALL ================= */
-  const CATS = [['brain', '🧩 Puzzle and brain', 'Think in four dimensions'], ['action', '⚡ Action and speed', 'Fast hands, fast eyes'], ['explore', '🌌 Explore and build', 'Big 4D worlds to wander and make'], ['strategy', '♟️ Strategy', 'Plan, build and defend'], ['relax', '🌙 Relax and feel good', 'Slow, calm and beautiful']];
+  const CATS = [['real4d', '🔷 Real 4D', 'Solid 4D shapes, drawn live in 3D slices'], ['brain', '🧩 Puzzle and brain', 'Think in four dimensions'], ['action', '⚡ Action and speed', 'Fast hands, fast eyes'], ['explore', '🌌 Explore and build', 'Big 4D worlds to wander and make'], ['strategy', '♟️ Strategy', 'Plan, build and defend'], ['relax', '🌙 Relax and feel good', 'Slow, calm and beautiful']];
   /* id, page, name, tier, icon, blurb, medals, category, outside (a game that is not made by this file) */
   const META = [
     ['shadow', 'shadow-lock', 'Shadow Lock', 'pro', '🔐', 'Turn four 4D shapes in six planes until they fit their ghost.', 6, 'brain'],
@@ -958,7 +958,7 @@ void main(){
       let body = '';
       if (cat === 'all') body = CATS.map(([k, l, sub]) => { const list = META.filter(m => m[7] === k); return list.length ? '<section class="xgCat"><h2>' + l + '<span>' + sub + '</span></h2><div class="xgCards">' + list.map(card).join('') + '</div></section>' : '' }).join('');
       else { const list = META.filter(m => cat === 'max' ? m[3] === 'max' : m[7] === cat), c = CATS.find(x => x[0] === cat); body = '<section class="xgCat"><h2>' + (c ? c[1] + '<span>' + c[2] + '</span>' : '💎 Max only<span>The biggest games, for XorVathor Max</span>') + '</h2><div class="xgCards">' + list.map(card).join('') + '</div></section>' }
-      root.innerHTML = '<div class="xgHallTop"><div><b>🎮 ' + META.length + ' games</b><span>In five categories</span></div><div><b>🏅 ' + medals + ' of ' + total + ' medals</b><span>Win medals in every game</span></div><div><b>📅 Daily challenge</b><span>New one in ' + left + '. The same game for every player.</span></div><div><b>🌍 World top 10</b><span>In every game, for signed-in players</span></div></div>' + tabs + body;
+      root.innerHTML = '<div class="xgHallTop"><div><b>🎮 ' + META.length + ' games</b><span>In six categories</span></div><div><b>🏅 ' + medals + ' of ' + total + ' medals</b><span>Win medals in every game</span></div><div><b>📅 Daily challenge</b><span>New one in ' + left + '. The same game for every player.</span></div><div><b>🌍 World top 10</b><span>In every game, for signed-in players</span></div></div>' + tabs + body;
       root.querySelectorAll('.xgCats button').forEach(b => b.onclick = () => { cat = b.dataset.c; store.set('hall-cat', cat); render() })
     }
     HALLS.push(render); render(); addEventListener('hashchange', () => { if (location.hash === '#arcade') render() }); setInterval(() => { if (location.hash === '#arcade' && !D.hidden) render() }, 60000)
