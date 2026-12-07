@@ -1074,11 +1074,11 @@ html.tsWait body>*:not(#tsLand){visibility:hidden!important}
 .prMax{border-color:rgba(127,165,255,.55);box-shadow:0 0 0 1px rgba(127,165,255,.25),0 18px 50px rgba(80,120,255,.12)}
 .prBadgeMax{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;color:#0b0d1c!important}
 .prMaxBtn{background:linear-gradient(135deg,#7fa5ff,#b28cff)!important;border-color:transparent!important;color:#0b0d1c!important}
-.prAgree{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:-6px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;line-height:1.5;cursor:pointer}
+.prAgree{display:flex;gap:9px;align-items:flex-start;text-align:left;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);font-size:13px;line-height:1.45;cursor:pointer}
 .prAgree input{width:18px;height:18px;margin-top:2px;accent-color:#ff8d45;flex:none;cursor:pointer}
 .prAgree.prShake{animation:prShake .4s;border-color:#ff8076}
 @keyframes prShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.prAgreeMsg{min-height:0;margin:4px 0 14px;color:#ffb27a;font-size:14px}
+.prAgreeMsg{min-height:0;margin:6px 0 0;color:#ffb27a;font-size:13px;text-align:left}
 .prAgreeMsg:empty{display:none}
 .prManage{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
 .prManage[hidden]{display:none}
@@ -1168,9 +1168,9 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .xgPad button.xgHint{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a,0 0 18px rgba(255,184,61,.7);animation:xgHint .8s ease-in-out infinite alternate}
 @keyframes xgHint{to{box-shadow:0 0 0 2px #ffd27a,0 0 4px rgba(255,184,61,.3)}}
 .tag.xgTagMax{background:#221c47;color:#c3b8ff}
-#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
-#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
-#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
+#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="fold-runner"]::after,#navList a.nav[data-id="hyper-garden"]::after,#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after,#navList a.nav[data-id="fourfold-siege"]::after,#navList a.nav[data-id="craft"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
+#navList a.nav[data-id="shadow-lock"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="fold-runner"]::after,#navList a.nav[data-id="hyper-garden"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after,#navList a.nav[data-id="fourfold-siege"]::after,#navList a.nav[data-id="craft"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
 /* v49: game upgrades */
 .xgOver{align-items:stretch;justify-content:flex-start}
 .xgOverIn{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:center;margin:auto;max-width:980px;width:100%}
@@ -1215,6 +1215,48 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .xgHallTop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 18px}
 .xgHallTop div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .xgHallTop b{font-size:15px}.xgHallTop span{font-size:13px;color:var(--mute)}
+/* v51: settings like a real site */
+#p-prefs .st{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}
+#p-prefs .stNav{position:sticky;top:80px;display:flex;flex-direction:column;gap:2px}
+#p-prefs .stNav button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 12px;border-radius:8px;font:500 14px Inter,system-ui,sans-serif;color:var(--mute)}
+#p-prefs .stNav button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+#p-prefs .stNav button.on{background:rgba(255,255,255,.09);color:var(--ink);font-weight:600}
+#p-prefs .stNav button:focus-visible{outline:2px solid #7fa5ff;outline-offset:1px}
+#p-prefs .stSec{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 18px;scroll-margin-top:84px;overflow:hidden}
+#p-prefs .stSec>h2{font-size:15.5px;font-weight:600;margin:0;padding:15px 20px;border-bottom:1px solid var(--line)}
+#p-prefs .stRow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px;border-bottom:1px solid var(--line)}
+#p-prefs .stRow:last-child{border-bottom:0}
+#p-prefs .stRow[hidden],#p-prefs .stRow.hidden{display:none}
+#p-prefs .stL{display:flex;flex-direction:column;gap:3px;min-width:0}
+#p-prefs .stL>b{font-size:14.5px;font-weight:600}
+#p-prefs .stL>span{font-size:13px;color:var(--mute);line-height:1.45}
+#p-prefs .stL>span b{color:var(--ink);font-weight:600}
+#p-prefs .stC{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:none}
+#p-prefs .stC .btn{font-size:13.5px;padding:8px 14px;text-decoration:none}
+#p-prefs .stNote{margin:0;padding:10px 20px 14px;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line)}
+#p-prefs .stNote:last-child{border-bottom:0}
+#p-prefs .stNote:empty{display:none}
+#p-prefs .stSeg{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+#p-prefs .stSeg .chip{border:0;border-radius:7px;background:transparent;padding:6px 12px;font-size:13px;box-shadow:none;margin:0;color:var(--mute)}
+#p-prefs .stSeg .chip:hover{color:var(--ink)}
+#p-prefs .stSeg .chip.on{background:var(--ink);color:#0b0a14}
+#p-prefs.noClaude .needClaude{display:none!important}
+.stSw{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.stSw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.stSw span{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.16);transition:background .2s}
+.stSw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.stSw input:checked+span{background:#4f8cff}
+.stSw input:checked+span::after{transform:translateX(18px)}
+.stSw input:focus-visible+span{outline:2px solid #7fa5ff;outline-offset:2px}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:760px){#p-prefs .st{grid-template-columns:1fr;gap:14px}#p-prefs .stNav{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}#p-prefs .stNav button{white-space:nowrap}#p-prefs .stRow{flex-direction:column;align-items:flex-start;gap:10px}#p-prefs .stC{justify-content:flex-start}}
+.xgCats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.xgCats button{font:600 13.5px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.xgCats button:hover{border-color:rgba(255,255,255,.3)}
+.xgCats button.on{background:var(--ink);color:#0b0a14;border-color:var(--ink)}
+.xgCat{margin:0 0 26px}.xgCat h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:20px}.xgCat h2 span{font-size:13.5px;font-weight:500;color:var(--mute)}
+.xgC-free .xgCTop em{background:#1e3a2b;color:#8ff0b5}
+.xgPad .xgSeeds button.on{outline:2px solid #ffd45e;outline-offset:1px}
 .xgCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .xgCard{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
 .xgCard:hover{transform:translateY(-3px)}
@@ -2217,7 +2259,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <section class="page" id="p-arcade">
   <span class="tag amber">XorVathor games</span>
   <h1>Game Hall</h1>
-  <p class="lead">Five 4D games you won't find anywhere else. Each one has a daily challenge that is the same for every player, a world top 10, and six medals to win.</p>
+  <p class="lead">Eleven 4D games you won't find anywhere else, in five categories. Pick a category, or see them all. Most have a daily challenge that is the same for every player, a world top 10, and six medals to win.</p>
   <div class="xgHall"></div>
 </section>
 
@@ -2291,7 +2333,58 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   </div>
 </section>
 
+<section class="page" id="p-tessera-merge">
+  <span class="tag amber">Pro game · Puzzle</span>
+  <h1>Tessera Merge</h1>
+  <p class="lead">Slide and merge numbered tiles inside a 3 by 3 by 3 by 3 hypercube. Every move pushes all 81 rooms one way, in one of the eight directions of 4D.</p>
+  <div class="xgRoot" data-xg="merge"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Nine slices, one hypercube</h3><p>The nine small boards are the nine 3D-free slices of the hypercube. Boards side by side are one step apart in Z, and boards above and below are one step apart in W.</p></div>
+    <div class="info"><h3>Merging across dimensions</h3><p>Two tiles that touch in Z or W sit on different boards. Press Q or E to slide everything in Z, and F or R to slide in W, and they meet. The best moves are often hidden there.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-fold-runner">
+  <span class="tag amber">Pro game · Action</span>
+  <h1>Fold Runner</h1>
+  <p class="lead">An endless road that exists in four layers of W at once. Only what is in your layer can touch you. Everything else is a ghost.</p>
+  <div class="xgRoot" data-xg="runner"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Four roads in one</h3><p>Every block, wall and hurdle belongs to one layer of W. Solid things are in your layer. Dashed outlines are in other layers, and you run straight through them.</p></div>
+    <div class="info"><h3>The W radar</h3><p>The four boxes on the right are the four layers. A red box means something is coming in your lane in that layer. A green box is safe. Shift into a green one.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-hyper-garden">
+  <span class="tag amber">Pro game · Relax</span>
+  <h1>Hyper Garden</h1>
+  <p class="lead">A quiet night garden where the flowers are four-dimensional. Plant, water, and watch them bloom into slowly turning 4D shapes. It keeps growing while you are away.</p>
+  <div class="xgRoot" data-xg="garden"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Four flowers</h3><p>Each flower blooms into a different 4D shape: the tesseract, the 16-cell, the 5-cell and the 24-cell. Gather light from the blooms to unlock the next kind.</p></div>
+    <div class="info"><h3>Come back later</h3><p>Your garden is saved on this device. Flowers grow by themselves in about half an hour, and new seeds arrive while you are away.</p></div>
+  </div>
+</section>
+
+<section class="page" id="p-fourfold-siege">
+  <span class="tag xgTagMax">Max game · Strategy</span>
+  <h1>Fourfold Siege</h1>
+  <p class="lead">Tower defense across four worlds of W. The same road runs through all four, and enemies jump between the worlds at the portals. Hold out for 25 waves.</p>
+  <div class="xgRoot" data-xg="siege"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>Four towers</h3><p><b>Pulse</b> fires fast single shots. <b>Nova</b> blasts a whole group. <b>Rift</b> shoots into its own world and the two next to it. <b>Anchor</b> slows enemies and stops them from changing W.</p></div>
+    <div class="info"><h3>Think in W</h3><p>At every portal an enemy moves one world up or down. Phasers jump on their own. Faint rings show enemies one world away, so you can see who is about to arrive.</p></div>
+    <div class="info"><h3>Upgrades</h3><p>Tap a tower to choose it, then Upgrade (up to level 3) or Sell for 60% of what you paid. Clearing a wave gives bonus gold.</p></div>
+    <div class="info"><h3>Bosses</h3><p>Every fifth wave ends with a boss. A boss that gets through costs five lives.</p></div>
+  </div>
+</section>
+
 <script src="games4d.js" defer></script>
+<script src="games4d-plus.js" defer></script>
 
 <!-- ================= GLOSSARY ================= -->
 
@@ -2355,18 +2448,18 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <section class="page" id="p-pricing">
   <span class="tag">XorVathor Pro and Max</span>
   <h1>Plans and pricing</h1>
-  <p class="lead">Try everything free for 7 days. Then keep learning for free, or go Pro or Max for the strongest Kiln and every 4D game.</p>
+  <p class="lead">Try everything free for 2 days. Then keep learning for free, or go Pro or Max for the strongest Kiln and every 4D game.</p>
   <div class="prThanks" id="prThanks" hidden role="status"><b id="prThanksT">Thank you!</b> Your payment went through. A receipt is on its way to your email.</div>
   <div class="prPlans">
     <div class="prPlan">
       <div class="prName">Explorer</div>
       <div class="prPrice"><b>Free</b></div>
-      <p class="prSub">7 days with everything, then the basics stay free.</p>
+      <p class="prSub">2 days with everything, then the basics stay free.</p>
       <ul class="prList">
-        <li>7-day free trial of everything in Pro, with the Pro games</li>
+        <li>2-day free trial of everything in Pro, with the Pro games</li>
         <li>After the trial: Kiln Lite, a few questions a day</li>
         <li>Lessons 1 to 4 and the basics</li>
-        <li>The 4D lab and two games</li>
+        <li>The 4D lab and the W-Scanner game</li>
         <li>Read aloud and every language</li>
       </ul>
       <a class="btn prBtn" href="#home">Start free</a>
@@ -2380,12 +2473,15 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Everything in Explorer, with no limits on lessons</li>
         <li>Kiln Pro: a strong AI for questions, ideas and help</li>
         <li>All 16 lessons, quizzes and exercises</li>
-        <li>Pro games: Shadow Lock and the W-Drift 4D maze</li>
+        <li>5 Pro games: Shadow Lock, W-Drift, Tessera Merge, Fold Runner and Hyper Garden</li>
+        <li>No ads</li>
         <li>World top 10, daily challenges and medals in every game</li>
         <li>Kiln builds 4D games and art with you</li>
         <li>Your games and art saved to your account</li>
       </ul>
       <a class="btn pri prBtn prBuy" data-plan="pro" href="https://buy.stripe.com/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Go Pro</a>
+      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every month until I cancel.</span></label>
+      <p class="prAgreeMsg" role="status"></p>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
     </div>
     <div class="prPlan prMax">
@@ -2397,24 +2493,26 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
         <li>Everything in Pro</li>
         <li>Kiln Max: our strongest AI, that thinks deepest</li>
         <li>Kiln searches the web for fresh answers</li>
-        <li>Max games: Slice Diver (a live 3D world of 4D objects), Orbit Zero (real 4D gravity) and Hypersnake</li>
+        <li>4D Craft: the full block world, survival and creative, in 0D to 4D</li>
+        <li>Max games: Fourfold Siege (4D strategy), Slice Diver, Orbit Zero and Hypersnake</li>
         <li>Kiln builds the biggest 4D games and worlds</li>
         <li>The most Kiln messages every day</li>
         <li>New games and features first, before anyone</li>
       </ul>
       <a class="btn prBtn prMaxBtn prBuy" data-plan="max" href="https://buy.stripe.com/test_aFa8wP8qteyhaNkgIv14401" target="_blank" rel="noopener">Go Max</a>
+      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every month until I cancel.</span></label>
+      <p class="prAgreeMsg" role="status"></p>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Stripe. Cancel any time.</span></div>
     </div>
   </div>
-  <label class="prAgree" id="prAgree"><input type="checkbox" id="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. I understand my plan starts right away, renews every month until I cancel, and <b>payments are non-refundable</b>.</span></label>
-  <p class="prAgreeMsg" id="prAgreeMsg" role="status"></p>
   <div class="prManage" id="prManage"><a class="btn" id="prPortal" href="https://billing.stripe.com/p/login/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Manage my subscription</a><span>See receipts, change your card, or cancel.</span></div>
   <h2>Questions</h2>
   <div class="prFaq">
-    <details><summary>Can I get my money back?</summary><p>No. Plans start right away, so all payments are final and non-refundable. You can cancel any time, and you keep your plan until the end of the month you paid for. See the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</p></details>
-    <details><summary>How does the free trial work?</summary><p>When you make an account, you get 7 days with everything in Pro. No card is needed. After 7 days you keep the free plan, or you choose Pro or Max.</p></details>
+    <details><summary>How does the free trial work?</summary><p>When you make an account, you get 2 days with everything in Pro. No card is needed. After 2 days you keep the free plan, or you choose Pro or Max.</p></details>
     <details><summary>How do I pay?</summary><p>Press Go Pro or Go Max. Stripe opens a safe payment page where you pay by card. XorVathor never sees your card number.</p></details>
-    <details><summary>Can I cancel?</summary><p>Yes, any time, from Manage my subscription on this page. You keep your plan until the end of the month you paid for, and you are not charged again.</p></details>
+    <details><summary>Cancellation</summary><p>Open Manage my subscription on this page and press Cancel. Your plan stays open until the end of the month you already paid for, and nothing more is charged after that.</p></details>
+    <details><summary>Is my payment safe?</summary><p>Yes. Payments are made on Stripe's secure page, the same one used by millions of shops. XorVathor never sees or stores your card number.</p></details>
+    <details><summary>Do Pro and Max have ads?</summary><p>No. Pro and Max have no ads at all, anywhere on XorVathor.</p></details>
     <details><summary>What is the difference between Pro and Max?</summary><p>Both open every lesson and game. Max gives you Kiln Max, our strongest AI: it thinks deeper, searches the web, builds bigger games and you can ask it the most each day.</p></details>
     <details><summary>Which email do I use?</summary><p>Use the same email as your XorVathor account, so your plan is matched to you.</p></details>
   </div>
@@ -2422,37 +2520,53 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 
 <!-- ================= SETTINGS ================= -->
 <section class="page" id="p-prefs">
-  <span class="tag">Settings</span>
   <h1>Settings</h1>
-  <p class="lead">Choose the language of XorVathor and how it reads aloud.</p>
-  <div class="info"><h3>Language</h3>
-    <p><span>XorVathor is now in:</span> <b id="setLangName" data-notr></b></p>
-    <div class="row" style="margin-top:12px"><button class="btn pri" id="setLangBtn">Choose a language</button><button class="btn hidden" id="setLangEn">Back to English</button></div>
-    <p class="cap" id="setLangNote"></p></div>
-  <div class="info"><h3>New languages</h3>
-    <p>Who translates a language that is not built in:</p>
-    <div class="row"><span class="chips" id="setTr"><button class="chip" type="button" data-t="own">My browser</button><button class="chip" type="button" data-t="claude">Claude</button></span></div>
-    <p class="cap">Your browser can translate many big languages by itself, on this computer. Claude can translate many more, but it uses your Claude plan and asks you first.</p></div>
-  <div class="info"><h3>Reading aloud</h3>
-    <p>Press the speaker on any card and XorVathor reads it to you in the language you chose.</p>
-    <div class="row" style="margin-top:12px"><span>Speed:</span><span class="chips" id="setRate"><button class="chip" data-r="0.8">Slow</button><button class="chip" data-r="1">Normal</button><button class="chip" data-r="1.25">Fast</button></span><button class="btn" id="setVoiceTest">Test the voice</button></div>
-    <div class="row hidden" id="setVoxRow" style="margin-top:10px"><span>If this device has no good voice:</span><span class="chips" id="setVox"><button class="chip" type="button" data-v="on">Use the Claude voice</button><button class="chip" type="button" data-v="off">Stay silent</button></span></div>
-    <p class="cap" id="setVoiceNote"></p></div>
-  <div class="info"><h3>Reading</h3>
-    <p>Make the words on every page bigger.</p>
-    <div class="row" style="margin-top:12px"><span>Text size:</span><span class="chips" id="setFs"><button class="chip" data-f="0">Normal size</button><button class="chip" data-f="1">Large</button><button class="chip" data-f="2">Very large</button></span></div>
-    <p class="cap">Every card also has an AI button. It explains the card in easier words.</p></div>
-  <div class="info"><h3>AI helper</h3>
-    <p>Who answers your questions:</p>
-    <div class="row"><span class="chips" id="setAi"><button class="chip" type="button" data-m="own" data-notr>Kiln</button><button class="chip" type="button" data-m="claude">Claude</button></span></div>
-    <p class="cap">Kiln is XorVathor's own AI. It is built into the site, answers at once and needs nothing else. It knows XorVathor and more than three thousand topics about the world. Claude knows much more, but it uses your Claude plan and asks you first.</p></div>
-  <div class="info"><h3>Background</h3>
-    <p>How the page behind the lessons looks:</p>
-    <div class="row"><span class="chips" id="setBg"><button class="chip" type="button" data-b="space">Galaxy</button><button class="chip" type="button" data-b="plain">Plain</button></span></div>
-    <p class="cap">Galaxy shows a night sky: stars, a galaxy that spells 4D, and sparks that rise like from a kiln. Plain is dark and calm, and best for a slow computer.</p></div>
-  <div class="info"><h3>Your progress</h3>
-    <p id="setProg"></p>
-    <div class="row" style="margin-top:12px"><button class="btn" id="setReset">Start all lessons again</button></div></div>
+  <p class="lead">Your account, language, accessibility and how XorVathor looks and sounds.</p>
+  <div class="st">
+    <nav class="stNav" aria-label="Settings sections">
+      <button type="button" data-s="account" class="on">Account</button>
+      <button type="button" data-s="lang">Language</button>
+      <button type="button" data-s="access">Accessibility</button>
+      <button type="button" data-s="look">Appearance</button>
+      <button type="button" data-s="games">Games and sound</button>
+      <button type="button" data-s="ai">AI assistant</button>
+      <button type="button" data-s="data">Privacy and data</button>
+    </nav>
+    <div class="stBody">
+      <section class="stSec" id="st-account"><h2>Account</h2>
+        <div class="stRow"><div class="stL"><b>Signed in as</b><span id="stWho">Not signed in</span></div><div class="stC"><button type="button" class="btn" id="stSign">Sign in</button></div></div>
+        <div class="stRow"><div class="stL"><b>Your plan</b><span id="stPlan">Explorer (free)</span></div><div class="stC"><a class="btn" href="#pricing">Plans and pricing</a></div></div>
+        <div class="stRow" id="stBillRow" hidden><div class="stL"><b>Billing</b><span>Receipts, payment card and cancellation, on Stripe</span></div><div class="stC"><a class="btn" id="stBilling" href="https://billing.stripe.com/p/login/test_9B69AT5ehbm56x4fEr14400" target="_blank" rel="noopener">Manage billing</a></div></div>
+      </section>
+      <section class="stSec" id="st-lang"><h2>Language</h2>
+        <div class="stRow"><div class="stL"><b>Display language</b><span>XorVathor is now in: <b id="setLangName" data-notr></b></span></div><div class="stC"><button type="button" class="btn hidden" id="setLangEn">English</button><button type="button" class="btn pri" id="setLangBtn">Change language</button></div></div>
+        <p class="stNote" id="setLangNote"></p>
+        <div class="stRow"><div class="stL"><b>Translation</b><span>Who translates languages that are not built in</span></div><div class="stC"><span class="chips stSeg" id="setTr"><button class="chip" type="button" data-t="own">Automatic</button><button class="chip" type="button" data-t="device">This device only</button><button class="chip needClaude" type="button" data-t="claude">Claude</button></span></div></div>
+        <p class="stNote">Automatic uses Google Translate and works in more than 240 languages, in every browser. This device only uses the translator built into your browser, when it has one, so no text leaves your computer.</p>
+      </section>
+      <section class="stSec" id="st-access"><h2>Accessibility</h2>
+        <div class="stRow"><div class="stL"><b>Text size</b><span>Make the words on every page bigger</span></div><div class="stC"><span class="chips stSeg" id="setFs"><button class="chip" data-f="0">Normal size</button><button class="chip" data-f="1">Large</button><button class="chip" data-f="2">Very large</button></span></div></div>
+        <div class="stRow"><div class="stL"><b>Reading speed</b><span>Press the speaker on any card to hear it read aloud</span></div><div class="stC"><span class="chips stSeg" id="setRate"><button class="chip" data-r="0.8">Slow</button><button class="chip" data-r="1">Normal</button><button class="chip" data-r="1.25">Fast</button></span><button type="button" class="btn" id="setVoiceTest">Test</button></div></div>
+        <div class="stRow hidden needClaude" id="setVoxRow"><div class="stL"><b>When this device has no voice</b><span>Use another voice to read aloud</span></div><div class="stC"><span class="chips stSeg" id="setVox"><button class="chip" type="button" data-v="on">Claude voice</button><button class="chip" type="button" data-v="off">Stay silent</button></span></div></div>
+        <p class="stNote" id="setVoiceNote"></p>
+        <div class="stRow"><div class="stL"><b>Reduce motion</b><span>Turn off moving backgrounds and animations</span></div><div class="stC"><label class="stSw"><input type="checkbox" id="stMotion" aria-label="Reduce motion"><span></span></label></div></div>
+      </section>
+      <section class="stSec" id="st-look"><h2>Appearance</h2>
+        <div class="stRow"><div class="stL"><b>Background</b><span>Galaxy shows a night sky behind the pages. Plain is calm and best for slow computers.</span></div><div class="stC"><span class="chips stSeg" id="setBg"><button class="chip" type="button" data-b="space">Galaxy</button><button class="chip" type="button" data-b="plain">Plain</button></span></div></div>
+      </section>
+      <section class="stSec" id="st-games"><h2>Games and sound</h2>
+        <div class="stRow"><div class="stL"><b>Game sound and music</b><span>Sound effects and music in every XorVathor game</span></div><div class="stC"><label class="stSw"><input type="checkbox" id="stSound" aria-label="Game sound and music"><span></span></label></div></div>
+        <div class="stRow"><div class="stL"><b>Game data on this device</b><span>Best scores, medals and your Hyper Garden. World rankings are not changed.</span></div><div class="stC"><button type="button" class="btn" id="stClearGames">Clear game data</button></div></div>
+      </section>
+      <section class="stSec" id="st-ai"><h2>AI assistant</h2>
+        <div class="stRow"><div class="stL"><b>Who answers your questions</b><span>Kiln is XorVathor's own AI, built into the site</span></div><div class="stC"><span class="chips stSeg" id="setAi"><button class="chip" type="button" data-m="own" data-notr>Kiln</button><button class="chip needClaude" type="button" data-m="claude">Claude</button></span></div></div>
+      </section>
+      <section class="stSec" id="st-data"><h2>Privacy and data</h2>
+        <div class="stRow"><div class="stL"><b>Lesson progress</b><span id="setProg"></span></div><div class="stC"><button type="button" class="btn" id="setReset">Start all lessons again</button></div></div>
+        <div class="stRow"><div class="stL"><b>Legal</b><span>How we use data, and the rules for plans and payments</span></div><div class="stC"><a class="btn" href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a><a class="btn" href="/terms.html" target="_blank" rel="noopener">Terms</a></div></div>
+      </section>
+    </div>
+  </div>
 </section>
 
 </div>
@@ -2593,8 +2707,12 @@ seed:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M
 const svg=(n)=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
 const NAV=[
  ['Overview',[['home','Home','home'],['basics','The basics','seed'],['what-is-4d','What is 4D','info']]],
- ['Play',[['craft','4D Craft','blocks'],['world','4D practice world','globe'],['game','W-Scanner game','game']]],
- ['Pro and Max games',[['arcade','Game Hall','star'],['shadow-lock','Shadow Lock','rot'],['w-drift','W-Drift maze','grid'],['slice-diver','Slice Diver','flip'],['orbit-zero','Orbit Zero','planet'],['hypersnake','Hypersnake','game']]],
+ ['Games',[['arcade','Game Hall: all games','star'],['game','W-Scanner (free)','game'],['world','4D practice world','globe']]],
+ ['Puzzle and brain',[['shadow-lock','Shadow Lock','rot'],['tessera-merge','Tessera Merge','grid']]],
+ ['Action and speed',[['slice-diver','Slice Diver','flip'],['hypersnake','Hypersnake','game'],['fold-runner','Fold Runner','dir']]],
+ ['Explore and build',[['craft','4D Craft','blocks'],['w-drift','W-Drift maze','net'],['orbit-zero','Orbit Zero','planet']]],
+ ['Strategy',[['fourfold-siege','Fourfold Siege','shapes']]],
+ ['Relax',[['hyper-garden','Hyper Garden','seed']]],
  ['Lessons 1 to 6',[['lesson-1','1 · Building dimensions','cube'],['lesson-2','2 · The fourth direction','dir'],['lesson-3','3 · Shadows','lamp'],['lesson-4','4 · Slices','knife'],['lesson-5','5 · Rotation in 4D','rot'],['lesson-6','6 · The six 4D shapes','star']]],
  ['Lessons 7 to 16',[["lesson-7", "7 · Measuring in 4D", "ruler"], ["lesson-8", "8 · Counting every part", "grid"], ["lesson-9", "9 · The hypersphere", "ball"], ["lesson-10", "10 · Unfolding: nets", "net"], ["lesson-11", "11 · 4D tricks", "flip"], ["lesson-12", "12 · A 4D world", "planet"], ["lesson-13", "13 · Time and spacetime", "clock"], ["lesson-14", "14 · Five dimensions and more", "stairs"], ["lesson-15", "15 · The story of 4D", "scroll"], ["lesson-16", "16 · 4D at work", "chip"]]],
  ['Build',[['make-4d','How to make 4D','tool']]],
@@ -3146,7 +3264,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','shadow-lock','w-drift','slice-diver','orbit-zero','hypersnake','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
+const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','shadow-lock','w-drift','slice-diver','orbit-zero','hypersnake','tessera-merge','fold-runner','hyper-garden','fourfold-siege','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -4416,7 +4534,7 @@ window.MC4D={open(){$('mc').classList.remove('mc-hidden');S.open=true;if(!booted
   setDim,runCmd,say,FL,CH,buildRoom,checkRoom,flatTarget,flatPoint,unstick,setHidden,isNight,tToTicks,ticksToT,sleep,inSlice,solidAt,drawFlat,weatherUi}};
 })();
 
-document.getElementById('craftPlay').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();MC4D.open()};
+document.getElementById('craftPlay').onclick=()=>{if(window.TESSERRA_PLAN&&TESSERRA_PLAN()!=='max'){location.hash='#pricing';return}if(window.speechSynthesis)speechSynthesis.cancel();MC4D.open()};
 </script>
 
 <div id="lgO"><div id="lgBox" role="dialog" tabindex="-1">
@@ -4426,7 +4544,7 @@ document.getElementById('craftPlay').onclick=()=>{if(window.speechSynthesis)spee
    <div id="lgAZ" data-notr></div>
    <div id="lgCountRow"><span>Languages in this list:</span> <span id="lgCount" data-notr></span></div></div>
   <div id="lgList" data-notr></div>
-  <div id="lgFoot">The languages marked Ready are built into XorVathor. They work at once, with no Claude and no internet. Your browser can make some other languages by itself.</div>
+  <div id="lgFoot">Languages marked Ready are built into XorVathor and work at once. Languages marked Auto-translate are translated by Google Translate while you read.</div>
  </div>
  <div id="lgAsk" class="hidden"><h3 id="lgAskName" data-notr></h3>
   <p id="lgAskCan">This language is not ready yet. Claude can translate XorVathor into it while you read. That uses your own Claude account, and the first page takes a moment.</p>
@@ -12392,7 +12510,7 @@ const BUNDLE=Object.assign({eng:'en',ara:'ar',arb:'ar',jpn:'ja'},jsonOf('trLangs
 const BUILTIN=['eng'].concat((jsonOf('trOrder')||['ara','jpn']).filter(c=>BUNDLE[c]));     /* in the order of the list "Ready to use" */
 const RTLTAG=new Set(['ar','ur','fa','he','ps','sd','ug','yi','dv','ckb']);
 /* who makes a language that is not built in: the browser ("own", the default) or Claude */
-const LS_TRM='4dlab-trmode';let TRM=lsGet(LS_TRM)==='claude'?'claude':'own';
+const LS_TRM='4dlab-trmode';let TRM=(v=>v==='claude'||v==='device'?v:'own')(lsGet(LS_TRM));if(TRM==='claude'&&!(window.claude&&typeof window.claude.use==='function'))TRM='own';
 /* big languages: the fast model translates them well. For every other language the slower, stronger model is asked. */
 const QUICK=new Set('af ar az be bg bn bs ca cs cy da de el es et eu fa fi fr ga gl gu he hi hr hu hy id is it ja ka kk kn ko lt lv mk ml mr ms nb nl no pa pl pt ro ru sk sl sq sr sv sw ta te th tl tr uk ur uz vi zh'.split(' '));
 const tag=c=>{const l=lang(c);return l.a2||l.c};                     /* the language tag for the browser, e.g. "ar" */
@@ -12568,7 +12686,30 @@ const BRWSET=new Set('ar bg bn cs da de el es fi fr he hi hr hu id it ja kn ko l
 const hasBrw=()=>{try{return typeof self.Translator==='function'||(!!self.Translator&&typeof self.Translator.availability==='function')}catch(e){return false}};
 const brwTag=c=>{const t=tag(c);return t==='iw'?'he':(t==='nb'||t==='nn')?'no':t};
 const canBrw=c=>hasBrw()&&BRWSET.has(brwTag(c));
-const prov=()=>!onDemand()?'':TRM==='claude'?'claude':canBrw(CUR)?'browser':'none';   /* who makes the texts of this language that are missing */
+/* v51: Google Translate, straight from the browser, for the 240+ languages it knows. Only the site's own texts are sent, never anything about the person. */
+const GSET=new Set(('af sq am ar hy as ay az bm eu be bn bho bs bg ca ceb ny zh co hr cs da dv doi nl eo et ee tl fil fi fr fy gl ka de el gn gu ht ha haw he iw hi hmn hu is ig ilo id ga it ja jv jw kn kk km rw gom ko kri ku ckb ky lo la lv ln lt lg lb mk mai mg ms ml mt mi mr mni lus mn my ne no nb nn or om ps fa pl pt pa qu ro ru sm sa gd nso sr st sn sd si sk sl so es su sw sv tg ta tt te th ti ts tr tk ak tw uk ur ug uz vi cy xh yi yo zu '+
+ 'ab ace ach aa alz av awa ban bal ba bts btx bbc bem bew bik br bua yue ch ce cgg chk cv crh crs cnh din dov dz dyu fo fj fon fur ff gaa gv hil hrx iba iu jam kac kek kr kha kg ktu kv kl ks ltg lij li lmo luo mad mak mam mfe mh min mwr ndc nr new nus oc os pag pam pap tn to tpi tum tyv udm ve vec war wo sah yua zap tcy tet bo tiv ty ss ky ber zgh tzm kab nqo nv').split(' '));
+const gTag=c=>{const t=tag(c);return t==='zh'||c==='cmn'?'zh-CN':t==='nb'||t==='nn'?'no':t==='fil'?'tl':t==='mni'?'mni-Mtei':t==='jv'?'jw':t};
+const GBAD=new Set();
+const canG=c=>c!=='eng'&&!GBAD.has(c)&&GSET.has(tag(c));
+function gWrap(s){return s.replace(/&/g,'&amp;').replace(/<(?!\/?\d+\/?>)/g,'&lt;').replace(/<(\d+)\/>/g,'<img id="t$1">').replace(/<(\d+)>/g,'<span id="t$1">').replace(/<\/\d+>/g,'</span>')}
+function gUnwrap(o){const st=[];o=o.replace(/<span[^>]*?id\s*=\s*"?t(\d+)"?[^>]*>|<\/span\s*>|<img[^>]*?id\s*=\s*"?t(\d+)"?[^>]*>/gi,(m,a,b)=>{if(b)return'<'+b+'/>';if(a){st.push(a);return'<'+a+'>'}return st.length?'</'+st.pop()+'>':''});
+ return o.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')}
+async function gPump(){if(prov()!=='google'||BLOCK||(JOB&&JOB.run))return;
+ const batch=[];let size=0;for(const[src,el]of MISS){if(FAILED.has(src))continue;if(gone(src,el)){missDel(src);continue}if(!live(src,el))continue;
+  if(raw(src)!==undefined){missDel(src);continue}batch.push(src);size+=src.length;if(batch.length>=40||size>1500)break}
+ if(!batch.length){if(JOB&&!JOB.run)endJob();return}
+ if(!JOB)JOB={code:CUR,ctl:new AbortController(),run:0,done:0,busy:new Set(),asked:0,bad:0,by:'google'};
+ const job=JOB;job.run=1;job.asked+=batch.length;bar();let res=null,st=0,got=0;
+ try{const u='https://translate.googleapis.com/translate_a/t?client=gtx&sl=en&tl='+encodeURIComponent(gTag(CUR))+'&format=html&'+batch.map(x=>'q='+encodeURIComponent(gWrap(x))).join('&');
+  const r=await fetch(u,{signal:job.ctl.signal,credentials:'omit'});st=r.status;if(r.ok)res=await r.json()}catch(e){if(e&&e.name==='AbortError')return}
+ if(job!==JOB||job.code!==CUR)return;job.run=0;
+ if(!Array.isArray(res)){if(st===400){GBAD.add(CUR);block(canBrw(CUR)?'gbrw':'none')}else block('gerr');return}
+ if(batch.length===1&&typeof res[0]==='string'&&res.length===2&&!Array.isArray(res[0]))res=[res[0]];
+ batch.forEach((x,i)=>{let t=res[i];if(Array.isArray(t))t=t[0];if(typeof t==='string'){t=gUnwrap(t).trim();if(t&&sameMarks(x,t)){CACHE.t[hash(x)]=t;missDel(x);got++;return}}FAILED.add(x)});
+ job.done+=batch.length;CACHE.by='google';CACHE.rtl=measureRtl();saveCache();flush();applyDir();reshow();if(MO)MO.takeRecords();ui();bar();
+ if(!got&&batch.length>3){block('bad');return}gPump()}
+const prov=()=>!onDemand()?'':TRM==='claude'?'claude':TRM==='device'?(canBrw(CUR)?'browser':'none'):canG(CUR)?'google':canBrw(CUR)?'browser':'none';   /* who makes the texts of this language that are missing */
 let BT=null,BTCODE='',DLP=-1,BTWAIT=false;
 /* get the browser's translator for a language. With "gesture" this runs inside a click, so the browser may download the language. */
 async function brwMake(code,gesture){if(BT&&BTCODE===code)return'ok';if(!canBrw(code))return'no';const opts={sourceLanguage:'en',targetLanguage:brwTag(code)};
@@ -12596,7 +12737,7 @@ async function brwPump(){if(prov()!=='browser'||BLOCK||(JOB&&JOB.run))return;
   if(typeof t==='string'&&t.trim()&&sameMarks(s,t)){CACHE.t[hash(s)]=t.trim();missDel(s);got++}else FAILED.add(s);job.done++;bar()}
  job.run=0;CACHE.by='browser';CACHE.rtl=measureRtl();saveCache();flush();applyDir();reshow();if(MO)MO.takeRecords();ui();bar();
  if(!got&&batch.length>3){block('brwbad');return}brwPump()}
-function later(){const p=prov();if(!onDemand()||!MISS.size||timer||BLOCK)return;if(p==='browser'){timer=setTimeout(()=>{timer=0;brwPump()},300);return}
+function later(){const p=prov();if(!onDemand()||!MISS.size||timer||BLOCK)return;if(p==='google'){timer=setTimeout(()=>{timer=0;gPump()},250);return}if(p==='browser'){timer=setTimeout(()=>{timer=0;brwPump()},300);return}
  if(p==='none'){if(todo()&&!CACHE_NOTE.has(CUR)){CACHE_NOTE.add(CUR);block('none')}return}
  if(!SAMPLE)return;timer=setTimeout(()=>{timer=0;pump()},500)}
 const CACHE_NOTE=new Set();
@@ -12608,7 +12749,7 @@ function prompt(code,items){const l=lang(code),name=l.n+(l.iso?' ('+l.iso+')':''
  '3. Do not translate: anything that begins with "/" (game commands), names of keys (W A S D, Space, Shift, Esc, Tab), the letters X, Y, Z and W when they name directions, and the names "XorVathor" and "4D Craft". "2D", "3D", "4D" may stay as they are.\n'+
  '4. Use simple, clear words that a ten-year-old understands. Keep each translation about as long as the English text.\n'+
  '5. If you cannot write '+name+' well enough to do this properly, reply with exactly {"cannot": true} and nothing else.\n\nInput:\n'+JSON.stringify(items)}
-function pump(){if(prov()==='browser')return brwPump();if(!onDemand()||BLOCK||!SAMPLE||prov()!=='claude'||(JOB&&JOB.run>=2))return;
+function pump(){if(prov()==='google')return gPump();if(prov()==='browser')return brwPump();if(!onDemand()||BLOCK||!SAMPLE||prov()!=='claude'||(JOB&&JOB.run>=2))return;
  const batch=[];let size=0;
  for(const[src,el]of MISS){if(FAILED.has(src)||(JOB&&JOB.busy.has(src)))continue;if(gone(src,el)){missDel(src);continue}if(!live(src,el))continue;
   if(raw(src)!==undefined){missDel(src);continue}batch.push(src);size+=src.length;if(batch.length>=28||size>2600)break}
@@ -12636,7 +12777,9 @@ const WHY={brwno:'Your browser cannot translate into this language here. XorVath
  brwgo:'Press Try again, and your browser goes on translating this page.',
  none:'XorVathor cannot translate the rest of this page by itself, so it stays in English.',
  cannot:'Claude does not know this language well enough to translate into it. XorVathor is back in English.',
- bad:'Claude could not translate these texts. They stay in English.',
+ bad:'Some texts could not be translated. They stay in English.',
+ gerr:'The translator could not be reached. Check your internet and press Try again.',
+ gbrw:'Google Translate does not know this language. In Settings, choose This device only to let your browser try.',
  off:'Claude is not switched on for this page, so the texts that are not translated yet stay in English.',
  busy:'Claude is busy, or you have reached your limit. Try again later.',
  login:'You need to sign in to Claude again.',error:'The connection to Claude failed.',stopped:'Stopped. Texts that are not translated yet stay in English.'};
@@ -12645,7 +12788,7 @@ function bar(){const b=$('trBar');if(!b)return;const tx=$('trBarTx'),again=$('tr
  if(BLOCK){b.classList.add('on');say('b:'+BLOCK,WHY[BLOCK]||WHY.error);st.classList.add('hidden');tb.classList.add('hidden');again.classList.toggle('hidden',BLOCK==='cannot'||BLOCK==='off'||BLOCK==='brwno'||BLOCK==='none');return}
  if(DLP>=0){b.classList.add('on');tb.classList.remove('hidden');st.classList.add('hidden');again.classList.add('hidden');say('dl'+DLP,'Your browser is getting the language: '+DLP+'%');tb.firstElementChild.style.width=DLP+'%';return}
  if(!JOB){b.classList.remove('on');return}
- b.classList.add('on');tb.classList.remove('hidden');st.classList.remove('hidden');again.classList.add('hidden');say('run'+(JOB.by||''),JOB.by==='browser'?'Your browser is translating this page…':'Claude is translating this page…');
+ b.classList.add('on');tb.classList.remove('hidden');st.classList.remove('hidden');again.classList.add('hidden');say('run'+(JOB.by||''),JOB.by==='browser'?'Your browser is translating this page…':JOB.by==='google'?'Translating this page…':'Claude is translating this page…');
  tb.firstElementChild.style.width=Math.min(100,Math.round(100*JOB.done/Math.max(1,JOB.asked)))+'%'}
 
 /* ---------------- the picker ---------------- */
@@ -12655,7 +12798,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T=(s,el)=>{if(CUR==='eng')return s;const t=find(s);if(t===undefined&&!junk(s))missSet(s,el||$('lgBox'));return t===undefined?s:t};
 const TYPE={e:'no longer spoken',a:'ancient',h:'historical',c:'invented'};
 function rowHtml(l,saved){const ready=!!BUNDLE[l.c];
- const tg=ready?`<span class="tg">${esc(T('Ready'))}</span>`:saved.has(l.c)?`<span class="tg">${esc(T('Saved'))}</span>`:TRM==='own'&&canBrw(l.c)?`<span class="tg brw">${esc(T('Your browser'))}</span>`:l.t&&TYPE[l.t]?`<span class="tg old">${esc(T(TYPE[l.t]))}</span>`:'';
+ const tg=ready?`<span class="tg">${esc(T('Ready'))}</span>`:saved.has(l.c)?`<span class="tg">${esc(T('Saved'))}</span>`:TRM==='own'&&canG(l.c)?`<span class="tg brw">${esc(T('Auto-translate'))}</span>`:TRM!=='claude'&&canBrw(l.c)?`<span class="tg brw">${esc(T('Your browser'))}</span>`:l.t&&TYPE[l.t]?`<span class="tg old">${esc(T(TYPE[l.t]))}</span>`:'';
  return`<button class="lgRow${l.c===CUR?' cur':''}" data-c="${l.c}"><span class="nm">${esc(l.n)}</span>${l.nat?`<span class="nt">${esc(l.nat)}</span>`:''}<span class="cd">${l.c}</span>${tg}</button>`}
 function results(){const all=langs(),q=fold(pk.q.trim());
  if(q){const z=[],a=[],b=[],c=[];for(const l of all){const i=l.s.indexOf(q);if(i<0)continue;                    /* best first: the big languages, then names that begin with it */
@@ -12673,7 +12816,7 @@ function list(){const box=$('lgList');if(!box)return;const r=results(),all=langs
 function openPicker(){langs();pk={q:'',letter:'',limit:80,ask:null};$('lgSearch').value='';$('lgAsk').classList.add('hidden');$('lgMain').classList.remove('hidden');$('lgO').classList.add('on');list();
  setTimeout(()=>{try{$('lgSearch').focus()}catch(e){}},30)}
 function closePicker(){$('lgO').classList.remove('on')}
-function choose(code){langs();if(!BYCODE.has(code))return;if(code==='eng'||BUNDLE[code]||savedSet().has(code)){closePicker();setLanguage(code);return}
+function choose(code){langs();if(!BYCODE.has(code))return;if(code==='eng'||BUNDLE[code]||savedSet().has(code)||(TRM==='own'&&canG(code))){closePicker();setLanguage(code);return}
  pk.ask=code;const l=lang(code);$('lgMain').classList.add('hidden');$('lgAsk').classList.remove('hidden');$('lgAskName').textContent=shownName(code);
  askState()}
 function askState(){if(!pk||!pk.ask||!$('lgAsk'))return;const cl=TRM==='claude',brw=!cl&&canBrw(pk.ask),can=cl&&(!!SAMPLE||PENDING),hide=(id,h)=>{const e=$(id);if(e)e.classList.toggle('hidden',h)};
@@ -12714,13 +12857,14 @@ function ui(){const nm=shownName(CUR);D.querySelectorAll('.lgName').forEach(e=>{
  const note=$('setLangNote');if(note){const n=langs().length.toLocaleString('en-US');
   const p=prov(),txt=p==='claude'?'Claude translates this language while you read. Texts that are translated are saved in this browser. Some words can be wrong.'
    :p==='browser'?'Your browser translates this language while you read, on this computer. Texts that are translated are saved in this browser. Some words can be wrong.'
-   :'The list has '+n+' languages. '+BUILTIN.length+' of them are built into XorVathor and work at once, with no Claude.';
+   :p==='google'?'Google Translate translates this language while you read. Translated texts are saved in this browser, so the next visit is instant. Some words can be wrong.'
+   :'The list has '+n+' languages. '+BUILTIN.length+' are built into XorVathor and work at once, and more than 240 others are translated automatically.';
   if(note.dataset.src!==txt){note.dataset.src=txt;note.textContent=txt}}
  const sn=$('setLangName');if(sn&&sn.textContent!==nm)sn.textContent=nm;
  voiceNote();voxPrep()}
 function initSettings(){const b=$('setLangBtn');if(!b)return;b.onclick=openPicker;$('langBtn').onclick=openPicker;$('setLangEn').onclick=()=>setLanguage('eng');
  const tm=$('setTr'),tsync=()=>{if(tm)tm.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.t===TRM))};
- if(tm){tm.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;TRM=c.dataset.t==='claude'?'claude':'own';lsSet(LS_TRM,TRM);tsync();stopJob();useClaude();ui();later()};tsync()}
+ if(tm){tm.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;TRM=c.dataset.t==='claude'||c.dataset.t==='device'?c.dataset.t:'own';lsSet(LS_TRM,TRM);tsync();stopJob();useClaude();ui();later()};tsync()}
  const rate=$('rate'),chips=$('setRate'),sync=()=>chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.r===rate.value));
  chips.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;rate.value=c.dataset.r;sync()};rate.addEventListener('change',sync);sync();
  const vx=$('setVox');if(vx)vx.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;VOX=c.dataset.v==='off'?'off':'on';lsSet(LS_VOX,VOX);if(VOX==='off')stopSpeak();voiceNote();voxPrep()};
@@ -16466,11 +16610,11 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden){if(raf)cancelAnimationFr
 let skip=false;try{skip=navigator.webdriver&&localStorage.getItem('tesserra-show')!=='1'}catch(e){}
 chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
 /* v46: plans. The server (Supabase table subscriptions, written only by the Stripe webhook) says free, pro or max.
-   A new account has 7 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
+   A new account has 2 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
    4D Craft and the W-Scanner game; the rest shows a lock and the way to Pro. */
-const DAY=864e5,TRIAL_DAYS=7;
-const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','shadow-lock','w-drift']);
-const MAXONLY=new Set(['slice-diver','orbit-zero','hypersnake']);
+const DAY=864e5,TRIAL_DAYS=2;
+const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','shadow-lock','w-drift','tessera-merge','fold-runner','hyper-garden']);
+const MAXONLY=new Set(['slice-diver','orbit-zero','hypersnake','fourfold-siege','craft']);
 function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
@@ -16486,11 +16630,11 @@ function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===p
  c.appendChild(el('div','tsWCrown',pl==='max'?'💎':'👑'));c.appendChild(el('div','tsWKick',pl==='max'?'XORVATHOR MAX':'XORVATHOR PRO'));
  c.appendChild(el('h2','tsH2',pl==='max'?'Welcome to Max!':'Welcome to Pro!'));
  c.appendChild(el('p','tsP',pl==='max'?'You have the strongest XorVathor. Here is what is open for you now:':'Thank you for going Pro. Here is what is open for you now:'));
- const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','Max games: Slice Diver, Orbit Zero, Hypersnake','Every Pro game, lesson and quiz','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','Pro games: Shadow Lock and W-Drift','World rankings and daily challenges','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
+ const ul=el('ul','tsWList');(pl==='max'?['Kiln Max, our strongest AI','4D Craft, the full block world','Max games: Fourfold Siege, Slice Diver, Orbit Zero, Hypersnake','Every Pro game, lesson and quiz','New features first','No ads']:['Kiln Pro, a strong AI','All 16 lessons and quizzes','5 Pro games: Shadow Lock, W-Drift, Tessera Merge, Fold Runner, Hyper Garden','World rankings and daily challenges','No ads']).forEach(t=>ul.appendChild(el('li','',t)));c.appendChild(ul);
  const go=btn('tsBtn tsPri tsBig','Let\u2019s go',()=>w.remove());c.appendChild(go);w.appendChild(c);
  for(let i=0;i<40;i++){const p=el('i','tsWSpark');p.style.left=Math.random()*100+'%';p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';p.style.animationDuration=(2.4+Math.random()*2).toFixed(2)+'s';w.appendChild(p)}
  w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
-function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);const mg=D.getElementById('prManage');if(mg)mg.hidden=!(pl==='pro'||pl==='max');
+function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);try{stAcct()}catch(e){}const mg=D.getElementById('prManage');if(mg)mg.hidden=!(pl==='pro'||pl==='max');
  /* the pricing page: the plan you have, and how long the trial still runs */
  D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Go Pro'))});
  let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
@@ -16505,8 +16649,8 @@ function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);const mg=D.get
  gate()}
 function gate(){const id=location.hash.replace('#','');D.querySelectorAll('.tsLockBox').forEach(x=>x.remove());D.querySelectorAll('.page.tsLocked').forEach(x=>x.classList.remove('tsLocked'));
  const pl0=planOf(),mx=MAXONLY.has(id);if(mx?pl0==='max':(pl0!=='free'||!LOCK.has(id)))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
- const b=el('div','tsLockBox'+(mx?' tsLockMax':''));b.appendChild(el('div','tsLockIc',mx?'💎':'🔒'));b.appendChild(el('h2','tsH2',mx?'This is a XorVathor Max game':'This is part of XorVathor Pro'));
- b.appendChild(el('p','tsP',mx?'Slice Diver, Orbit Zero and Hypersnake are made for Max. Go Max to play them, with every Pro game and Kiln Max.':'Your 7-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
+ const b=el('div','tsLockBox'+(mx?' tsLockMax':''));b.appendChild(el('div','tsLockIc',mx?'💎':'🔒'));b.appendChild(el('h2','tsH2',mx?'This is part of XorVathor Max':'This is part of XorVathor Pro'));
+ b.appendChild(el('p','tsP',mx?(id==='craft'?'4D Craft, the full block world in 0D to 4D, is part of XorVathor Max. Go Max to play it, with every Max and Pro game and Kiln Max.':'Fourfold Siege, Slice Diver, Orbit Zero and Hypersnake are made for Max. Go Max to play them, with 4D Craft, every Pro game and Kiln Max.'):'Your 2-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
  const r=el('div','tsRow');const go=el('a','tsBtn tsPri tsBig','See Pro and Max');go.href='#pricing';r.appendChild(go);const bk=el('a','tsBtn tsGhost tsBig','Lessons 1 to 4');bk.href='#lesson-1';r.appendChild(bk);b.appendChild(r);
  sec.insertBefore(b,sec.firstChild)}
 addEventListener('hashchange',()=>setTimeout(gate,0));
@@ -16518,12 +16662,29 @@ try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new 
 (function(){const bs=[...D.querySelectorAll('.prBuy')];bs.forEach(b=>{b.dataset.base=b.getAttribute('href')});
  const set=b=>{let u=b.dataset.base;const q=[];if(prof&&prof.email)q.push('prefilled_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('client_reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
  bs.forEach(b=>{set(b);b.addEventListener('pointerdown',()=>set(b));b.addEventListener('focus',()=>set(b));
-  b.addEventListener('click',e=>{const m=D.getElementById('prAgreeMsg'),box=D.getElementById('prAgreeBox');if(m)m.textContent='';
+  b.addEventListener('click',e=>{const card=b.closest('.prPlan'),m=card&&card.querySelector('.prAgreeMsg'),box=card&&card.querySelector('.prAgreeBox');if(m)m.textContent='';
    if(!prof||prof.via==='local'){e.preventDefault();if(m)m.textContent=tr('Make a free account first, so your plan is saved to you.');signIn('#pricing','up');return}
-   if(box&&!box.checked){e.preventDefault();if(m)m.textContent=tr('Please tick the box to agree to the Terms and Conditions first.');const a=D.getElementById('prAgree');if(a){a.classList.remove('prShake');void a.offsetWidth;a.classList.add('prShake')}return}
+   if(box&&!box.checked){e.preventDefault();if(m)m.textContent=tr('Please tick the box to agree to the Terms and Conditions first.');const a=card.querySelector('.prAgree');if(a){a.classList.remove('prShake');void a.offsetWidth;a.classList.add('prShake')}return}
    set(b)})});
  const po=D.getElementById('prPortal');if(po){const pb=po.getAttribute('href');const ps=()=>{po.href=pb+(prof&&prof.email?'?prefilled_email='+encodeURIComponent(prof.email):'')};ps();po.addEventListener('pointerdown',ps)}
  try{const sp=new URLSearchParams(location.search),p=sp.get('paid');if(p){const t=D.getElementById('prThanksT');if(t)t.textContent=tr(p==='max'?'Welcome to XorVathor Max!':'Welcome to XorVathor Pro!');D.getElementById('prThanks').hidden=false;history.replaceState(null,'',location.pathname+'#pricing')}}catch(e){}})();
+/* v51: the Account part of Settings */
+function stAcct(){const w=D.getElementById('stWho');if(!w)return;const pl=planOf(),inn=!!(prof&&prof.via!=='local');
+ w.textContent=inn?[prof.name,prof.email].filter(Boolean).join(' · '):prof?tr('On this device only, with no account'):tr('Not signed in');
+ const p=D.getElementById('stPlan'),left=Math.max(0,Math.ceil((trialEnd()-Date.now())/DAY));
+ if(p)p.textContent=pl==='max'?'XorVathor Max':pl==='pro'?'XorVathor Pro':pl==='trial'?tr('Free trial')+' · '+left+' '+tr(left===1?'day left':'days left'):tr('Explorer (free)');
+ const sg=D.getElementById('stSign');if(sg){sg.textContent=tr(inn?'Sign out':'Sign in');sg.onclick=()=>{if(inn){signOut();setTimeout(stAcct,50)}else signIn('#prefs','in')}}
+ const br=D.getElementById('stBillRow');if(br)br.hidden=!(pl==='pro'||pl==='max');
+ const bl=D.getElementById('stBilling');if(bl){const base=bl.dataset.base||bl.getAttribute('href');bl.dataset.base=base;bl.href=base+(prof&&prof.email?'?prefilled_email='+encodeURIComponent(prof.email):'')}}
+(function(){const sec=D.getElementById('p-prefs');if(!sec)return;
+ if(!(window.claude&&typeof window.claude.use==='function'))sec.classList.add('noClaude');
+ const nav=sec.querySelector('.stNav');if(nav)nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=D.getElementById('st-'+b.dataset.s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+ const mo=D.getElementById('stMotion');let m='';try{m=localStorage.getItem('xv-motion')||''}catch(e){}if(m==='reduce')H.dataset.motion='reduce';
+ if(mo){mo.checked=m==='reduce';mo.onchange=()=>{try{localStorage.setItem('xv-motion',mo.checked?'reduce':'')}catch(e){}if(mo.checked)H.dataset.motion='reduce';else delete H.dataset.motion}}
+ const so=D.getElementById('stSound');if(so){const get=()=>window.XG&&XG.sound?XG.sound():(()=>{try{return JSON.parse(localStorage.getItem('xv-game-sound'))!==false}catch(e){return true}})();
+  so.checked=get();so.onchange=()=>{if(window.XG&&XG.sound)XG.sound(so.checked);else try{localStorage.setItem('xv-game-sound',JSON.stringify(so.checked))}catch(e){}};addEventListener('hashchange',()=>{if(location.hash==='#prefs')so.checked=get()})}
+ const cg=D.getElementById('stClearGames');if(cg)cg.onclick=()=>{if(!confirm(tr('Clear your best scores, medals and Hyper Garden on this device?')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('xv-game-')&&k!=='xv-game-sound').forEach(k=>localStorage.removeItem(k))}catch(e){}cg.textContent=tr('Cleared ✓');cg.disabled=true};
+ addEventListener('hashchange',()=>{if(location.hash==='#prefs')stAcct()});stAcct()})();
 window.TESSERRA={sb,show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 

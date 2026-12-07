@@ -13,7 +13,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const T$ = () => window.TESSERRA || {};
   const plan = () => { try { return window.TESSERRA_PLAN ? window.TESSERRA_PLAN() : 'trial' } catch (e) { return 'trial' } };
-  const can = tier => { const p = plan(); return tier === 'max' ? p === 'max' : (p === 'pro' || p === 'max' || p === 'trial') };
+  const can = tier => { if (tier === 'free') return true; const p = plan(); return tier === 'max' ? p === 'max' : (p === 'pro' || p === 'max' || p === 'trial') };
   const store = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem('xv-game-' + k)); return v == null ? d : v } catch (e) { return d } },
     set(k, v) { try { localStorage.setItem('xv-game-' + k, JSON.stringify(v)) } catch (e) { } }
@@ -154,8 +154,8 @@
     }
     function overlay(inner, goLabel, boardMode) {
       over.innerHTML = '<div class="xgOverIn"><div class="xgMain"><div class="xgTier">' + (cfg.tier === 'max' ? 'MAX GAME' : 'PRO GAME') + '</div>' + inner +
-        '<div class="xgBtns"><button type="button" class="btn pri xgGo">' + goLabel + '</button><button type="button" class="btn xgDaily" title="The same game for every player today">📅 Daily challenge</button></div><div class="xgMsg" role="status"></div></div>' +
-        '<div class="xgSide"><div class="xgBoard"><div class="xgTabs"><button type="button" data-m="normal">🌍 World top 10</button><button type="button" data-m="daily">📅 Today</button></div><ol class="xgList"></ol></div>' + medalsHtml() + '</div></div>';
+        '<div class="xgBtns"><button type="button" class="btn pri xgGo">' + goLabel + '</button>' + (cfg.noDaily ? '' : '<button type="button" class="btn xgDaily" title="The same game for every player today">📅 Daily challenge</button>') + '</div><div class="xgMsg" role="status"></div></div>' +
+        '<div class="xgSide"><div class="xgBoard"><div class="xgTabs"><button type="button" data-m="normal">🌍 World top 10</button>' + (cfg.noDaily ? '' : '<button type="button" data-m="daily">📅 Today</button>') + '</div><ol class="xgList"></ol></div>' + medalsHtml() + '</div></div>';
       over.hidden = false;
       const go = over.querySelector('.xgGo'), dl = over.querySelector('.xgDaily'), msg = over.querySelector('.xgMsg');
       const start = mode => {
@@ -163,7 +163,7 @@
         if (cfg.check) { const e = cfg.check(); if (e) { msg.textContent = e; return } }
         over.hidden = true; S.begin(mode)
       };
-      go.onclick = () => start('normal'); dl.onclick = () => start('daily'); S.go = go;
+      go.onclick = () => start('normal'); if (dl) dl.onclick = () => start('daily'); S.go = go;
       over.querySelectorAll('.xgTabs button').forEach(b => { b.classList.toggle('on', b.dataset.m === boardMode); b.onclick = () => { over.querySelectorAll('.xgTabs button').forEach(x => x.classList.toggle('on', x === b)); loadBoard(b.dataset.m) } });
       loadBoard(boardMode)
     }
@@ -932,25 +932,36 @@ void main(){
   }
 
   /* ================= THE GAME HALL ================= */
+  const CATS = [['brain', '🧩 Puzzle and brain', 'Think in four dimensions'], ['action', '⚡ Action and speed', 'Fast hands, fast eyes'], ['explore', '🌌 Explore and build', 'Big 4D worlds to wander and make'], ['strategy', '♟️ Strategy', 'Plan, build and defend'], ['relax', '🌙 Relax and feel good', 'Slow, calm and beautiful']];
+  /* id, page, name, tier, icon, blurb, medals, category, outside (a game that is not made by this file) */
   const META = [
-    ['shadow', 'shadow-lock', 'Shadow Lock', 'pro', '🔐', 'Turn four 4D shapes in six planes until they fit their ghost.', 6],
-    ['wdrift', 'w-drift', 'W-Drift', 'pro', '🌀', 'A 4D maze seen one slice at a time, with phantoms that hunt you through every dimension.', 6],
-    ['diver', 'slice-diver', 'Slice Diver', 'max', '🚀', 'Fly through a real-time 3D world of 4D objects. Dodge through the fourth dimension.', 6],
-    ['orbit', 'orbit-zero', 'Orbit Zero', 'max', '🪐', 'Real 4D gravity: no orbit is stable. Touch every beacon, avoid the mines.', 6],
-    ['snake', 'hypersnake', 'Hypersnake', 'max', '🐍', 'Snake on a 5×5×5×5 board with eight directions to turn.', 6]];
+    ['shadow', 'shadow-lock', 'Shadow Lock', 'pro', '🔐', 'Turn four 4D shapes in six planes until they fit their ghost.', 6, 'brain'],
+    ['wdrift', 'w-drift', 'W-Drift', 'pro', '🌀', 'A 4D maze seen one slice at a time, with phantoms that hunt you through every dimension.', 6, 'explore'],
+    ['diver', 'slice-diver', 'Slice Diver', 'max', '🚀', 'Fly through a real-time 3D world of 4D objects. Dodge through the fourth dimension.', 6, 'action'],
+    ['orbit', 'orbit-zero', 'Orbit Zero', 'max', '🪐', 'Real 4D gravity: no orbit is stable. Touch every beacon, avoid the mines.', 6, 'explore'],
+    ['snake', 'hypersnake', 'Hypersnake', 'max', '🐍', 'Snake on a 5×5×5×5 board with eight directions to turn.', 6, 'action'],
+    ['craft', 'craft', '4D Craft', 'max', '🧱', 'The full block world: mine, build and survive in 0D, 1D, 2D, 3D and 4D. Endless worlds.', 0, 'explore', 1],
+    ['wscan', 'game', 'W-Scanner', 'free', '📡', 'Name the 4D object from its 3D slice before it slips out of our world. Free for everyone.', 0, 'action', 1]];
+  const HALLS = [];
   function hall(root) {
+    let cat = store.get('hall-cat', 'all');
+    function card([id, pg, name, tier, ic, blurb, na, , ext]) {
+      const g = ext ? 0 : store.get('ach-' + id, []).length, open = can(tier), b = ext ? 0 : store.get(id, 0), db = ext ? 0 : store.get('daily-' + id + '-' + today(), 0);
+      return '<a class="xgCard xgC-' + tier + (open ? '' : ' xgCLocked') + '" href="#' + pg + '"><div class="xgCArt"><span>' + ic + '</span></div><div class="xgCBody"><div class="xgCTop"><h3>' + name + '</h3><em>' + tier.toUpperCase() + '</em></div><p>' + blurb + '</p>' +
+        (ext ? '<div class="xgCStats"><span>' + (tier === 'free' ? 'Free game' : 'Big world') + '<b>' + (tier === 'free' ? 'Play now' : 'Survival · Creative') + '</b></span></div>' : '<div class="xgCStats"><span>Best<b>' + b.toLocaleString() + '</b></span><span>Today<b>' + db.toLocaleString() + '</b></span><span>Medals<b>' + g + '/' + na + '</b></span></div>') +
+        (open ? '<div class="xgCGo">Play →</div>' : '<div class="xgCGo xgCNeed">' + (tier === 'max' ? '💎 Max only' : '🔒 Pro') + '</div>') + '</div></a>'
+    }
     function render() {
       const n = new Date(), ms = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(), left = Math.floor(ms / 36e5) + ' h ' + Math.floor(ms % 36e5 / 6e4) + ' min';
-      let medals = 0, total = 0;
-      const cards = META.map(([id, pg, name, tier, ic, blurb, na]) => {
-        const g = store.get('ach-' + id, []).length; medals += g; total += na; const open = can(tier), b = store.get(id, 0), db = store.get('daily-' + id + '-' + today(), 0);
-        return '<a class="xgCard xgC-' + tier + (open ? '' : ' xgCLocked') + '" href="#' + pg + '"><div class="xgCArt"><span>' + ic + '</span></div><div class="xgCBody"><div class="xgCTop"><h3>' + name + '</h3><em>' + tier.toUpperCase() + '</em></div><p>' + blurb + '</p>' +
-          '<div class="xgCStats"><span>Best<b>' + b.toLocaleString() + '</b></span><span>Today<b>' + db.toLocaleString() + '</b></span><span>Medals<b>' + g + '/' + na + '</b></span></div>' +
-          (open ? '<div class="xgCGo">Play →</div>' : '<div class="xgCGo xgCNeed">' + (tier === 'max' ? '💎 Max only' : '🔒 Pro') + '</div>') + '</div></a>'
-      }).join('');
-      root.innerHTML = '<div class="xgHallTop"><div><b>🏅 ' + medals + ' of ' + total + ' medals</b><span>Win medals in every game</span></div><div><b>📅 Daily challenge</b><span>New one in ' + left + '. The same game for every player.</span></div><div><b>🌍 World top 10</b><span>In every game, for signed-in players</span></div></div><div class="xgCards">' + cards + '</div>'
+      let medals = 0, total = 0; META.forEach(m => { if (!m[8]) { medals += store.get('ach-' + m[0], []).length; total += m[6] } });
+      const tabs = '<div class="xgCats" role="tablist">' + [['all', '✨ All games']].concat(CATS.map(c => [c[0], c[1]])).concat([['max', '💎 Max only']]).map(([k, l]) => '<button type="button" role="tab" data-c="' + k + '" aria-selected="' + (k === cat) + '" class="' + (k === cat ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
+      let body = '';
+      if (cat === 'all') body = CATS.map(([k, l, sub]) => { const list = META.filter(m => m[7] === k); return list.length ? '<section class="xgCat"><h2>' + l + '<span>' + sub + '</span></h2><div class="xgCards">' + list.map(card).join('') + '</div></section>' : '' }).join('');
+      else { const list = META.filter(m => cat === 'max' ? m[3] === 'max' : m[7] === cat), c = CATS.find(x => x[0] === cat); body = '<section class="xgCat"><h2>' + (c ? c[1] + '<span>' + c[2] + '</span>' : '💎 Max only<span>The biggest games, for XorVathor Max</span>') + '</h2><div class="xgCards">' + list.map(card).join('') + '</div></section>' }
+      root.innerHTML = '<div class="xgHallTop"><div><b>🎮 ' + META.length + ' games</b><span>In five categories</span></div><div><b>🏅 ' + medals + ' of ' + total + ' medals</b><span>Win medals in every game</span></div><div><b>📅 Daily challenge</b><span>New one in ' + left + '. The same game for every player.</span></div><div><b>🌍 World top 10</b><span>In every game, for signed-in players</span></div></div>' + tabs + body;
+      root.querySelectorAll('.xgCats button').forEach(b => b.onclick = () => { cat = b.dataset.c; store.set('hall-cat', cat); render() })
     }
-    render(); addEventListener('hashchange', () => { if (location.hash === '#arcade') render() }); setInterval(() => { if (location.hash === '#arcade' && !D.hidden) render() }, 60000)
+    HALLS.push(render); render(); addEventListener('hashchange', () => { if (location.hash === '#arcade') render() }); setInterval(() => { if (location.hash === '#arcade' && !D.hidden) render() }, 60000)
   }
 
   const GAMES = { shadow: shadowLock, wdrift: wDrift, diver: sliceDiver, orbit: orbitZero, snake: hyperSnake };
@@ -958,5 +969,12 @@ void main(){
     D.querySelectorAll('.xgRoot[data-xg]').forEach(r => { const f = GAMES[r.dataset.xg]; if (f && !r.dataset.on) { r.dataset.on = '1'; try { f(r) } catch (e) { console.error(e) } } });
     D.querySelectorAll('.xgHall').forEach(r => { if (!r.dataset.on) { r.dataset.on = '1'; hall(r) } })
   }
+  /* the engine, for the games in games4d-plus.js */
+  window.XG = {
+    shell, SFX, tone, noise, music, hum, store, clamp, ease, esc, txt, line, tri, mmss, tint, mix, wCol, FONT, AX, DIRS, I4, mul, apply, rot, mkShape, today, can,
+    rand: () => R(), rnd: n => Math.floor(R() * n),
+    sound(v) { if (v != null) { AU.on = !!v; store.set('sound', AU.on); D.querySelectorAll('.xgSnd').forEach(x => x.textContent = AU.on ? '🔊' : '🔇'); if (!AU.on) { music(false); hum(0) } } return AU.on },
+    register(id, fn, meta) { GAMES[id] = fn; if (meta && !META.some(m => m[0] === id)) META.push(meta); boot(); HALLS.forEach(h => h()) }
+  };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
 })();
