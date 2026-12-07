@@ -67,17 +67,19 @@ Deno.serve(async (req) => {
     }
     if (!uid && email) uid = await userIdByEmail(email);
     const ids = { stripe_customer: s.customer_id ?? s.customer?.id ?? null, stripe_subscription: s.id ?? null };
+    // when the paid time runs out: the end of the current month, or the moment access was taken away
+    const when = { current_period_end: live ? (s.current_period_end ?? null) : (s.ended_at ?? new Date().toISOString()), cancel_at_period_end: live && !!s.cancel_at_period_end };
     if (!uid) {
       if (!email) return new Response(JSON.stringify({ skipped: "no email" }));
       await rest("pending_subscriptions?on_conflict=email", {
         method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({ email, plan, status, ...ids }),
+        body: JSON.stringify({ email, plan, status, ...ids, ...when }),
       });
       return new Response(JSON.stringify({ pending: true }));
     }
     await rest("subscriptions?on_conflict=user_id", {
       method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-      body: JSON.stringify({ user_id: uid, email: email || undefined, plan, status, ...ids, current_period_end: s.current_period_end ?? null, updated_at: new Date().toISOString() }),
+      body: JSON.stringify({ user_id: uid, email: email || undefined, plan, status, ...ids, ...when, updated_at: new Date().toISOString() }),
     });
     return new Response(JSON.stringify({ received: true, plan }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {

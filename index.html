@@ -16695,9 +16695,12 @@ function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(K
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
 async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')){const c=await sb();if(c){const{data:se}=await c.auth.getSession();const ses=se&&se.session;
-  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end').maybeSingle();
-   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||''})}}}}catch(e){}planUI()}
-function planOf(){if(!prof)return'none';if(prof.plan==='pro'||prof.plan==='max')return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
+  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();
+   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end)})}}}}catch(e){}planUI()}
+function planOf(){if(!prof)return'none';if((prof.plan==='pro'||prof.plan==='max')&&!subGone())return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
+/* a paid plan lasts until the end of the month that was paid for (one day of grace for a renewal on its way); the server turns it off too */
+function subGone(){const u=Date.parse(prof&&prof.until||'');return !!u&&Date.now()>u+DAY}
+function subLine(){const u=Date.parse(prof&&prof.until||'');if(!u)return'';const d=new Date(u).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});return tr(prof.ending?'Ends on':'Renews on')+' '+d}
 function trialEnd(){const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
 window.TESSERRA_PLAN=()=>planOf();
 /* v47: the first time a plan is Pro or Max on this device: a welcome, with what opened */
@@ -16710,7 +16713,7 @@ function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===p
  const go=btn('tsBtn tsPri tsBig','Let\u2019s go',()=>w.remove());c.appendChild(go);w.appendChild(c);
  for(let i=0;i<40;i++){const p=el('i','tsWSpark');p.style.left=Math.random()*100+'%';p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';p.style.animationDuration=(2.4+Math.random()*2).toFixed(2)+'s';w.appendChild(p)}
  w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
-function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);try{stAcct()}catch(e){}const mg=D.getElementById('prManage');if(mg)mg.hidden=!(pl==='pro'||pl==='max');
+function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);try{stAcct()}catch(e){}const mg=D.getElementById('prManage');if(mg){mg.hidden=!(pl==='pro'||pl==='max');const ms=mg.querySelector('span');if(ms){ms.dataset.base=ms.dataset.base||ms.textContent;ms.textContent=(subLine()?subLine()+'. ':'')+tr(ms.dataset.base)}}
  /* the pricing page: the plan you have, and how long the trial still runs */
  D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Go Pro'))});
  let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
@@ -16748,7 +16751,7 @@ try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new 
 function stAcct(){const w=D.getElementById('stWho');if(!w)return;const pl=planOf(),inn=!!(prof&&prof.via!=='local');
  w.textContent=inn?[prof.name,prof.email].filter(Boolean).join(' · '):prof?tr('On this device only, with no account'):tr('Not signed in');
  const p=D.getElementById('stPlan'),left=Math.max(0,Math.ceil((trialEnd()-Date.now())/DAY));
- if(p)p.textContent=pl==='max'?'XorVathor Max':pl==='pro'?'XorVathor Pro':pl==='trial'?tr('Free trial')+' · '+left+' '+tr(left===1?'day left':'days left'):tr('Explorer (free)');
+ if(p)p.textContent=pl==='max'||pl==='pro'?(pl==='max'?'XorVathor Max':'XorVathor Pro')+(subLine()?' · '+subLine():''):pl==='trial'?tr('Free trial')+' · '+left+' '+tr(left===1?'day left':'days left'):tr('Explorer (free)');
  const sg=D.getElementById('stSign');if(sg){sg.textContent=tr(inn?'Sign out':'Sign in');sg.onclick=()=>{if(inn){signOut();setTimeout(stAcct,50)}else signIn('#prefs','in')}}
  const br=D.getElementById('stBillRow');if(br)br.hidden=!(pl==='pro'||pl==='max');
  const bl=D.getElementById('stBilling');if(bl){const base=bl.dataset.base||bl.getAttribute('href');bl.dataset.base=base;bl.href=base+(prof&&prof.email?'?email='+encodeURIComponent(prof.email):'')}}
