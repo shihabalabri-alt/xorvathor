@@ -426,7 +426,6 @@
   }
 
   X.register('merge', tesseraMerge, ['merge', 'tessera-merge', 'Tessera Merge', 'pro', '🧊', 'Slide and merge tiles in a 3×3×3×3 hypercube, in all eight directions of 4D.', 6, 'brain']);
-  X.register('runner', foldRunner, ['runner', 'fold-runner', 'Fold Runner', 'pro', '🏃', 'Run a road that exists in four layers of W. Ghosts in the other layers cannot touch you.', 6, 'action']);
   X.register('garden', hyperGarden, ['garden', 'hyper-garden', 'Hyper Garden', 'pro', '🌸', 'A calm night garden of 4D flowers that keeps growing while you are away.', 6, 'relax']);
   X.register('siege', fourfoldSiege, ['siege', 'fourfold-siege', 'Fourfold Siege', 'max', '🏰', 'Tower defense across four worlds of W. Enemies jump between them at the portals.', 6, 'strategy']);
 })();

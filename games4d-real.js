@@ -248,6 +248,8 @@ void main(){
       if (state === 'play' && !moving) {
         cx.setLineDash([6, 6]); cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = 2; cx.beginPath(); let ok = false;
         for (let s = 0; s <= 6; s += .25) { const q = r.proj([cue.x + Math.cos(ang) * Math.cos(tilt) * s, BR, cue.z + Math.sin(ang) * Math.cos(tilt) * s]); if (!q) continue; ok ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); ok = true } cx.stroke(); cx.setLineDash([]);
+        { const d = [Math.cos(ang) * Math.cos(tilt), Math.sin(ang) * Math.cos(tilt), Math.sin(tilt)]; let hb = null, hs = 1e9; for (const b of balls) { if (b.cue || b.in) continue; const o = [b.x - cue.x, b.z - cue.z, b.w - cue.w], tc = o[0] * d[0] + o[1] * d[1] + o[2] * d[2]; if (tc <= 0) continue; const q2 = o[0] ** 2 + o[1] ** 2 + o[2] ** 2 - tc * tc, R2 = 4 * BR * BR; if (q2 > R2) continue; const sh = tc - Math.sqrt(R2 - q2); if (sh < hs) { hs = sh; hb = b } }
+          if (hb) { const gx = cue.x + d[0] * hs, gz = cue.z + d[1] * hs, gw = cue.w + d[2] * hs, q = r.proj([gx, BR, gz]); if (q) { cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(q[0], q[1], Math.max(6, 300 * BR / q[2]), 0, 7); cx.stroke() } txt(cx, 'This shot hits ball ' + hb.n + (Math.abs(hb.w - gw) > .05 || Math.abs(hb.w - viewW) > BR ? ' (off in W: ' + (hb.w - viewW >= 0 ? '+' : '−') + Math.abs(hb.w - viewW).toFixed(1) + ')' : ''), W / 2, H - 84, '800 14px ' + FONT, 'rgb(' + hb.c.map(v => v * 255 | 0) + ')') } else txt(cx, 'This shot hits no ball', W / 2, H - 84, '700 13px ' + FONT, '#a9a4c8') }
         const bw = 160, bx = W / 2 - bw / 2, by = H - 34; rr(cx, bx, by, bw, 10, 5); cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fill(); rr(cx, bx, by, bw * power, 10, 5); cx.fillStyle = power > .8 ? '#ff6b5e' : '#ffd45e'; cx.fill(); txt(cx, 'POWER', W / 2, by - 10, '700 11px ' + FONT, '#cfcbe6');
         txt(cx, 'W tilt ' + (tilt >= 0 ? '+' : '−') + Math.abs(Math.round(tilt * 57)) + '°', W / 2, by - 28, '700 12px ' + MONO, wcss(tilt * 1.4))
       }
@@ -275,7 +277,7 @@ void main(){
     S.cv.addEventListener('pointerdown', () => { if (state === 'play' && !S.paused) drop() });
     const col = i => hsl((200 + i * 17) % 360, 75, 60);
     function begin() { tower = [{ x: 0, z: 0, w: 0, sx: 1.4, sz: 1.4, sw: 1.4, y: 0, c: col(0) }]; debris = []; level = 0; combo = 0; perfects = 0; score = 0; state = 'play'; next() }
-    function next() { const top = tower[tower.length - 1], ax = AXES[level % 3]; level++; mv = Object.assign({}, top, { y: top.y + HH * 2, c: col(level), ax, t: 0, sp: 1.1 + Math.min(1.6, level * .045) }); mv[ax] = -3.2 }
+    function next() { const top = tower[tower.length - 1], ax = AXES[level % 3]; level++; mv = Object.assign({}, top, { y: top.y + HH * 2, c: col(level), ax, t: 0, sp: .75 + Math.min(1.5, level * .04) }); mv[ax] = -2.6 }
     function key(k, down) { if (!down || state !== 'play') return false; if (k === ' ' || k === 'Enter') { drop(); return true } return false }
     function drop() {
       if (state !== 'play' || !mv || S.paused) return; const top = tower[tower.length - 1], ax = mv.ax, sk = 's' + ax, d = mv[ax] - top[ax];
@@ -290,7 +292,7 @@ void main(){
     }
     function frame(dt) {
       const { cx, W, H } = S; cx.clearRect(0, 0, W, H);
-      if (state === 'play' && mv) { mv.t += dt * mv.sp; mv[mv.ax] = -3.2 * Math.cos(mv.t * 1.3) }
+      if (state === 'play' && mv) { mv.t += dt * mv.sp; mv[mv.ax] = -2.6 * Math.cos(mv.t * 1.3) }
       for (const d of debris) { d.vy -= 9 * dt; d.y += d.vy * dt; d.life -= dt } debris = debris.filter(d => d.life > 0);
       const topY = tower.length ? tower[tower.length - 1].y : 0; camY += (topY - camY) * Math.min(1, dt * 3); spin += dt * .2;
       const top = tower[tower.length - 1] || { w: 0 }; viewW += (top.w - viewW) * Math.min(1, dt * 3); r.w = viewW;
@@ -306,6 +308,7 @@ void main(){
       cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.setLineDash([4, 4]); cx.beginPath(); cx.moveTo(Xw(viewW), py + 24); cx.lineTo(Xw(viewW), py + ph); cx.stroke(); cx.setLineDash([]); cx.restore();
       txt(cx, '− W +', px + pw / 2, py + ph + 12, '700 11px ' + FONT, '#a9a4c8');
       if (mv) txt(cx, 'sliding in ' + mv.ax.toUpperCase(), px + pw / 2, py + ph + 28, '800 12px ' + FONT, mv.ax === 'w' ? '#ffc94a' : mv.ax === 'x' ? '#ff6b5e' : '#58a8ff');
+      if (state === 'play' && mv) { const tp = tower[tower.length - 1], sk = 's' + mv.ax, ov = clamp((tp[sk] * 2 - Math.abs(mv[mv.ax] - tp[mv.ax])) / (tp[sk] * 2), 0, 1); const pc = Math.round(ov * 100); txt(cx, pc >= 95 ? 'LINED UP ' + pc + '%' : 'OVERLAP ' + pc + '%', W / 2, H - 30, '900 20px ' + FONT, pc >= 95 ? '#5ee38a' : pc > 60 ? '#ffd45e' : '#ff8a6b'); const bw = Math.min(240, W * .4); rr(cx, W / 2 - bw / 2, H - 18, bw, 6, 3); cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fill(); rr(cx, W / 2 - bw / 2, H - 18, bw * ov, 6, 3); cx.fillStyle = pc >= 95 ? '#5ee38a' : '#ffd45e'; cx.fill() }
       drawMsg(S, st, dt);
       S.hud(state === 'idle' ? [] : [['HEIGHT', level - (mv ? 1 : 0)], ['SCORE', score], ['PERFECT', perfects], ['COMBO', '×' + combo]])
     }
@@ -331,7 +334,7 @@ void main(){
     function build() { bricks = []; const ys = round >= 2 ? [5.4, 6.5, 7.4] : [5.6, 6.8]; for (const y of ys) for (const x of [-2, 0, 2]) for (const z of [-2, 0, 2]) for (const w of [-2, 0, 2]) bricks.push({ x, y, z, w, hp: round >= 3 && y > 7 ? 2 : 1, c: hsl(y > 7 ? 30 : y > 6 ? 320 : 190, 80, 62), sp: (R() - .5) * 2 }) }
     function begin() { round = 1; lives = 3; score = 0; hits = 0; streak = 0; pad = { x: 0, z: 0, w: 0 }; build(); reset(); state = 'play' }
     function reset() { stuck = true; ball = { x: pad.x, y: .9, z: pad.z, w: pad.w, vx: 0, vy: 0, vz: 0, vw: 0 }; say(st, 'Press Space to launch', 2.5) }
-    function launch() { if (state !== 'play' || !stuck || S.paused) return; stuck = false; const sp = 5.2 + round * .4; ball.vx = (R() - .5) * 1.6; ball.vz = (R() - .5) * 1.6; ball.vw = (R() - .5) * 1.6; ball.vy = Math.sqrt(sp * sp - ball.vx ** 2 - ball.vz ** 2 - ball.vw ** 2); S.sfx('turn') }
+    function launch() { if (state !== 'play' || !stuck || S.paused) return; stuck = false; const sp = 5.2 + round * .4; ball.vx = (R() - .5) * 1.6; ball.vz = (R() - .5) * 1.6; ball.vw = (R() - .5) * .8; ball.vy = Math.sqrt(sp * sp - ball.vx ** 2 - ball.vz ** 2 - ball.vw ** 2); S.sfx('turn') }
     function key(k, down) { if (state !== 'play') return false; if (k === ' ') { if (down) launch(); return true } const m = { ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r', ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', q: 'q', e: 'e' }[k]; if (!m) return false; keys[m] = down ? 1 : 0; return true }
     function frame(dt) {
       const { cx, W, H } = S; cx.clearRect(0, 0, W, H);
@@ -354,8 +357,8 @@ void main(){
               }
             }
             bricks = bricks.filter(b => !b.dead);
-            if (ball.vy < 0 && ball.y < .4 + .12 + BRd && ball.y > .1 && Math.abs(ball.x - pad.x) < .9 + BRd && Math.abs(ball.z - pad.z) < .9 + BRd && Math.abs(ball.w - pad.w) < .9 + BRd) {
-              const s = Math.hypot(ball.vx, ball.vy, ball.vz, ball.vw); ball.vx += (ball.x - pad.x) * 2.2; ball.vz += (ball.z - pad.z) * 2.2; ball.vw += (ball.w - pad.w) * 2.2; ball.vy = Math.abs(ball.vy) + 1.5;
+            if (ball.vy < 0 && ball.y < .4 + .12 + BRd && ball.y > .1 && Math.abs(ball.x - pad.x) < .9 + BRd && Math.abs(ball.z - pad.z) < .9 + BRd && Math.abs(ball.w - pad.w) < 1.15 + BRd) {
+              const s = Math.hypot(ball.vx, ball.vy, ball.vz, ball.vw); ball.vx += (ball.x - pad.x) * 2.2; ball.vz += (ball.z - pad.z) * 2.2; ball.vw += (ball.w - pad.w) * 1.1; ball.vy = Math.abs(ball.vy) + 1.5;
               const k = s / Math.hypot(ball.vx, ball.vy, ball.vz, ball.vw); ball.vx *= k; ball.vy *= k; ball.vz *= k; ball.vw *= k; if (ball.vy < s * .45) { ball.vy = s * .45 }
               if (Math.abs(ball.w - r.w) > BRd) S.ach('wcatch'); streak = 0; S.sfx('click')
             }
@@ -368,7 +371,7 @@ void main(){
       r.cam = [Math.sin(S.time * .05) * 1.5, 9.6, 8.2]; r.tgt = [0, 3.4, 0];
       const vis = bricks.filter(b => Math.abs(b.w - r.w) < .7).sort((a, b) => Math.abs(a.w - r.w) - Math.abs(b.w - r.w)).slice(0, 28);
       const objs = vis.map(b => ({ p: [b.x, b.y, b.z, b.w], t: 2, s: [.7], c: b.c, ws: .45, a1: S.time * .4 * b.sp, a2: S.time * .3 }));
-      objs.push({ p: [pad.x, .4, pad.z, pad.w], t: 1, s: [.9, .12, .9, .9], c: [.85, .9, 1], e: 1, ws: .3 });
+      objs.push({ p: [pad.x, .4, pad.z, pad.w], t: 1, s: [.9, .12, .9, 1.15], c: [.85, .9, 1], e: 1, ws: .3 });
       if (state !== 'idle') objs.push({ p: [ball.x, ball.y, ball.z, ball.w], t: 0, s: [BRd], c: [1, .95, .8], e: 3, ws: .45 });
       r.draw(objs);
       /* the ball's shadow on the floor: where it will come down */
@@ -396,14 +399,22 @@ void main(){
       ach: [['one', 'Sculptor', 'Match your first slice'], ['round4', 'Halfway', 'Match 4 slices in one game'], ['all8', 'Master sculptor', 'Match all 8 shapes in one game'], ['fast', 'Quick eye', 'Match a slice in under 15 seconds'], ['torus', 'Ring reader', 'Match a tiger or a ditorus'], ['s6k', 'Gallery', 'Score 6,000']]
     });
     PL.forEach(([a, b, n, k1, k2]) => S.group(n, [['+', () => { hold[n] = 1 }, () => { hold[n] = 0 }], ['−', () => { hold[n] = -1 }, () => { hold[n] = 0 }]]));
-    S.group('W', [['←', () => { hold.W = -1 }, () => { hold.W = 0 }], ['→', () => { hold.W = 1 }, () => { hold.W = 0 }]]); S.tools();
+    S.group('W', [['←', () => { hold.W = -1 }, () => { hold.W = 0 }], ['→', () => { hold.W = 1 }, () => { hold.W = 0 }]]);
+    S.group('', [['💡 Hint', () => hint(), null, 'Which turn helps most (Enter). Costs 100 points']]); S.tools();
+    let hintT = 0, hintTxt = '';
+    function hint() {
+      if (state !== 'play' || S.paused) return; const M0 = Mp, w0 = wp; let bestS = match, bestN = 'You are close: try small turns';
+      for (const p of PL) for (const sg of [1, -1]) { Mp = mul(M0, rot(p[0], p[1], sg * .35)); const v = similarity(); if (v > bestS) { bestS = v; bestN = 'Turn ' + p[2] + ' ' + (sg > 0 ? '+ (' + p[3].toUpperCase() + ')' : '− (' + p[4].toUpperCase() + ')') } }
+      Mp = M0; for (const sg of [1, -1]) { wp = clamp(w0 + sg * .25, -1.6, 1.6); const v = similarity(); if (v > bestS) { bestS = v; bestN = 'Move the slice ' + (sg > 0 ? 'up in W (→)' : 'down in W (←)') } } wp = w0;
+      score = Math.max(0, score - 100); hintTxt = bestN; hintT = 3.5; S.sfx('click')
+    }
     const r = R4(S); r.floor = -99; r.bg = [.04, .03, .09]; r.fov = 1.5;
     S.menu();
     function randRot(k) { let M = I(); for (let i = 0; i < k; i++) { const p = PL[rnd(6)]; M = mul(M, rot(p[0], p[1], (R() * 2 - 1) * 1.4)) } return M }
     function newRound() { shape = SHAPES[rnd8 % 8]; Mt = randRot(2 + Math.min(4, rnd8)); wt = (R() * 2 - 1) * .35 * (shape.s[0]); Mp = I(); wp = 0; time = 75; match = 0; say(st, 'Shape ' + (rnd8 + 1) + ' of 8: ' + NAMES[shape.t], 2.4) }
     function begin() { rnd8 = 0; score = 0; wins = 0; state = 'play'; newRound() }
     function key(k, down) {
-      if (state !== 'play') return false; if (k === 'ArrowLeft' || k === 'ArrowRight') { hold.W = down ? (k === 'ArrowRight' ? 1 : -1) : 0; return true }
+      if (state !== 'play') return false; if (k === 'Enter') { if (down) hint(); return true } if (k === 'ArrowLeft' || k === 'ArrowRight') { hold.W = down ? (k === 'ArrowRight' ? 1 : -1) : 0; return true }
       for (const p of PL) { if (k === p[3]) { hold[p[2]] = down ? 1 : 0; return true } if (k === p[4]) { hold[p[2]] = down ? -1 : 0; return true } } return false
     }
     /* how alike two slices are: sample a grid of points, compare inside and outside */
@@ -423,7 +434,7 @@ void main(){
         for (const p of PL) if (hold[p[2]]) Mp = mul(Mp, rot(p[0], p[1], hold[p[2]] * 1.1 * dt));
         if (hold.W) wp = clamp(wp + hold.W * .6 * dt, -1.6, 1.6);
         time -= dt; if ((frameN++ % 5) === 0) match = similarity();
-        if (match >= .9) {
+        if (match >= .86) {
           const pts = 400 + Math.round(time * 12); score += pts; wins++; S.sfx('lock'); S.burst(W * .75, H * .5, '#ffd45e', 50, 220); say(st, 'Matched!  +' + pts, 2);
           S.ach('one'); if (wins >= 4) S.ach('round4'); if (75 - time < 15) S.ach('fast'); if (shape.t === T.tiger || shape.t === T.ditor) S.ach('torus'); if (score >= 6000) S.ach('s6k');
           rnd8++; if (rnd8 >= 8) { if (wins >= 8) S.ach('all8'); end() } else newRound()
@@ -436,9 +447,10 @@ void main(){
       r.draw([{ p: [2.4, 0, 0, -wt], t: sh.t, s: sh.s, c: [.45, .85, 1], ws: .35, m: 1 }, { p: [-2.4, 0, 0, -wp], t: sh.t, s: sh.s, c: [1, .78, .35], ws: .35, m: 2, e: match > .8 ? 2 : 0 }]);
       txt(cx, 'TARGET', W * .29, 84, '800 13px ' + FONT, '#7fe7ff'); txt(cx, 'YOURS', W * .71, 84, '800 13px ' + FONT, '#ffd45e');
       if (state === 'play') {
-        const mw = Math.min(280, W * .5), mx = W / 2 - mw / 2, my = H - 40; rr(cx, mx, my, mw, 12, 6); cx.fillStyle = 'rgba(255,255,255,.1)'; cx.fill(); rr(cx, mx, my, mw * clamp(match / .9, 0, 1), 12, 6); cx.fillStyle = match > .8 ? '#5ee38a' : match > .6 ? '#ffd45e' : '#ff8a6b'; cx.fill();
-        txt(cx, 'MATCH ' + Math.round(match * 100) + '%  (90% wins)', W / 2, my - 12, '800 12px ' + FONT, '#fff');
-        txt(cx, NAMES[sh.t], W / 2, 108, '700 15px ' + FONT, '#e8e4ff')
+        const mw = Math.min(280, W * .5), mx = W / 2 - mw / 2, my = H - 40; rr(cx, mx, my, mw, 12, 6); cx.fillStyle = 'rgba(255,255,255,.1)'; cx.fill(); rr(cx, mx, my, mw * clamp(match / .86, 0, 1), 12, 6); cx.fillStyle = match > .8 ? '#5ee38a' : match > .6 ? '#ffd45e' : '#ff8a6b'; cx.fill();
+        txt(cx, 'MATCH ' + Math.round(match * 100) + '%  (86% wins)', W / 2, my - 12, '800 12px ' + FONT, '#fff');
+        txt(cx, NAMES[sh.t], W / 2, 108, '700 15px ' + FONT, '#e8e4ff');
+        if (hintT > 0) { hintT -= dt; cx.globalAlpha = clamp(hintT, 0, 1); txt(cx, '💡 ' + hintTxt, W / 2, H - 66, '800 15px ' + FONT, '#ffe27a'); cx.globalAlpha = 1 }
       }
       drawMsg(S, st, dt, 140);
       S.hud(state === 'idle' ? [] : [['SHAPE', (rnd8 + 1) + ' / 8'], ['SCORE', score.toLocaleString()], ['TIME', Math.max(0, Math.ceil(time))], ['YOUR SLICE W', (wp >= 0 ? '+' : '') + wp.toFixed(2)]])
@@ -610,10 +622,188 @@ void main(){
     }
   }
 
+
+  /* ================= PRO · HYPERPUSH =================
+     Push the tesseract crates onto the glowing pads, in a room with four directions. You stand in one W layer at a time:
+     crates in the other layers are not in your slice. Push a crate in W and it leaves your world. Every level is checked solvable. */
+  const PUSH_LV = [{"N":3,"L":3,"walls":[[0,1,0],[1,0,0],[1,0,2]],"boxes":[[1,1,1]],"goals":[[0,2,2]],"player":[1,1,2],"moves":11},{"N":4,"L":3,"walls":[[0,1,1],[0,2,1],[0,3,0],[1,0,2],[2,3,1],[3,0,1],[3,1,0]],"boxes":[[1,1,1]],"goals":[[3,2,0]],"player":[0,0,0],"moves":12},{"N":4,"L":3,"walls":[[0,0,0],[0,0,2],[0,3,1],[1,3,2],[3,0,1],[3,1,2]],"boxes":[[1,0,1],[1,1,1]],"goals":[[1,2,2],[2,0,2]],"player":[3,0,2],"moves":15},{"N":5,"L":3,"walls":[[0,4,0],[1,4,2],[2,2,0],[2,3,1],[2,4,1],[4,0,2],[4,1,0],[4,2,0],[4,4,2]],"boxes":[[1,1,1],[1,2,0]],"goals":[[0,1,0],[4,2,2]],"player":[1,2,2],"moves":18},{"N":4,"L":3,"walls":[[0,0,2],[0,1,0],[0,1,2],[1,0,2],[1,1,2],[1,3,2]],"boxes":[[0,1,1],[1,1,0]],"goals":[[0,2,2],[2,3,0]],"player":[3,3,2],"moves":18},{"N":4,"L":3,"walls":[[0,3,1],[1,2,1],[1,3,1],[3,0,1],[3,1,2]],"boxes":[[0,0,1],[2,1,1],[2,2,1]],"goals":[[0,0,2],[0,2,0],[3,2,2]],"player":[3,3,0],"moves":18},{"N":4,"L":4,"walls":[[0,0,2],[0,2,2],[0,2,3],[1,0,0],[1,1,2],[1,2,1],[2,3,3],[3,0,0],[3,0,2],[3,2,2],[3,3,3]],"boxes":[[0,2,1],[2,0,2],[3,1,2]],"goals":[[0,1,3],[2,0,1],[3,1,0]],"player":[2,2,1],"moves":20},{"N":4,"L":3,"walls":[[0,0,1],[1,1,0],[1,3,2],[2,1,0],[3,2,1]],"boxes":[[1,1,2],[2,3,1],[3,1,1]],"goals":[[1,0,2],[3,0,2],[3,3,2]],"player":[0,2,0],"moves":20},{"N":4,"L":4,"walls":[[0,0,2],[0,1,0],[0,3,2],[1,0,2],[2,0,3],[2,3,2],[3,1,3],[3,2,2],[3,3,0]],"boxes":[[0,1,2],[1,2,1],[3,1,1]],"goals":[[0,2,2],[1,0,0],[3,1,0]],"player":[0,0,3],"moves":22},{"N":5,"L":3,"walls":[[0,0,0],[0,3,1],[1,0,1],[1,2,0],[1,2,2],[1,3,2],[1,4,0],[1,4,1],[2,0,0],[2,0,2],[2,2,0],[3,0,1],[3,1,0],[3,2,0],[3,2,2],[4,1,1],[4,1,2],[4,3,0],[4,4,0]],"boxes":[[0,2,1],[1,2,1],[3,4,2]],"goals":[[0,2,2],[4,2,2],[4,4,2]],"player":[2,2,2],"moves":23}];
+  function hyperpush(root) {
+    let lv = 0, P = null, hist = [], moves = 0, undos = 0, state = 'idle', viewW = 0, total = 0, pv = [0, 0, 0], won = 0;
+    const st = { msg: '', msgT: 0 };
+    const S = shell(root, {
+      id: 'push', tier: 'pro', name: 'Hyperpush', title: 'HYPERPUSH', music: 98, noDaily: true, frame, key, start: begin, check: () => r.ok ? '' : NEEDGL,
+      intro: '<p>A crate puzzle in four dimensions. Push every <b>tesseract</b> crate onto a glowing pad. You can walk in X and Z, and step into the next <b>W layer</b> with Q and E.</p><p>You only see the layer you are standing in. A crate in another layer is not in your slice at all, so the map at the bottom shows every layer side by side. Some crates can only reach their pad by being pushed through W. Ten levels, each one checked to be solvable.</p>',
+      keys: '<b>← → ↑ ↓</b> walk in X and Z · <b>Q</b> <b>E</b> step in W · <b>Z</b> undo · <b>R</b> restart the level · <b>P</b> pause',
+      ach: [['first', 'First push', 'Finish level 1'], ['wpush', 'Into the fourth', 'Push a crate through W'], ['half', 'Halfway', 'Finish level 5'], ['par', 'Perfect plan', 'Finish a level in the fewest moves possible'], ['clean', 'No regrets', 'Finish level 6 or later without undo'], ['all', 'Hypermover', 'Finish all ten levels']]
+    });
+    S.group('Walk', [['←', () => step(-1, 0, 0)], ['→', () => step(1, 0, 0)], ['↑', () => step(0, 1, 0)], ['↓', () => step(0, -1, 0)]]);
+    S.group('W', [['Q −', () => step(0, 0, -1)], ['E +', () => step(0, 0, 1)]]);
+    S.group('', [['↶ Undo', undo, null, 'Undo (Z)'], ['⟲ Restart', restart, null, 'Restart the level (R)']]); S.tools();
+    const r = R4(S); r.floor = -.5; r.grid = 1; r.fc = [.035, .03, .07]; r.bg = [.04, .03, .09]; r.fov = 1.55;
+    const k3 = c => c.join(',');
+    function load(i) {
+      const d = PUSH_LV[i]; P = { N: d.N, L: d.L, walls: new Set(d.walls.map(k3)), boxes: d.boxes.map(b => b.slice()), goals: d.goals.map(g => g.slice()), pl: d.player.slice(), par: d.moves };
+      hist = []; moves = 0; undos = 0; pv = P.pl.slice(); viewW = P.pl[2]; say(st, 'Level ' + (i + 1) + ' of ' + PUSH_LV.length + ' · ' + P.L + ' W layers', 2.2)
+    }
+    function begin() { lv = 0; total = 0; won = 0; state = 'play'; load(0) }
+    function restart() { if (state === 'play' && !S.paused) { load(lv); S.sfx('turn') } }
+    function undo() { if (state !== 'play' || !hist.length || S.paused) return; const h = hist.pop(); P.pl = h.pl; P.boxes = h.boxes; moves = Math.max(0, moves - 1); undos++; S.sfx('step') }
+    const inside = c => c[0] >= 0 && c[1] >= 0 && c[2] >= 0 && c[0] < P.N && c[1] < P.N && c[2] < P.L && !P.walls.has(k3(c));
+    const boxAt = c => P.boxes.findIndex(b => b[0] === c[0] && b[1] === c[1] && b[2] === c[2]);
+    const onGoal = b => P.goals.some(g => g[0] === b[0] && g[1] === b[1] && g[2] === b[2]);
+    function step(dx, dz, dw) {
+      if (state !== 'play' || S.paused) return;
+      const n = [P.pl[0] + dx, P.pl[1] + dz, P.pl[2] + dw]; if (!inside(n)) { S.sfx('bump'); return }
+      const bi = boxAt(n), save = { pl: P.pl.slice(), boxes: P.boxes.map(b => b.slice()) };
+      if (bi >= 0) {
+        const t = [n[0] + dx, n[1] + dz, n[2] + dw]; if (!inside(t) || boxAt(t) >= 0) { S.sfx('bump'); return }
+        P.boxes[bi] = t; tone(dw ? 330 : 180, .12, dw ? 'triangle' : 'square', .07, dw ? 520 : 0);
+        if (dw) { S.ach('wpush'); say(st, 'The crate slid ' + (dw > 0 ? 'up' : 'down') + ' in W, out of your slice', 1.6) }
+        if (onGoal(t)) tone(660, .2, 'triangle', .1)
+      } else tone(dw ? 440 : 120, .05, 'sine', .04);
+      hist.push(save); P.pl = n; moves++;
+      if (P.boxes.every(onGoal)) solved()
+    }
+    function solved() {
+      state = 'won'; const pts = Math.max(150, 1000 - Math.max(0, moves - P.par) * 15); total += pts; won++;
+      S.sfx('level'); S.burst(S.W / 2, S.H / 2, '#ffd45e', 60, 260); say(st, (moves <= P.par ? 'Perfect! ' : 'Solved! ') + '+' + pts, 2);
+      if (lv === 0) S.ach('first'); if (lv >= 4) S.ach('half'); if (moves <= P.par) S.ach('par'); if (lv >= 5 && !undos) S.ach('clean');
+      setTimeout(() => {
+        if (lv + 1 >= PUSH_LV.length) { S.ach('all'); state = 'idle'; S.finish(total, 'ALL TEN SOLVED', 'You solved every level of Hyperpush.'); return }
+        lv++; load(lv); state = 'play'
+      }, 1600)
+    }
+    function key(k, down) {
+      if (!down || state !== 'play') return false;
+      const m = { ArrowLeft: [-1, 0, 0], a: [-1, 0, 0], ArrowRight: [1, 0, 0], d: [1, 0, 0], ArrowUp: [0, 1, 0], w: [0, 1, 0], ArrowDown: [0, -1, 0], s: [0, -1, 0], q: [0, 0, -1], e: [0, 0, 1] }[k];
+      if (m) { step(...m); return true } if (k === 'z' || k === 'u' || k === 'Backspace') { undo(); return true } if (k === 'r') { restart(); return true } return false
+    }
+    function frame(dt) {
+      const { cx, W, H } = S; cx.clearRect(0, 0, W, H);
+      if (!P) load(0);
+      const N = P.N, L = P.L, o = (N - 1) / 2, ow = (L - 1) / 2, X = c => c - o, Wd = w => (w - ow) * 1.0;
+      for (let i = 0; i < 3; i++) pv[i] += (P.pl[i] - pv[i]) * Math.min(1, dt * 14);
+      viewW += (Wd(P.pl[2]) - viewW) * Math.min(1, dt * 9); r.w = state === 'idle' ? Math.sin(S.time * .6) * ow : viewW;
+      const a = state === 'idle' ? S.time * .2 : -.35;
+      r.cam = [Math.sin(a) * (N + 2.6), N * .95 + 2.2, -Math.cos(a) * (N + 2.6)]; r.tgt = [0, -.3, .3];
+      const objs = [], near = w => Math.abs(Wd(w) - r.w) < .62;
+      const B = N / 2 + .25; objs.push({ p: [B, 0, 0, 0], t: 1, s: [.2, .5, B + .2, 9], c: [.18, .16, .3], ws: 0 }, { p: [-B, 0, 0, 0], t: 1, s: [.2, .5, B + .2, 9], c: [.18, .16, .3], ws: 0 }, { p: [0, 0, B, 0], t: 1, s: [B + .2, .5, .2, 9], c: [.18, .16, .3], ws: 0 }, { p: [0, 0, -B, 0], t: 1, s: [B + .2, .5, .2, 9], c: [.18, .16, .3], ws: 0 });
+      for (const s of P.walls) { const c = s.split(',').map(Number); if (near(c[2]) && objs.length < 20) objs.push({ p: [X(c[0]), 0, X(c[1]), Wd(c[2])], t: 1, s: [.5, .5, .5, .5], c: [.28, .25, .48], ws: .2 }) }
+      for (const g of P.goals) if (near(g[2])) objs.push({ p: [X(g[0]), -.49, X(g[1]), Wd(g[2])], t: 1, s: [.42, .025, .42, .45], c: [.3, 1, .6], e: 4, ws: 0 });
+      for (const b of P.boxes) objs.push({ p: [X(b[0]), -.06, X(b[1]), Wd(b[2])], t: 1, s: [.4, .4, .4, .42], c: onGoal(b) ? [.35, 1, .55] : [1, .7, .3], e: onGoal(b) ? 2 : 0, ws: .45 });
+      if (state !== 'idle') objs.push({ p: [X(pv[0]), -.1, X(pv[1]), Wd(pv[2])], t: 0, s: [.36], c: [.55, .75, 1], e: 2, ws: .3 });
+      r.draw(objs.slice(0, 32));
+      /* the map of every W layer */
+      const cs = Math.max(8, Math.min(18, (W - 60) / (L * (N + 1.5)))), mw = L * (N + 1) * cs, mx = W / 2 - mw / 2, my = H - N * cs - 26;
+      for (let w = 0; w < L; w++) {
+        const bx = mx + w * (N + 1) * cs, here = w === P.pl[2];
+        rr(cx, bx - 4, my - 4, N * cs + 8, N * cs + 8, 6); cx.fillStyle = here ? 'rgba(127,165,255,.28)' : 'rgba(8,7,18,.72)'; cx.fill();
+        if (here) { cx.strokeStyle = '#9fb8ff'; cx.lineWidth = 2; cx.stroke() }
+        for (let x = 0; x < N; x++)for (let z = 0; z < N; z++) {
+          const px = bx + x * cs, py = my + (N - 1 - z) * cs, c = [x, z, w];
+          cx.fillStyle = P.walls.has(k3(c)) ? 'rgba(140,125,220,.75)' : 'rgba(255,255,255,.06)'; cx.fillRect(px + 1, py + 1, cs - 2, cs - 2);
+          if (P.goals.some(g => g[0] === x && g[1] === z && g[2] === w)) { cx.strokeStyle = '#5ee38a'; cx.lineWidth = 2; cx.strokeRect(px + 2, py + 2, cs - 4, cs - 4) }
+          const bi = boxAt(c); if (bi >= 0) { cx.fillStyle = onGoal(P.boxes[bi]) ? '#5ee38a' : '#ffb14a'; cx.fillRect(px + 3, py + 3, cs - 6, cs - 6) }
+          if (P.pl[0] === x && P.pl[1] === z && P.pl[2] === w) { cx.fillStyle = '#9fc0ff'; cx.beginPath(); cx.arc(px + cs / 2, py + cs / 2, cs * .32, 0, 7); cx.fill() }
+        }
+        txt(cx, 'W ' + (w + 1), bx + N * cs / 2, my - 12, '800 10px ' + FONT, here ? '#fff' : '#a9a4c8')
+      }
+      drawMsg(S, st, dt);
+      S.hud(state === 'idle' ? [] : [['LEVEL', (lv + 1) + ' / ' + PUSH_LV.length], ['MOVES', moves], ['BEST POSSIBLE', P.par], ['ON PADS', P.boxes.filter(onGoal).length + ' / ' + P.boxes.length], ['SCORE', total.toLocaleString()]])
+    }
+    load(0); S.menu();
+  }
+
+  /* ================= PRO · HYPER BEAT =================
+     A rhythm game on two decks of W. Notes are 4D shapes rolling toward you on four lanes. Gold notes live at W = +1, blue notes at W = −1:
+     you only see the notes of the deck you stand on, so you flip between the two worlds in time with the music. */
+  function hyperBeat(root) {
+    const LX = [-2.4, -.8, .8, 2.4], LT = [T.cell5, T.tess, T.cell16, T.duo], LS = [[.62], [.36, .36, .36, .36], [.6], [.34, .34]], SPD = 9;
+    const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
+    const SONGS = [{ name: 'First Slice', bpm: 96, bars: 16, dens: .45, flip: .1, root: 220 }, { name: 'Fold Line', bpm: 112, bars: 20, dens: .6, flip: .2, root: 247 }, { name: 'Tesseract Heart', bpm: 128, bars: 24, dens: .75, flip: .3, root: 262 }];
+    let song = 0, notes = [], t = 0, deck = 1, myW = 1.1, combo = 0, best = 0, score = 0, hp = 1, state = 'idle', judge = [0, 0, 0, 0], beatN = -1, flash = [0, 0, 0, 0], lastJ = '', lastJT = 0, rng = null;
+    const st = { msg: '', msgT: 0 };
+    const S = shell(root, {
+      id: 'beat', tier: 'pro', name: 'Hyper Beat', title: 'HYPER BEAT', music: 0, frame, key, start: begin, check: () => r.ok ? '' : NEEDGL,
+      intro: '<p>A rhythm game in two worlds of W. 4D shapes roll toward you on four lanes, and you hit them as they reach the line, in time with the beat.</p><p><b>Gold</b> notes live at W = +1 and <b>blue</b> notes at W = −1. You only see the notes of the world you are in, so press <b>Space</b> to flip between them. Notes from the other world show as dotted rings. Three songs, each faster than the last.</p>',
+      keys: '<b>D F J K</b> (or <b>1 2 3 4</b>) hit the four lanes · <b>Space</b> flip W · <b>P</b> pause',
+      ach: [['s1', 'On the beat', 'Finish the first song'], ['s3', 'Tesseract heart', 'Finish all three songs'], ['c50', 'Fifty', 'A combo of 50'], ['c150', 'In the flow', 'A combo of 150'], ['flip', 'World hopper', 'Hit 20 notes right after flipping W'], ['fc', 'Full combo', 'Finish a song without missing a note']]
+    });
+    S.group('Lanes', ['D', 'F', 'J', 'K'].map((k, i) => [k, () => hit(i)])); S.group('', [['⇅ Flip W', () => flip(), null, 'Flip W (Space)']]); S.tools();
+    const r = R4(S); r.floor = -.62; r.grid = .5; r.fc = [.03, .02, .07]; r.bg = [.05, .02, .1]; r.fov = 1.35;
+    let flipHits = 0, flipT = 0, songMiss = 0;
+    function make(i) {
+      const s = SONGS[i], spb = 60 / s.bpm, out = []; let seed = 7 + i * 101; const rr0 = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      let dk = 1;
+      for (let b = 1; b < s.bars; b++) for (let q = 0; q < 8; q++) {
+        const strong = q % 2 === 0, p = strong ? s.dens : s.dens * .35 * (b > s.bars / 3 ? 1 : 0); if (rr0() > p) continue;
+        if (q === 0 && rr0() < s.flip) dk = -dk;
+        const lane = Math.floor(rr0() * 4); out.push({ t: (b * 8 + q) * spb / 2 + 2, lane, deck: dk, done: 0, pitch: SCALE[(lane * 2 + b + q) % SCALE.length] });
+        if (strong && b > s.bars / 2 && rr0() < s.dens * .25) out.push({ t: (b * 8 + q) * spb / 2 + 2, lane: (lane + 2) % 4, deck: dk, done: 0, pitch: SCALE[(lane + 4) % SCALE.length] })
+      }
+      return out
+    }
+    function startSong(i) { song = i; notes = make(i); t = -1.5; beatN = -1; songMiss = 0; deck = 1; say(st, 'Song ' + (i + 1) + ': ' + SONGS[i].name + ' · ' + SONGS[i].bpm + ' BPM', 2.5) }
+    function begin() { score = 0; combo = 0; best = 0; hp = 1; judge = [0, 0, 0, 0]; flipHits = 0; state = 'play'; X.music(false); startSong(0) }
+    function flip() { if (state !== 'play' || S.paused) return; deck = -deck; flipT = .7; tone(deck > 0 ? 880 : 440, .08, 'sine', .06, deck > 0 ? 1320 : 300) }
+    function hit(l) {
+      if (state !== 'play' || S.paused) return; flash[l] = .15;
+      let bn = null, bd = 1e9; for (const n of notes) { if (n.done || n.lane !== l) continue; const d = Math.abs(n.t - t); if (d < bd) { bd = d; bn = n } }
+      if (!bn || bd > .2) { tone(150, .05, 'square', .03); return }
+      if (bn.deck !== deck) { lastJ = 'WRONG W'; lastJT = .6; tone(120, .1, 'sawtooth', .05); return }
+      const j = bd < .06 ? 0 : bd < .11 ? 1 : 2; bn.done = 1; judge[j]++; combo++; best = Math.max(best, combo);
+      score += [300, 200, 100][j] * (1 + Math.min(4, Math.floor(combo / 25)) * .25) | 0; hp = Math.min(1, hp + .02);
+      lastJ = ['PERFECT', 'GREAT', 'GOOD'][j]; lastJT = .5; if (flipT > 0 && ++flipHits >= 20) S.ach('flip');
+      tone(SONGS[song].root * Math.pow(2, bn.pitch / 12), .22, 'triangle', .11); tone(SONGS[song].root * 2 * Math.pow(2, bn.pitch / 12), .12, 'sine', .04);
+      const p = r.proj([LX[l], 0, 0]); if (p) S.burst(p[0], p[1], deck > 0 ? '#ffd45e' : '#7fb8ff', j ? 10 : 22, 150);
+      if (combo >= 50) S.ach('c50'); if (combo >= 150) S.ach('c150')
+    }
+    function key(k, down) {
+      if (state !== 'play') return false; if (k === ' ') { if (down) flip(); return true }
+      const l = { d: 0, f: 1, j: 2, k: 3, '1': 0, '2': 1, '3': 2, '4': 3, ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3 }[k]; if (l == null) return false; if (down) hit(l); return true
+    }
+    function frame(dt) {
+      const { cx, W, H } = S; cx.clearRect(0, 0, W, H);
+      const s = SONGS[song], spb = 60 / s.bpm;
+      if (state === 'play') {
+        t += dt; flipT -= dt;
+        const b = Math.floor(t / spb); if (b > beatN && t >= 0) { beatN = b; tone(62, .14, 'sine', .22, 40); if (b % 2) tone(5200, .03, 'square', .012); if (b % 4 === 0) tone(s.root / 2 * (b % 16 < 8 ? 1 : 1.335), spb * 3.6, 'triangle', .05) }
+        for (const n of notes) if (!n.done && t - n.t > .2) { n.done = 2; judge[3]++; songMiss++; combo = 0; hp -= .07; lastJ = 'MISS'; lastJT = .5 }
+        if (hp <= 0) { hp = 0; state = 'over'; S.sfx('fail'); setTimeout(() => { state = 'idle'; S.finish(score, 'THE BEAT DROPPED', 'You reached song <b>' + (song + 1) + '</b> with a best combo of <b>' + best + '</b>.') }, 1200) }
+        else if (notes.length && t > notes[notes.length - 1].t + 1.5) {
+          if (!songMiss) S.ach('fc'); if (song === 0) S.ach('s1'); S.sfx('level'); score += 1000 * (song + 1);
+          if (song + 1 >= SONGS.length) { S.ach('s3'); state = 'over'; setTimeout(() => { state = 'idle'; S.finish(score, 'ALL THREE SONGS', 'Best combo <b>' + best + '</b> · ' + judge[0] + ' perfect, ' + judge[1] + ' great, ' + judge[2] + ' good, ' + judge[3] + ' missed.') }, 1200) }
+          else startSong(song + 1)
+        }
+      }
+      myW += ((state === 'idle' ? Math.sin(S.time) : deck) * 1.1 - myW) * Math.min(1, dt * 16); r.w = myW;
+      const pulse = state === 'play' && t > 0 ? Math.exp(-((t / spb) % 1) * 5) : 0;
+      r.cam = [0, 3.1 + pulse * .05, -5.6]; r.tgt = [0, -.2, 9];
+      const objs = LX.map((x, i) => ({ p: [x, -.55, 0, 0], t: 1, s: [.62, .06 + flash[i] * .4, .18, 3], c: deck > 0 ? [1, .8, .35] : [.45, .7, 1], e: flash[i] > 0 ? 6 : 1 + pulse * 2, ws: 0 }));
+      flash = flash.map(f => Math.max(0, f - dt));
+      const showT = state === 'idle' ? S.time % 4 : t;
+      for (const n of notes) { if (n.done || n.deck !== deck) continue; const z = (n.t - showT) * SPD; if (z < -1.5 || z > 38) continue; if (objs.length >= 32) break; objs.push({ p: [LX[n.lane], 0, z, n.deck * 1.1], t: LT[n.lane], s: LS[n.lane], c: n.deck > 0 ? [1, .78, .3] : [.4, .68, 1], e: 1, ws: .3, a1: t * 2 + n.lane, a2: t * 1.3 }) }
+      r.draw(objs);
+      /* notes in the other world: dotted rings where they are */
+      for (const n of notes) { if (n.done || n.deck === deck) continue; const z = (n.t - t) * SPD; if (z < -1 || z > 30) continue; const p = r.proj([LX[n.lane], 0, z]); if (!p) continue; cx.strokeStyle = n.deck > 0 ? 'rgba(255,212,94,.85)' : 'rgba(127,184,255,.85)'; cx.lineWidth = 2; cx.setLineDash([4, 4]); cx.beginPath(); cx.arc(p[0], p[1], Math.max(4, 140 / p[2]), 0, 7); cx.stroke(); cx.setLineDash([]) }
+      if (state === 'play') {
+        LX.forEach((x, i) => { const p = r.proj([x, -.5, -.6]); if (p) txt(cx, 'DFJK'[i], p[0], p[1] + 18, '800 13px ' + MONO, '#cfcbe6') });
+        txt(cx, deck > 0 ? 'YOU ARE AT W = +1 (gold)' : 'YOU ARE AT W = −1 (blue)', W / 2, 104, '800 13px ' + FONT, deck > 0 ? '#ffd45e' : '#7fb8ff');
+        if (lastJT > 0) { lastJT -= dt; cx.globalAlpha = clamp(lastJT * 3, 0, 1); txt(cx, lastJ, W / 2, H * .42, '900 26px ' + FONT, lastJ === 'MISS' || lastJ === 'WRONG W' ? '#ff6b6b' : lastJ === 'PERFECT' ? '#ffe27a' : '#bfe8ff'); if (combo > 4) txt(cx, combo + ' combo', W / 2, H * .42 + 26, '800 14px ' + FONT, '#fff'); cx.globalAlpha = 1 }
+        const bw = Math.min(260, W * .4); rr(cx, W / 2 - bw / 2, H - 24, bw, 8, 4); cx.fillStyle = 'rgba(255,255,255,.1)'; cx.fill(); rr(cx, W / 2 - bw / 2, H - 24, bw * hp, 8, 4); cx.fillStyle = hp > .5 ? '#5ee38a' : hp > .25 ? '#ffd45e' : '#ff6b6b'; cx.fill()
+      }
+      drawMsg(S, st, dt, 140);
+      S.hud(state === 'idle' ? [] : [['SONG', (song + 1) + ' / 3'], ['SCORE', score.toLocaleString()], ['COMBO', combo], ['BEST', best], ['W', deck > 0 ? '+1' : '−1']])
+    }
+    notes = make(0); S.menu();
+  }
+
   X.register('pool', hyperpool, ['pool', 'hyperpool', 'Hyperpool', 'max', '🎱', 'Billiards on a 4D table: nine hyperspheres, twelve pockets, and shots that tilt into W.', 6, 'real4d']);
   X.register('tower', tesseractTower, ['tower', 'tesseract-tower', 'Tesseract Tower', 'pro', '🗼', 'Stack tesseracts sliding in X, Z and W. What hangs over is cut off in four dimensions.', 6, 'real4d']);
   X.register('breaker', cellBreaker, ['breaker', 'cell-breaker', 'Cell Breaker', 'pro', '💠', 'Break-out in a 4D room: smash 16-cells with a hypersphere, and chase it through W.', 6, 'real4d']);
   X.register('sculpt', sliceSculptor, ['sculpt', 'slice-sculptor', 'Slice Sculptor', 'max', '🗿', 'Turn eight 4D shapes in six planes until their 3D slice matches the hidden one.', 6, 'real4d']);
   X.register('pins', pinCell, ['pins', 'pin-cell', 'Pin Cell', 'pro', '🎳', 'Bowling in 4D: a hypersphere ball and ten 5-cell pins in a three-dimensional rack.', 6, 'real4d']);
+  X.register('push', hyperpush, ['push', 'hyperpush', 'Hyperpush', 'pro', '📦', 'Push tesseract crates onto their pads in a room with four directions, and through W.', 6, 'real4d']);
+  X.register('beat', hyperBeat, ['beat', 'hyper-beat', 'Hyper Beat', 'pro', '🥁', 'A rhythm game in two worlds of W. Flip between them to hit the notes on the beat.', 6, 'real4d']);
   X.register('storm', polytopeStorm, ['storm', 'polytope-storm', 'Polytope Storm', 'max', '🌪️', 'Defend the 24-cell core from a storm of tumbling 4D shapes. Only what is in your slice can be hit.', 6, 'real4d']);
 })();

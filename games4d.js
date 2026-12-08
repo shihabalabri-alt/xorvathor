@@ -935,7 +935,6 @@ void main(){
   const CATS = [['real4d', '🔷 Real 4D', 'Solid 4D shapes, drawn live in 3D slices'], ['brain', '🧩 Puzzle and brain', 'Think in four dimensions'], ['action', '⚡ Action and speed', 'Fast hands, fast eyes'], ['explore', '🌌 Explore and build', 'Big 4D worlds to wander and make'], ['strategy', '♟️ Strategy', 'Plan, build and defend'], ['relax', '🌙 Relax and feel good', 'Slow, calm and beautiful']];
   /* id, page, name, tier, icon, blurb, medals, category, outside (a game that is not made by this file) */
   const META = [
-    ['shadow', 'shadow-lock', 'Shadow Lock', 'pro', '🔐', 'Turn four 4D shapes in six planes until they fit their ghost.', 6, 'brain'],
     ['wdrift', 'w-drift', 'W-Drift', 'pro', '🌀', 'A 4D maze seen one slice at a time, with phantoms that hunt you through every dimension.', 6, 'explore'],
     ['diver', 'slice-diver', 'Slice Diver', 'max', '🚀', 'Fly through a real-time 3D world of 4D objects. Dodge through the fourth dimension.', 6, 'action'],
     ['orbit', 'orbit-zero', 'Orbit Zero', 'max', '🪐', 'Real 4D gravity: no orbit is stable. Touch every beacon, avoid the mines.', 6, 'explore'],
