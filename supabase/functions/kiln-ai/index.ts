@@ -1,15 +1,12 @@
 // XorVathor: Kiln's real AI. The website sends the question and the conversation; this function checks who is asking,
-// what plan they have and how many questions they have left today, then asks OpenAI (with web search) and returns the answer.
-// Secrets: OPENAI_API_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY come with every function. The key never reaches the browser.
+// what plan they have and how many questions they have left today, then asks Google Gemini (with fresh notes from Wikipedia) and returns the answer.
+// Secrets: GEMINI_API_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY come with every function. The key never reaches the browser.
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const OPENAI = Deno.env.get("OPENAI_API_KEY") ?? "";
 const GEMINI = Deno.env.get("GEMINI_API_KEY") ?? "";
-const USE_OPENAI = Deno.env.get("USE_OPENAI") === "1";   // OpenAI only when it has credit and is switched on
 const GEM_MODELS = (Deno.env.get("GEMINI_MODELS") ?? "gemini-3.5-flash,gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash-lite").split(",");
 const LIM = { free: 5, trial: 20, pro: 40, max: 100, maxTop: 30, ...JSON.parse(Deno.env.get("KILN_LIMITS") ?? "{}") };
-const MODEL = { free: "gpt-6-luna", trial: "gpt-6.2-sol", pro: "gpt-6.2-sol", maxTop: "gpt-6.2-astra", max: "gpt-6.2-sol", ...JSON.parse(Deno.env.get("KILN_MODELS") ?? "{}") };
 const TRIAL_MS = 2 * 864e5;
 const ORIGINS = [/^https:\/\/xorvathor\.vercel\.app$/, /^https:\/\/xorvathor(-[a-z0-9-]+)?\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^null$/];
 
@@ -106,30 +103,12 @@ Deno.serve(async (req) => {
   const lim = plan === "max" ? LIM.max : plan === "pro" ? LIM.pro : plan === "trial" ? LIM.trial : LIM.free;
   const n = await rest("rpc/kiln_take", { method: "POST", body: JSON.stringify({ p_uid: uid, p_lim: lim }) });
   if (typeof n !== "number" || n < 0) return json({ code: "limit", plan, limit: lim }, 429, origin);
-  const model = plan === "max" ? (n <= LIM.maxTop ? MODEL.maxTop : MODEL.max) : (MODEL as any)[plan];
   const giveBack = () => rest("rpc/kiln_give_back", { method: "POST", body: JSON.stringify({ p_uid: uid }) }).catch(() => {});
   const notes = await wikiNotes(msgs[msgs.length - 1].content);
   const system = CORE.replace("{DATE}", new Date().toISOString().slice(0, 10)) + (notes.text ? `
 
 Fresh notes from Wikipedia (use them when they help; they are newer than your own knowledge):
 ${notes.text}` : "");
-  if (USE_OPENAI && OPENAI) {
-    try {
-      const r = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST", headers: { Authorization: `Bearer ${OPENAI}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model, instructions: system, input: msgs, tools: [{ type: "web_search" }], max_output_tokens: 3000, store: false, safety_identifier: uid }),
-        signal: AbortSignal.timeout(110000),
-      });
-      const d = await r.json().catch(() => ({}));
-      if (r.ok) {
-        let text = ""; const sources: { url: string; title: string }[] = [];
-        for (const o of d.output ?? []) if (o.type === "message") for (const c of o.content ?? []) {
-          if (c.type === "output_text") { text += c.text; for (const a of c.annotations ?? []) if (a.type === "url_citation" && a.url && !sources.some((s) => s.url === a.url)) sources.push({ url: a.url, title: a.title || a.url }) }
-        }
-        if (text.trim()) return json({ text, sources: sources.slice(0, 6), plan, left: Math.max(0, lim - n), limit: lim, model, truncated: d.status === "incomplete" }, 200, origin);
-      } else console.error("openai", r.status, JSON.stringify(d).slice(0, 300));
-    } catch (e) { console.error(e) }
-  }
   if (!GEMINI) { await giveBack(); return json({ code: "nokey" }, 503, origin) }
   try {
     const g = await gemini(system, msgs);
