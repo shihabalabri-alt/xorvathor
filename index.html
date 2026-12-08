@@ -2650,7 +2650,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 
 <!-- ================= v11: the AI helper ================= -->
 <div id="aiO"><div id="aiBox" role="dialog" aria-label="Kiln" tabindex="-1">
-  <div id="aiHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><div class="aiT"><b class="forOwn" data-notr>Kiln</b><b class="forClaude">AI helper</b><small class="forOwn">The AI of XorVathor</small><small class="forClaude">Claude answers your questions</small><b class="forCloud" data-notr>Kiln</b><small class="forCloud">The AI of XorVathor · it searches the web</small></div>
+  <div id="aiHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><div class="aiT"><b class="forOwn" data-notr>Kiln</b><b class="forClaude">AI helper</b><small class="forOwn">The AI of XorVathor</small><small class="forClaude">Claude answers your questions</small><b class="forCloud" data-notr>Kiln</b><small class="forCloud">The AI of XorVathor · it looks up new facts</small></div>
     <button class="btn" id="aiNew">New chat</button><button class="btn" id="aiX" aria-label="Close">✕</button></div>
   <div id="aiCtx"><span>You are on:</span> <b id="aiPage"></b><button type="button" id="aiWebSt" class="forOwn" hidden></button></div>
   <div id="aiLog" aria-live="polite">
@@ -2663,7 +2663,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
     <button class="btn pri" id="aiSend" type="submit">Send</button><button class="btn hidden" id="aiStop" type="button">Stop</button></form>
   <div id="aiFoot"><p class="cap forOwn">Kiln is part of XorVathor. It knows 4D, this site and more than three thousand topics about the world.</p><div class="row forClaude"><span>The AI thinks:</span><span class="chips" id="aiTier"><button class="chip" type="button" data-t="quick">Quick</button><button class="chip" type="button" data-t="default">Smart</button><button class="chip" type="button" data-t="complex">Smartest</button></span></div>
     <p class="cap hidden forClaude" id="aiPlan"></p>
-    <p class="cap forClaude">Your questions go to Claude and use your Claude plan. The AI can make mistakes.</p><p class="cap forCloud">Kiln answers with ChatGPT and searches the web for you. It can make mistakes, so check what matters.</p></div>
+    <p class="cap forClaude">Your questions go to Claude and use your Claude plan. The AI can make mistakes.</p><p class="cap forCloud">Kiln answers with Google’s Gemini AI and checks Wikipedia for new facts. It can make mistakes, so check what matters.</p></div>
 </div></div>
 
 
@@ -14247,7 +14247,7 @@ function ask(q,shown,act){q=String(q||'').trim();if((!q&&!act)||run)return;open(
     if(c==='refused'||c==='empty_completion'||!part){box.setAttribute('data-notr','');box.textContent='';box.classList.add('hidden')}else show(part);
     if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed'){SAMPLE=null;OFF='off';sync();note(m,'aiErr',WHY.off);return}
     if(c==='rate_limited'){note(m,'aiErr',WHY.busy);return}
-    if(c==='signin'||c==='nocredit'||c==='nokey'){m.remove();mq.remove();if(bot()){own(q,shown,act);setTimeout(()=>{const g=$('aiLog').lastElementChild;if(g)note(g,'aiWait',c==='signin'?tr('For a full answer from ChatGPT, press Ask ChatGPT.'):tr('For a full answer from ChatGPT, press Ask ChatGPT.'))},(window.__botMs===undefined?320:window.__botMs)+40)}else offline(q);return}
+    if(c==='signin'||c==='nocredit'||c==='nokey'||c==='busy'){m.remove();mq.remove();if(bot()){own(q,shown,act);setTimeout(()=>{const g=$('aiLog').lastElementChild;if(g)note(g,'aiWait',c==='signin'?tr('For a full answer from ChatGPT, press Ask ChatGPT.'):tr('For a full answer from ChatGPT, press Ask ChatGPT.'))},(window.__botMs===undefined?320:window.__botMs)+40)}else offline(q);return}
     if(c==='limit'){note(m,'aiErr',tr(e.plan==='max'?'You have asked all your questions for today. Kiln is back tomorrow.':'You have asked all your questions for today. Kiln is back tomorrow, or go Max for many more.'));return}
     if(c==='busy'){note(m,'aiErr',tr('Kiln is very busy right now. Try again in a minute.'),[q,shown]);return}
     if(c==='session_expired'){note(m,'aiErr',WHY.login);return}
