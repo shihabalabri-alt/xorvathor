@@ -3,10 +3,11 @@
 (function () {
   'use strict';
   const D = document, H = D.documentElement, KEY = 'xv-pd';
-  let cur = '', gl = null, prog = null, U = {}, raf = 0, last = 0, scale = .5, slow = 0, mouse = [.5, .5], fx = null, fxc = null, dust = [], t0 = performance.now();
+  let sparks = [], lastSpark = 0, cur = '', gl = null, prog = null, U = {}, raf = 0, last = 0, scale = .5, slow = 0, mouse = [.5, .5], fx = null, fxc = null, dust = [], t0 = performance.now();
   const off = () => { try { return localStorage.getItem(KEY) === 'off' } catch (e) { return false } };
   const reduce = () => H.dataset.motion === 'reduce' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && H.dataset.motion !== 'full');
-  const want = () => { const p = H.dataset.plan; return (p === 'pro' || p === 'max') && !off() ? p : '' };
+  const peek = () => { try { return +sessionStorage.getItem('xv-maxpeek') > Date.now() } catch (e) { return false } };
+  const want = () => { const p = H.dataset.plan; if (p !== 'max' && peek()) return 'max'; const q = p === 'trial' ? 'pro' : p; return (q === 'pro' || q === 'max') && !off() ? q : '' };
 
   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const NOISE = 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}';
@@ -78,6 +79,8 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
       const g = c.createLinearGradient(A[0], A[1], B[0], B[1]); g.addColorStop(0, `rgba(255,${200 + A[2] * 25 | 0},120,${al})`); g.addColorStop(1, `rgba(255,${200 + B[2] * 25 | 0},120,${al})`);
       c.strokeStyle = g; c.lineWidth = 1.2 + (ww + 1) * .6; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke() }
     for (const v of P) { const r = 2 + (v[2] + 1) * 1.3; const g = c.createRadialGradient(v[0], v[1], 0, v[0], v[1], r * 5); g.addColorStop(0, `rgba(255,226,160,${small ? .3 : .55})`); g.addColorStop(1, 'rgba(255,180,80,0)'); c.fillStyle = g; c.beginPath(); c.arc(v[0], v[1], r * 5, 0, 7); c.fill() }
+    for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 40 * dt; s.l -= dt } sparks = sparks.filter(s => s.l > 0);
+    for (const s of sparks) { c.fillStyle = `rgba(255,${200 + (s.l * 40 | 0)},${120 + (s.l * 60 | 0)},${Math.min(1, s.l * 1.6)})`; c.beginPath(); c.arc(s.x, s.y, 1.2 + s.l * 1.6, 0, 7); c.fill() }
     for (const d of dust) { d.y -= d.v * dt; d.x += Math.sin(t * .3 + d.p) * .0003; if (d.y < -.02) { d.y = 1.02; d.x = Math.random() } const tw = .35 + .65 * Math.abs(Math.sin(t * .8 + d.p)); c.fillStyle = `rgba(255,214,140,${.35 * tw})`; c.beginPath(); c.arc(d.x * W, d.y * Hh, d.s, 0, 7); c.fill() }
     c.globalCompositeOperation = 'source-over'
   }
@@ -93,7 +96,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
     if (D.getElementById('pdFont-' + p)) return; const l = D.createElement('link'); l.id = 'pdFont-' + p; l.rel = 'stylesheet';
     l.href = p === 'pro' ? 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap' : 'https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&display=swap'; D.head.appendChild(l)
   }
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; ['pdBg', 'pdFx'].forEach(id => { const e = D.getElementById(id); if (e) e.remove() }); gl = null; fx = fxc = null; H.classList.remove('pd', 'pd-pro', 'pd-max') }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; ['pdBg', 'pdFx', 'pdLight'].forEach(id => { const e = D.getElementById(id); if (e) e.remove() }); gl = null; fx = fxc = null; H.classList.remove('pd', 'pd-pro', 'pd-max') }
   function intro() {
     if (reduce()) return; try { if (sessionStorage.getItem('xv-pd-intro')) return; sessionStorage.setItem('xv-pd-intro', '1') } catch (e) { }
     const o = D.createElement('div'); o.id = 'pdIntro'; o.innerHTML = '<b>0D</b><small>XorVathor Max · from zero to infinity</small>'; D.body.appendChild(o);
@@ -109,11 +112,16 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
     if (p === 'pro') setupFx(); else intro();
     scale = innerWidth * innerHeight > 2.2e6 ? .4 : .5; last = 0; raf = requestAnimationFrame(loop)
   }
-  /* Max: light on the card under the pointer */
+  let tilted = null;
+  /* light on the card under the pointer, and the tilt */
   addEventListener('pointermove', e => {
-    mouse = [e.clientX / innerWidth, e.clientY / innerHeight]; if (cur !== 'max') return;
-    const c = e.target.closest && e.target.closest('.info,.lcard,.prPlan,.q,.stSec,.tsWCard,.xgCard'); if (!c) return;
-    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px')
+    mouse = [e.clientX / innerWidth, e.clientY / innerHeight]; if (!cur) return;
+    if (cur === 'pro' && !reduce()) { const n = performance.now(); if (n - lastSpark > 28 && sparks.length < 90) { lastSpark = n; sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 40, vy: -20 - Math.random() * 30, l: .7 + Math.random() * .5 }) } }
+    if (cur === 'max') { let lt = D.getElementById('pdLight'); if (!lt) { lt = D.createElement('div'); lt.id = 'pdLight'; D.body.appendChild(lt) } lt.style.transform = `translate(${e.clientX - 160}px,${e.clientY - 160}px)` }
+    const c = e.target.closest && e.target.closest('.info,.lcard,.prPlan,.xgCard,.tsLockBox'); if (tilted && tilted !== c) { tilted.style.transform = ''; tilted = null } if (!c || reduce()) return;
+    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5, k = cur === 'max' ? 7 : 4;
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); c.style.setProperty('--tx', (px + .5) * 100 + '%');
+    c.style.transform = `perspective(900px) rotateX(${(-py * k).toFixed(2)}deg) rotateY(${(px * k).toFixed(2)}deg) translateY(-3px)`; tilted = c
   }, { passive: true });
   /* Settings › Appearance: switch the plan design off or on */
   function syncRow() {
@@ -127,5 +135,6 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
   new MutationObserver(apply).observe(H, { attributes: true, attributeFilter: ['data-plan', 'data-motion'] });
   addEventListener('hashchange', syncRow);
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', apply); else apply();
+  setInterval(() => { const w = want(); if (w !== cur) apply() }, 1000);
   window.XV_DESIGN = { apply, off: () => { try { localStorage.setItem(KEY, 'off') } catch (e) { } apply() }, on: () => { try { localStorage.setItem(KEY, 'on') } catch (e) { } apply() } };
 })();

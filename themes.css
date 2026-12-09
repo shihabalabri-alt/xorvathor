@@ -120,3 +120,14 @@ html.pd-max #aiBox,html.pd-max #aiO .aiPanel{background:rgba(5,4,16,.9)!importan
 /* calmer when asked */
 html.pd[data-motion="reduce"] .info,html.pd[data-motion="reduce"] .lcard,html.pd[data-motion="reduce"] h1,html.pd[data-motion="reduce"] .btn.pri,html.pd[data-motion="reduce"] #side .brand::after{animation:none!important}
 html.pd[data-motion="reduce"] .btn.pri::after{display:none}
+
+/* cards that tilt with the pointer, and a sheen that follows it */
+html.pd .info,html.pd .lcard,html.pd .prPlan,html.pd .xgHall .xgCard,html.pd .tsLockBox{transform-style:preserve-3d;will-change:transform}
+html.pd-pro .lcard::after,html.pd-pro .prPlan::after,html.pd-pro .xgHall .xgCard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,220,150,.14),transparent 65%);opacity:0;transition:opacity .3s}
+html.pd-pro .lcard:hover::after,html.pd-pro .prPlan:hover::after,html.pd-pro .xgHall .xgCard:hover::after{opacity:1}
+html.pd-max .lcard::after,html.pd-max .prPlan::after,html.pd-max .xgHall .xgCard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .3s;
+ background:linear-gradient(115deg,transparent 20%,rgba(127,243,255,.35) calc(var(--tx,50%) - 10%),rgba(255,141,225,.35) var(--tx,50%),rgba(255,229,138,.3) calc(var(--tx,50%) + 10%),transparent 80%)}
+html.pd-max .lcard:hover::after,html.pd-max .prPlan:hover::after,html.pd-max .xgHall .xgCard:hover::after{opacity:1}
+#pdLight{position:fixed;left:0;top:0;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(169,139,255,.16),rgba(127,243,255,.06) 40%,transparent 70%);mix-blend-mode:screen;transition:transform .08s linear}
+html:not(.pd-max) #pdLight{display:none}
+html.pd .lcard,html.pd .xgHall .xgCard{position:relative}
