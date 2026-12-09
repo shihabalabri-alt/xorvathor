@@ -5,6 +5,8 @@
   const D = document, API = 'https://btgdzgkznhlmjuqndnsd.supabase.co/functions/v1/admin-api';
   const prof = () => { try { return window.TESSERRA && window.TESSERRA.profile() } catch (e) { return null } };
   const isAdmin = () => { const p = prof(); return !!(p && p.admin && p.via !== 'local') };
+  const OWNER = 'shihab.alabri@icloud.com';
+  const isOwner = () => { const p = prof(); return isAdmin() && String(p.email || '').toLowerCase() === OWNER };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const day = t => t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   async function call(body) {
@@ -44,8 +46,8 @@
     if (!D.getElementById('admCss')) { const st = D.createElement('style'); st.id = 'admCss'; st.textContent = css; D.head.appendChild(st) }
     if (r) return; let v = ''; try { v = localStorage.getItem('xv-admin-view') || 'max' } catch (e) { v = 'max' }
     r = D.createElement('div'); r.id = 'admRow';
-    r.innerHTML = '<div class="stRow"><div class="stL"><b>Admin</b><span>You have every plan, for good. See the site the way your members see it.</span></div><div class="stC"><span class="admSeg">' +
-      ['max', 'pro', 'trial', 'free'].map(p => '<button type="button" class="btn' + (p === v ? ' on' : '') + '" data-v="' + p + '">' + { max: 'Max', pro: 'Pro', trial: 'Trial', free: 'Free' }[p] + '</button>').join('') + '</span></div></div>' +
+    r.innerHTML = (isOwner() ? '<div class="stRow"><div class="stL"><b>Switch my plan</b><span>Only on your account. See the whole site as Normal, Pro or Max.</span></div><div class="stC"><span class="admSeg">' +
+      ['free', 'pro', 'max'].map(p => '<button type="button" class="btn' + (p === v ? ' on' : '') + '" data-v="' + p + '">' + { max: 'Max', pro: 'Pro', free: 'Normal' }[p] + '</button>').join('') + '</span></div></div>' : '') +
       '<div class="stRow"><div class="stL"><b>Admin dashboard</b><span>Accounts, plans, Kiln use, and giving someone a plan</span></div><div class="stC"><button type="button" class="btn pri" id="admOpen">Open</button></div></div>';
     sec.appendChild(r);
     r.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { try { localStorage.setItem('xv-admin-view', b.dataset.v) } catch (e) { } location.reload() });
