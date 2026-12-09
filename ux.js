@@ -65,8 +65,8 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
 #uxRep textarea{min-height:120px;resize:vertical}
 #uxRep .uxRow{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 #uxRep .uxMsg{font-size:13px;min-height:18px;margin-top:8px;color:#ffd58a}
-#uxRepLink{display:flex;align-items:center;gap:8px;margin:18px 10px 0;padding:8px 10px;border-radius:9px;font-size:13px;color:var(--soft);cursor:pointer;background:none;border:1px dashed var(--line);width:calc(100% - 20px)}
-#uxRepLink:hover{color:var(--ink);border-style:solid}`;
+#uxRepTop svg{width:15px;height:15px}
+@media (max-width:760px){#uxRepTop .uxRepTx{display:none}}`;
   const IC = { set: '<path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
     plan: '<path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.7 6.5 19.5l1-6.2L3 8.9 9 8z"/>', adm: '<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/>', rep: '<path d="M4 21V4h11l-1 4h6l-2 7H9l1-4H4"/>',
     home: '<path d="M3 11l9-8 9 8v10H5V11"/>', out: '<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>' };
@@ -133,9 +133,10 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
       } catch (x) { btn.disabled = false; msg.textContent = T(/too many/.test(String(x && x.message)) ? 'You sent several reports just now. Please wait a few minutes.' : 'It could not be sent. Check your internet and try again.') }
     }
   }
-  function sideLink() {
-    const side = D.getElementById('side'), list = D.getElementById('navList'); if (!side || !list || D.getElementById('uxRepLink')) return;
-    const b = D.createElement('button'); b.type = 'button'; b.id = 'uxRepLink'; b.innerHTML = svg(IC.rep) + '<span>' + esc(T('Report a problem')) + '</span>'; b.onclick = () => report(); list.after(b)
+  function topLink() {
+    const ask = D.getElementById('aiBtn'); if (!ask || D.getElementById('uxRepTop')) return;
+    const b = D.createElement('button'); b.type = 'button'; b.id = 'uxRepTop'; b.className = 'btn'; b.title = T('Report a problem'); b.setAttribute('aria-label', T('Report a problem'));
+    b.style.cssText = 'padding:6px 12px;font-size:13px'; b.innerHTML = svg(IC.rep) + '<span class="uxRepTx">' + esc(T('Report')) + '</span>'; b.onclick = () => report(); ask.before(b)
   }
   function settingsRow() {
     const sec = D.getElementById('st-account'); if (!sec || D.getElementById('uxRepRow')) return;
@@ -145,7 +146,7 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
   }
   /* ---------- keep everything in place when the page redraws ---------- */
   let busy = false;
-  function all() { if (busy) return; busy = true; try { style(); paint(); menu(); sideLink(); settingsRow() } catch (e) { console.warn(e) } busy = false }
+  function all() { if (busy) return; busy = true; try { style(); paint(); menu(); topLink(); settingsRow() } catch (e) { console.warn(e) } busy = false }
   const mo = new MutationObserver(() => { if (!busy) requestAnimationFrame(all) });
   function start() { all(); const s = D.getElementById('side'); if (s) mo.observe(s, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); const p = D.getElementById('p-prefs'); if (p) mo.observe(p, { childList: true, subtree: true }) }
   addEventListener('hashchange', () => setTimeout(all, 50));

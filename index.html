@@ -16613,12 +16613,12 @@ function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=afte
   busy(go,true,up?'Creating your account…':'Signing in…');const c=await sb();
   if(!c){busy(go,false,GO);msg.textContent=tr('Email sign-in could not load. Check your internet, or use Google.');return}
   try{if(up){const{data,error}=await c.auth.signUp({email:e,password:p,options:{data:{name:n}}});if(error)throw error;
-     if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){busy(go,false,GO);msg.textContent=tr('This email already has an account. Sign in instead.');return}
+     if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){const r2=await c.auth.signInWithPassword({email:e,password:p});if(!r2.error&&r2.data&&r2.data.user){fromUser(r2.data.user);done(after);return}busy(go,false,GO);msg.textContent=tr('This email already has an account. Sign in instead.');return}
      if(data.session){fromUser(data.user);done(after);return}
      codeStep(after,e,'signup');return}
    const{data,error}=await c.auth.signInWithPassword({email:e,password:p});if(error)throw error;fromUser(data.user);done(after)}
   catch(err){const t=sbErr(err);busy(go,false,GO);
-   if(t==='NOTCONF'){try{await c.auth.resend({type:'signup',email:e})}catch(x){}codeStep(after,e,'signup');return}msg.textContent=tr(t)}});
+   if(t==='NOTCONF'){codeStep(after,e,'signup',true);return}msg.textContent=tr(t)}});
  onEnter([nm,em,pw],go);card.appendChild(go);const msg=msgEl(card);gMsg=msg;
  const sw=el('p','tsSwitch');sw.appendChild(el('span','',up?'Already have an account?':'New to XorVathor?'));sw.appendChild(D.createTextNode(' '));
  sw.appendChild(btn('',up?'Sign in':'Sign up',()=>signIn(after,up?'in':'up')));card.appendChild(sw);
@@ -16637,9 +16637,9 @@ function signIn(after,mode){if(!O)build();mode=mode==='in'?'in':'up';gAfter=afte
  sb();setTimeout(()=>{try{(nm||em).focus()}catch(e){}},60)}
 
 /* the code from the email: type 'signup' (confirm a new account) or 'recovery' (a forgotten password) */
-function codeStep(after,email,type){const rec=type==='recovery',card=card0();
+function codeStep(after,email,type,again){const rec=type==='recovery',card=card0();
  card.appendChild(el('h2','tsH2',rec?'Check your email':'Confirm your email'));
- const p=el('p','tsP');p.appendChild(el('span','','We sent a code to'));p.appendChild(D.createTextNode(' '));const b=el('b','',email);b.setAttribute('data-notr','');p.appendChild(b);p.appendChild(D.createTextNode('. '));p.appendChild(el('span','','Write the code here.'));card.appendChild(p);
+ const p=el('p','tsP');p.appendChild(el('span','',again?'This email is not confirmed yet. We already sent a code to':'We sent a code to'));p.appendChild(D.createTextNode(' '));const b=el('b','',email);b.setAttribute('data-notr','');p.appendChild(b);p.appendChild(D.createTextNode('. '));p.appendChild(el('span','','Write the code here.'));card.appendChild(p);
  card.appendChild(el('label','tsLbl','The code from your email'));
  const code=el('input','tsInput tsCode');code.type='text';code.inputMode='numeric';code.autocomplete='one-time-code';code.maxLength=10;code.placeholder='123456';code.setAttribute('aria-label',tr('The code from your email'));
  code.addEventListener('keydown',e=>e.stopPropagation());code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'').slice(0,10)});card.appendChild(code);
@@ -16655,7 +16655,7 @@ function codeStep(after,email,type){const rec=type==='recovery',card=card0();
   try{const{error}=rec?await c.auth.resetPasswordForEmail(email):await c.auth.resend({type:'signup',email});if(error)throw error;msg.textContent=tr('A new code is on its way.');cool()}
   catch(err){rs.disabled=false;msg.textContent=tr(sbErr(err))}});
  function cool(){left=60;rs.disabled=true;const tick=()=>{if(!rs.isConnected)return;if(left<=0){rs.disabled=false;rs.textContent=tr(RS);return}rs.textContent=tr(RS)+' ('+left+')';left--;setTimeout(tick,1000)};tick()}
- cool();
+ if(!again)cool();
  linkRow(card,'Use a different email',()=>rec?forgot(after,email):signIn(after,'up'));
  card.appendChild(el('p','tsNote','The email can take a minute. Look in your spam folder too.'));
  setTimeout(()=>code.focus(),60)}
