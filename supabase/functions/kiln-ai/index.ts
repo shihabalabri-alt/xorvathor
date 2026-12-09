@@ -8,7 +8,7 @@ const GEMINI = Deno.env.get("GEMINI_API_KEY") ?? "";
 const GEM_MODELS = (Deno.env.get("GEMINI_MODELS") ?? "gemini-3.5-flash,gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash-lite").split(",");
 const LIM = { free: 5, trial: 20, pro: 40, max: 100, maxTop: 30, ...JSON.parse(Deno.env.get("KILN_LIMITS") ?? "{}") };
 const TRIAL_MS = 2 * 864e5;
-const ORIGINS = [/^https:\/\/xorvathor\.vercel\.app$/, /^https:\/\/xorvathor(-[a-z0-9-]+)?\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^null$/];
+const ORIGINS = [/^https:\/\/(www\.)?xorvathor\.com$/, /^https:\/\/xorvathor\.vercel\.app$/, /^https:\/\/xorvathor(-[a-z0-9-]+)?\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^null$/];
 
 const CORE = `You are Kiln, the AI helper of XorVathor, a website that teaches the fourth dimension and has 4D games and a block game called 4D Craft.
 You answer ANY question well and completely, like a top general assistant: science, maths, history, news, sport, games, coding, school work, everyday questions.
