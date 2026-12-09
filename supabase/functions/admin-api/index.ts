@@ -19,6 +19,15 @@ Deno.serve(async (req) => {
   if (!adm?.length) return json({ code: "forbidden" }, 403, o);
   let body: any = {}; try { body = await req.json() } catch { /* */ }
   try {
+    if (body.action === "reports") {
+      const list = await rest("reports?select=id,created_at,email,kind,message,page,plan,agent,status&order=created_at.desc&limit=300");
+      return json({ reports: list }, 200, o);
+    }
+    if (body.action === "report-status") {
+      const st = String(body.status); if (!["open", "fixed", "closed"].includes(st)) return json({ code: "bad" }, 400, o);
+      await rest(`reports?id=eq.${Number(body.id)}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ status: st }) });
+      return json({ ok: true }, 200, o);
+    }
     if (body.action === "set") {
       const plan = String(body.plan); if (!["free", "pro", "max"].includes(plan)) return json({ code: "bad" }, 400, o);
       const uid = await rest("rpc/user_id_by_email", { method: "POST", body: JSON.stringify({ p_email: String(body.email || "").toLowerCase() }) });
@@ -38,6 +47,7 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10);
     const kiln = await rest(`kiln_usage?day=eq.${today}&select=user_id,n`);
     const scores = await rest(`game_scores?day=eq.${today}&select=user_id`).catch(() => []);
+    const openReports = (await rest("reports?status=eq.open&select=id").catch(() => [])).length;
     const byU = new Map(subs.map((s: any) => [s.user_id, s]));
     const kByU = new Map(kiln.map((k: any) => [k.user_id, k.n]));
     const rows = users.map((u) => {
@@ -48,6 +58,6 @@ Deno.serve(async (req) => {
     }).sort((a, b) => Date.parse(b.joined) - Date.parse(a.joined));
     const count = (p: string) => rows.filter((r) => r.plan === p && !r.admin).length;
     return json({ users: rows, totals: { users: rows.length, pro: count("pro"), max: count("max"), trial: count("trial"), free: count("free"),
-      kilnToday: kiln.reduce((n: number, k: any) => n + k.n, 0), gamesToday: scores.length } }, 200, o);
+      kilnToday: kiln.reduce((n: number, k: any) => n + k.n, 0), gamesToday: scores.length, openReports } }, 200, o);
   } catch (e) { console.error(e); return json({ code: "error" }, 500, o) }
 });

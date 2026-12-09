@@ -23,19 +23,30 @@
 #admDlg table{width:100%;border-collapse:collapse;font-size:13px}#admDlg th,#admDlg td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}#admDlg th{opacity:.7;font-weight:600}
 #admDlg .pl{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}#admDlg .pl.max{background:#a98bff;color:#120a2a}#admDlg .pl.pro{background:#f3c164;color:#241405}#admDlg .pl.trial{background:#5ec2ff;color:#04202e}#admDlg .pl.free{background:rgba(255,255,255,.14)}
 #admDlg form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}#admDlg input,#admDlg select{background:#0b0a10;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 10px}
-#admDlg .admMsg{min-height:20px;font-size:13px;color:#ffd58a}`;
+#admDlg .admMsg{min-height:20px;font-size:13px;color:#ffd58a}
+#admDlg .admRep{display:grid;gap:8px;max-height:340px;overflow:auto}#admDlg .admR{border:1px solid rgba(255,255,255,.12);border-left:3px solid #ff8a6b;border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.03)}#admDlg .admR.done{border-left-color:#5ee38a;opacity:.6}
+#admDlg .admRH{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#admDlg .admRH span{opacity:.7;font-size:12px}#admDlg .admSt{margin-left:auto;display:flex;gap:4px}#admDlg .admSt .btn{padding:2px 8px;font-size:12px}#admDlg .admSt .btn.on{outline:2px solid #a98bff}#admDlg .admR p{margin:6px 0 0;white-space:pre-wrap;font-size:13.5px}`;
   function dialog() {
     let dl = D.getElementById('admDlg'); if (dl) dl.remove();
     dl = D.createElement('div'); dl.id = 'admDlg'; dl.innerHTML = '<div class="admBox" role="dialog" aria-label="Admin dashboard"><button class="btn admX" type="button">Close</button><h2>Admin dashboard</h2><p style="opacity:.75;margin:0">Everyone who has an account on XorVathor, and their plan.</p><div class="admT"></div>' +
       '<h3 style="margin:6px 0 0">Give a plan</h3><form><input type="email" required placeholder="their account email" size="28"><select><option value="max">Max</option><option value="pro">Pro</option><option value="free">Free (take it away)</option></select><button class="btn pri" type="submit">Save</button></form><div class="admMsg"></div>' +
-      '<table><thead><tr><th>Email</th><th>Plan</th><th>Until</th><th>Joined</th><th>Last sign-in</th><th>Kiln today</th></tr></thead><tbody><tr><td colspan="6">Loading…</td></tr></tbody></table></div>';
+      '<h3 style="margin:18px 0 6px">Reports</h3><div class="admRep">Loading…</div><h3 style="margin:18px 0 6px">Accounts</h3><table><thead><tr><th>Email</th><th>Plan</th><th>Until</th><th>Joined</th><th>Last sign-in</th><th>Kiln today</th></tr></thead><tbody><tr><td colspan="6">Loading…</td></tr></tbody></table></div>';
     D.body.appendChild(dl);
     const close = () => dl.remove(); dl.querySelector('.admX').onclick = close; dl.addEventListener('click', e => { if (e.target === dl) close() });
     const msg = t => { dl.querySelector('.admMsg').textContent = t };
     const load = () => call({}).then(d => {
-      const T = d.totals; dl.querySelector('.admT').innerHTML = [['Accounts', T.users], ['Max', T.max], ['Pro', T.pro], ['On trial', T.trial], ['Free', T.free], ['Kiln questions today', T.kilnToday], ['Game scores today', T.gamesToday]].map(([a, b]) => '<div><b>' + esc(b) + '</b><span>' + esc(a) + '</span></div>').join('');
+      const T = d.totals; dl.querySelector('.admT').innerHTML = [['Accounts', T.users], ['Max', T.max], ['Pro', T.pro], ['On trial', T.trial], ['Free', T.free], ['Open reports', T.openReports || 0], ['Kiln questions today', T.kilnToday], ['Game scores today', T.gamesToday]].map(([a, b]) => '<div><b>' + esc(b) + '</b><span>' + esc(a) + '</span></div>').join('');
       dl.querySelector('tbody').innerHTML = d.users.map(u => '<tr><td>' + esc(u.email) + (u.admin ? ' <span class="pl max">ADMIN</span>' : '') + '</td><td><span class="pl ' + esc(u.plan) + '">' + esc(u.plan.toUpperCase()) + '</span>' + (u.paid ? ' 💳' : '') + (u.ending ? ' (ending)' : '') + '</td><td>' + (u.until ? day(u.until) : u.plan === 'pro' || u.plan === 'max' ? 'no end' : '—') + '</td><td>' + day(u.joined) + '</td><td>' + day(u.last) + '</td><td>' + esc(u.kiln) + '</td></tr>').join('') || '<tr><td colspan="6">No accounts yet.</td></tr>'
     }, e => { dl.querySelector('tbody').innerHTML = '<tr><td colspan="6">' + esc(e.message) + '</td></tr>' });
+    const KIND = { payment: '💳 Payment', bug: '🐞 Bug', game: '🎮 Game', kiln: '✨ Kiln', language: '🌐 Language', lesson: '📘 Lesson', idea: '💡 Idea', other: '• Other' };
+    const reps = () => call({ action: 'reports' }).then(d => {
+      const box = dl.querySelector('.admRep'); const list = d.reports || [];
+      if (!list.length) { box.textContent = 'No reports yet.'; return }
+      box.innerHTML = list.map(r => '<div class="admR' + (r.status !== 'open' ? ' done' : '') + '"><div class="admRH"><b>' + esc(KIND[r.kind] || r.kind) + '</b> <span>' + esc(new Date(r.created_at).toLocaleString()) + ' · ' + esc(r.email || 'no email') + ' · ' + esc(r.plan || '') + ' · ' + esc(r.page || '') + '</span>' +
+        '<span class="admSt">' + ['open', 'fixed', 'closed'].map(st => '<button type="button" class="btn' + (st === r.status ? ' on' : '') + '" data-id="' + r.id + '" data-st="' + st + '">' + { open: 'Open', fixed: 'Fixed', closed: 'Closed' }[st] + '</button>').join('') + '</span></div><p>' + esc(r.message) + '</p></div>').join('');
+      box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => call({ action: 'report-status', id: b.dataset.id, status: b.dataset.st }).then(() => { reps(); load() }, x => msg(x.message)))
+    }, e => { dl.querySelector('.admRep').textContent = e.message });
+    reps();
     dl.querySelector('form').onsubmit = e => { e.preventDefault(); const em = dl.querySelector('input').value.trim(), pl = dl.querySelector('select').value; msg('Saving…');
       call({ action: 'set', email: em, plan: pl }).then(() => { msg('Done: ' + em + ' is now ' + pl.toUpperCase() + '. It shows when they next open the site.'); load() }, x => msg(x.message)) };
     load()
