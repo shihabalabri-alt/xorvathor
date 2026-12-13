@@ -112,6 +112,6 @@ ${notes.text}` : "");
   if (!GEMINI) { await giveBack(); return json({ code: "nokey" }, 503, origin) }
   try {
     const g = await gemini(system, msgs);
-    return json({ text: g.text, sources: notes.sources.slice(0, 4), plan, left: Math.max(0, lim - n), limit: lim, model: g.model, truncated: g.truncated }, 200, origin);
+    return json({ text: g.text, sources: notes.sources.slice(0, 4), plan, left: Math.max(0, lim - n), limit: lim, truncated: g.truncated }, 200, origin);
   } catch (e: any) { await giveBack(); return json({ code: e?.code ?? "error" }, 502, origin) }
 });
