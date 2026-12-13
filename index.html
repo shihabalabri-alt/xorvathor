@@ -2457,6 +2457,27 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   </div>
 </section>
 
+<section class="page" id="p-pro-1"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-2"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-3"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-4"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-5"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-6"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-7"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-8"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-9"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-10"><div class="acRoot"></div></section>
+<section class="page" id="p-pro-11"><div class="acRoot"></div></section>
+<section class="page" id="p-max-1"><div class="acRoot"></div></section>
+<section class="page" id="p-max-2"><div class="acRoot"></div></section>
+<section class="page" id="p-max-3"><div class="acRoot"></div></section>
+<section class="page" id="p-max-4"><div class="acRoot"></div></section>
+<section class="page" id="p-max-5"><div class="acRoot"></div></section>
+<section class="page" id="p-max-6"><div class="acRoot"></div></section>
+<section class="page" id="p-max-7"><div class="acRoot"></div></section>
+<section class="page" id="p-max-8"><div class="acRoot"></div></section>
+<section class="page" id="p-max-9"><div class="acRoot"></div></section>
+<section class="page" id="p-max-10"><div class="acRoot"></div></section>
 <script src="games4d.js" defer></script>
 <script src="games4d-plus.js" defer></script>
 <script src="games4d-real.js" defer></script>
@@ -2464,6 +2485,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <script src="admin.js" defer></script>
 <script src="ux.js" defer></script>
 <script src="upsell.js" defer></script>
+<script src="academy.js" defer></script>
 
 <!-- ================= GLOSSARY ================= -->
 
@@ -2797,6 +2819,8 @@ const NAV=[
  ['Relax',[['hyper-garden','Hyper Garden','seed']]],
  ['Lessons 1 to 6',[['lesson-1','1 · Building dimensions','cube'],['lesson-2','2 · The fourth direction','dir'],['lesson-3','3 · Shadows','lamp'],['lesson-4','4 · Slices','knife'],['lesson-5','5 · Rotation in 4D','rot'],['lesson-6','6 · The six 4D shapes','star']]],
  ['Lessons 7 to 16',[["lesson-7", "7 · Measuring in 4D", "ruler"], ["lesson-8", "8 · Counting every part", "grid"], ["lesson-9", "9 · The hypersphere", "ball"], ["lesson-10", "10 · Unfolding: nets", "net"], ["lesson-11", "11 · 4D tricks", "flip"], ["lesson-12", "12 · A 4D world", "planet"], ["lesson-13", "13 · Time and spacetime", "clock"], ["lesson-14", "14 · Five dimensions and more", "stairs"], ["lesson-15", "15 · The story of 4D", "scroll"], ["lesson-16", "16 · 4D at work", "chip"]]],
+ ['Pro Academy · 275 lessons',[['pro-1','1 · From a dot to the 4th dimension','cube'],['pro-2','2 · Shadows, slices and hyperspheres','ball'],['pro-3','3 · 4D in everyday life','globe'],['pro-4','4 · Spinning and folding in 4D','rot'],['pro-5','5 · Famous 4D shapes','shapes'],['pro-6','6 · Tools for your 4D brain','tool'],['pro-7','7 · Mirrors, tori and double spins','flip'],['pro-8','8 · Knots, slices and colours','net'],['pro-9','9 · 4D angles, pyramids and codes','ruler'],['pro-10','10 · Sculpting and bouncing in 4D','knife'],['pro-11','11 · 4D in science, and graduation','star']]],
+ ['Max Academy · 500 lessons',[['max-1','1 · The fourth axis and first principles','dir'],['max-2','2 · Rotation, spin and symmetry','rot'],['max-3','3 · The architecture of 4-polytopes','shapes'],['max-4','4 · Topology, spacetime and light','planet'],['max-5','5 · Number systems, codes and algorithms','grid'],['max-6','6 · Frontiers of geometry and physics','flask'],['max-7','7 · The magic of seven','star'],['max-8','8 · The power of eight','cube'],['max-9','9 · The magic of nine','net'],['max-10','10 · Grand finale: the power of ten','check']]],
  ['Build',[['make-4d','How to make 4D','tool']]],
  ['Practice',[['lab','4D lab','flask'],['exercises','Exercises','pencil'],['quiz','Final quiz','check']]],
  ['Resources',[['shapes','Shape library','shapes'],['facts','4D fact file','facts'],['glossary','Glossary','abc']]],
@@ -3346,7 +3370,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','hyperpush','w-drift','slice-diver','orbit-zero','hypersnake','tessera-merge','hyper-beat','hyper-garden','fourfold-siege','hyperpool','tesseract-tower','cell-breaker','slice-sculptor','pin-cell','polytope-storm','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
+const PAGES=['home','basics','what-is-4d','pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','max-1','max-2','max-3','max-4','max-5','max-6','max-7','max-8','max-9','max-10','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','hyperpush','w-drift','slice-diver','orbit-zero','hypersnake','tessera-merge','hyper-beat','hyper-garden','fourfold-siege','hyperpool','tesseract-tower','cell-breaker','slice-sculptor','pin-cell','polytope-storm','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');const OLD={'shadow-lock':'hyperpush','fold-runner':'hyper-beat'};if(OLD[id]){id=OLD[id];try{history.replaceState(null,'','#'+id)}catch(e){}}if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -16714,8 +16738,8 @@ chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
    A new account has 2 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
    4D Craft and the W-Scanner game; the rest shows a lock and the way to Pro. */
 const DAY=864e5,TRIAL_DAYS=2;
-const LOCK=new Set(['lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','hyperpush','w-drift','tessera-merge','hyper-beat','hyper-garden','tesseract-tower','cell-breaker','pin-cell']);
-const MAXONLY=new Set(['slice-diver','orbit-zero','hypersnake','fourfold-siege','craft','hyperpool','slice-sculptor','polytope-storm']);
+const LOCK=new Set(['pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','hyperpush','w-drift','tessera-merge','hyper-beat','hyper-garden','tesseract-tower','cell-breaker','pin-cell']);
+const MAXONLY=new Set(['max-1','max-2','max-3','max-4','max-5','max-6','max-7','max-8','max-9','max-10','slice-diver','orbit-zero','hypersnake','fourfold-siege','craft','hyperpool','slice-sculptor','polytope-storm']);
 function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
