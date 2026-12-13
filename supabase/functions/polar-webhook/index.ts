@@ -9,6 +9,8 @@ const WH_SECRET = Deno.env.get("POLAR_WEBHOOK_SECRET") ?? "";
 const PLAN_BY_PRODUCT: Record<string, string> = {
   "9cc09b8c-94f5-4c3a-877f-83c2518076a4": "pro",
   "cf4d2a6f-7465-4bb6-88f8-3bf58a346a45": "max",
+  "ca6311b9-0642-4e1e-8821-c93f5f6a8cd5": "pro",   // Pro yearly
+  "c90feabd-8614-4606-b3fc-d16ec7c781b7": "max",   // Max yearly
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const enc = new TextEncoder();

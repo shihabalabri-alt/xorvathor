@@ -2486,6 +2486,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <script src="ux.js" defer></script>
 <script src="upsell.js" defer></script>
 <script src="academy.js" defer></script>
+<script src="pricing.js" defer></script>
 
 <!-- ================= GLOSSARY ================= -->
 
@@ -2549,61 +2550,67 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <section class="page" id="p-pricing">
   <span class="tag">XorVathor Pro and Max</span>
   <h1>Plans and pricing</h1>
-  <p class="lead">Try everything free for 2 days. Then keep learning for free, or go Pro or Max for the strongest Kiln and every 4D game.</p>
+  <p class="lead">Try everything free for 2 days. Then keep exploring for free, or go Pro or Max for every 4D game, 775 more lessons and no ads.</p>
   <div class="prThanks" id="prThanks" hidden role="status"><b id="prThanksT">Thank you!</b> Your payment went through. A receipt is on its way to your email.</div>
-  <div class="prPlans">
+  <div class="prOffer" id="prOffer" hidden>
+    <div class="prOfferT"><b>🚀 LAUNCH WEEK SPECIAL</b><span>Get <b>70% OFF</b> your first month of Pro or Max.</span></div>
+    <div class="prOfferC"><span>Offer ends in</span><div class="prClock" id="prClock"><i><b>0</b>days</i><i><b>00</b>hours</i><i><b>00</b>min</i><i><b>00</b>sec</i></div></div>
+    <button type="button" class="btn pri prClaim" id="prClaim">Claim 70% Off</button>
+  </div>
+  <div class="prToggle" role="radiogroup" aria-label="Billing period"><button type="button" class="on" data-per="month" role="radio" aria-checked="true">Monthly</button><button type="button" data-per="year" role="radio" aria-checked="false">Yearly <em>Save 30%</em></button></div>
+  <div class="prPlans" id="prPlans">
     <div class="prPlan">
-      <div class="prName">Explorer</div>
-      <div class="prPrice"><b>Free</b></div>
-      <p class="prSub">2 days with everything, then the basics stay free.</p>
+      <div class="prName">Free</div>
+      <div class="prPrice"><b>$0</b><span>forever</span></div>
+      <p class="prSub">Start exploring the fourth dimension today.</p>
       <ul class="prList">
-        <li>2-day free trial of everything in Pro, with the Pro games</li>
-        <li>After the trial: Kiln Lite, a few questions a day</li>
-        <li>Lessons 1 to 4 and the basics</li>
-        <li>The 4D lab and the W-Scanner game</li>
-        <li>Read aloud and every language</li>
+        <li>W-Scanner and the free 4D games</li>
+        <li>Lessons 1 to 4, the basics and the 4D lab</li>
+        <li>World top 10 leaderboards and daily challenges</li>
+        <li>Kiln, the AI helper, for a few questions a day</li>
+        <li>2 days of everything in Pro when you sign up</li>
       </ul>
-      <a class="btn prBtn" href="#home">Start free</a>
+      <a class="btn prBtn" href="#arcade">Play Free</a>
     </div>
     <div class="prPlan prBest">
       <span class="prBadge">Most popular</span>
       <div class="prName">XorVathor Pro</div>
-      <div class="prPrice"><b>$4.99</b><span>/ month</span></div>
-      <p class="prSub">For explorers who want it all.</p>
+      <div class="prPrice prM"><b>$4.99</b><span>/ month</span></div>
+      <div class="prPrice prY"><b>$41.99</b><span>/ year</span></div>
+      <p class="prDeal prM prOfferOnly"><b>$1.49</b> your first month with the 70% launch offer</p>
+      <p class="prDeal prY">Just <b>$3.49 / month</b>, billed yearly</p>
       <ul class="prList">
-        <li>Everything in Explorer, with no limits on lessons</li>
-        <li>Kiln Pro: a strong AI for questions, ideas and help</li>
+        <li>No ads, anywhere</li>
+        <li>Every Pro 4D game unlocked, including the real 4D games</li>
+        <li>The Pro Academy: 275 lessons, step by step</li>
         <li>All 16 lessons, quizzes and exercises</li>
-        <li>Real 4D games: Hyperpush, Hyper Beat, Tesseract Tower, Cell Breaker and Pin Cell, with solid 4D shapes drawn live</li>
-        <li>Plus W-Drift, Tessera Merge and Hyper Garden</li>
-        <li>No ads</li>
-        <li>World top 10, daily challenges and medals in every game</li>
-        <li>Kiln builds 4D games and art with you</li>
-        <li>Your games and art saved to your account</li>
+        <li>Kiln, the AI helper: 40 questions a day</li>
+        <li>Your best scores saved online in the world rankings</li>
+        <li>The golden Pro design for the whole site</li>
       </ul>
-      <a class="btn pri prBtn prBuy" data-plan="pro" href="https://buy.polar.sh/polar_cl_m3ZYBVYd0WK8b8PZWPBJMe4QQBdMhZayiroUu3w1uYU" target="_blank" rel="noopener">Go Pro</a>
-      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every month until I cancel.</span></label>
+      <a class="btn pri prBtn prBuy" data-plan="pro" data-month="https://buy.polar.sh/polar_cl_m3ZYBVYd0WK8b8PZWPBJMe4QQBdMhZayiroUu3w1uYU" data-year="https://buy.polar.sh/polar_cl_jITNBizbUzSqGYliNGxVZ1ULJTpXXVMUnBCUI3ZI2ZY" href="https://buy.polar.sh/polar_cl_m3ZYBVYd0WK8b8PZWPBJMe4QQBdMhZayiroUu3w1uYU" target="_blank" rel="noopener">Upgrade to Pro</a>
+      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every <span class="prPer">month</span> until I cancel.</span></label>
       <p class="prAgreeMsg" role="status"></p>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Polar. Cancel any time.</span></div>
     </div>
     <div class="prPlan prMax">
-      <span class="prBadge prBadgeMax">Max</span>
+      <span class="prBadge prBadgeMax">Max ∞</span>
       <div class="prName">XorVathor Max</div>
-      <div class="prPrice"><b>$19.99</b><span>/ month</span></div>
-      <p class="prSub">The strongest XorVathor there is.</p>
+      <div class="prPrice prM"><b>$9.99</b><span>/ month</span></div>
+      <div class="prPrice prY"><b>$83.99</b><span>/ year</span></div>
+      <p class="prDeal prM prOfferOnly"><b>$2.99</b> your first month with the 70% launch offer</p>
+      <p class="prDeal prY">Just <b>$6.99 / month</b>, billed yearly</p>
       <ul class="prList">
         <li>Everything in Pro</li>
-        <li>Kiln Max: our strongest AI, that thinks deepest</li>
-        <li>Kiln searches the web for fresh answers</li>
-        <li>Real 4D Max games: Hyperpool, Slice Sculptor and Polytope Storm</li>
-        <li>4D Craft: the full block world, survival and creative, in 0D to 4D</li>
-        <li>Max games: Fourfold Siege (4D strategy), Slice Diver, Orbit Zero and Hypersnake</li>
-        <li>Kiln builds the biggest 4D games and worlds</li>
-        <li>The most Kiln messages every day</li>
-        <li>New games and features first, before anyone</li>
+        <li>The Max Academy: 500 deeper lessons with Brain-Hacks</li>
+        <li>Every Max game: Hyperpool, Slice Sculptor, Polytope Storm and more</li>
+        <li>4D Craft: the full block world in 0D to 4D</li>
+        <li>New 4D games come to Max first</li>
+        <li>Kiln, the AI helper: 100 questions a day</li>
+        <li>The Max ∞ design and the MAX ∞ profile badge</li>
       </ul>
-      <a class="btn prBtn prMaxBtn prBuy" data-plan="max" href="https://buy.polar.sh/polar_cl_kMrItnpKRgDNQqklEQbUj2l5tqtfvBekyD6cn0KGlxe" target="_blank" rel="noopener">Go Max</a>
-      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every month until I cancel.</span></label>
+      <a class="btn prBtn prMaxBtn prBuy" data-plan="max" data-month="https://buy.polar.sh/polar_cl_kMrItnpKRgDNQqklEQbUj2l5tqtfvBekyD6cn0KGlxe" data-year="https://buy.polar.sh/polar_cl_CVZXYHh7WJDWb9sXY2s6JTORU9IELjg952oF91enFxP" href="https://buy.polar.sh/polar_cl_kMrItnpKRgDNQqklEQbUj2l5tqtfvBekyD6cn0KGlxe" target="_blank" rel="noopener">Go Max</a>
+      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every <span class="prPer">month</span> until I cancel.</span></label>
       <p class="prAgreeMsg" role="status"></p>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Polar. Cancel any time.</span></div>
     </div>
@@ -2613,10 +2620,12 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   <div class="prFaq">
     <details><summary>How does the free trial work?</summary><p>When you make an account, you get 2 days with everything in Pro. No card is needed. After 2 days you keep the free plan, or you choose Pro or Max.</p></details>
     <details><summary>How do I pay?</summary><p>Press Go Pro or Go Max. Polar opens a safe payment page where you pay by card, Apple Pay or Google Pay. Polar also handles sales tax and sends your receipt. XorVathor never sees your card number.</p></details>
-    <details><summary>Cancellation</summary><p>Open Manage my subscription on this page and press Cancel. Your plan stays open until the end of the month you already paid for, and nothing more is charged after that.</p></details>
+    <details><summary>Cancellation</summary><p>Open Manage my subscription on this page and press Cancel. Your plan stays open until the end of the month or year you already paid for, and nothing more is charged after that.</p></details>
     <details><summary>Is my payment safe?</summary><p>Yes. Payments are made on Polar's secure checkout, which runs on Stripe, the payment system used by millions of shops. XorVathor never sees or stores your card number.</p></details>
     <details><summary>Do Pro and Max have ads?</summary><p>No. Pro and Max have no ads at all, anywhere on XorVathor.</p></details>
-    <details><summary>What is the difference between Pro and Max?</summary><p>Both open every lesson and game. Max gives you Kiln Max, our strongest AI: it thinks deeper, searches the web, builds bigger games and you can ask it the most each day.</p></details>
+    <details><summary>What is the difference between Pro and Max?</summary><p>Pro opens every Pro game, the 275-lesson Pro Academy and no ads. Max adds the 500-lesson Max Academy, every Max game and 4D Craft, new games first, and the most Kiln questions each day.</p></details>
+    <details><summary>How does the launch offer work?</summary><p>Until the timer runs out, your first month of Pro or Max is 70% off. The code LAUNCH70 is added for you when you press the button. After the first month, the normal monthly price applies. The offer is not for yearly plans, which are already 30% cheaper.</p></details>
+    <details><summary>Can I pay for a whole year?</summary><p>Yes. Switch to Yearly above the plans. You pay once for 12 months and save about 30%. It renews each year until you cancel.</p></details>
     <details><summary>Which email do I use?</summary><p>Use the same email as your XorVathor account, so your plan is matched to you.</p></details>
   </div>
 </section>
@@ -16788,7 +16797,7 @@ try{if(new URLSearchParams(location.search).get('paid')){let n=0;const want=new 
 
 /* v44: Go Pro and Go Max open Stripe with the explorer's email filled in, and their account id to match the payment to them */
 (function(){const bs=[...D.querySelectorAll('.prBuy')];bs.forEach(b=>{b.dataset.base=b.getAttribute('href')});
- const set=b=>{let u=b.dataset.base;const q=[];if(prof&&prof.email)q.push('customer_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
+ const set=b=>{let u=window.XV_PRICE?window.XV_PRICE.base(b):b.dataset.base;const q=[];if(window.XV_PRICE){const x=window.XV_PRICE.extra(b);if(x)q.push(x)}if(prof&&prof.email)q.push('customer_email='+encodeURIComponent(prof.email));if(prof&&prof.id)q.push('reference_id='+encodeURIComponent(String(prof.id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200)));if(q.length)u+='?'+q.join('&');b.href=u};
  bs.forEach(b=>{set(b);b.addEventListener('pointerdown',()=>set(b));b.addEventListener('focus',()=>set(b));
   b.addEventListener('click',e=>{const card=b.closest('.prPlan'),m=card&&card.querySelector('.prAgreeMsg'),box=card&&card.querySelector('.prAgreeBox');if(m)m.textContent='';
    if(!prof||prof.via==='local'){e.preventDefault();if(m)m.textContent=tr('Make a free account first, so your plan is saved to you.');signIn('#pricing','up');return}
