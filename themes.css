@@ -131,3 +131,33 @@ html.pd-max .lcard:hover::after,html.pd-max .prPlan:hover::after,html.pd-max .xg
 #pdLight{position:fixed;left:0;top:0;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(169,139,255,.16),rgba(127,243,255,.06) 40%,transparent 70%);mix-blend-mode:screen;transition:transform .08s linear}
 html:not(.pd-max) #pdLight{display:none}
 html.pd .lcard,html.pd .xgHall .xgCard{position:relative}
+
+/* ---------- v2 polish: scrollbars, top buttons, menu icons ---------- */
+html.pd *{scrollbar-width:thin}
+html.pd ::-webkit-scrollbar{width:7px!important;height:7px!important}
+html.pd ::-webkit-scrollbar-track{background:transparent!important}
+html.pd ::-webkit-scrollbar-thumb{border:0!important;border-radius:99px!important;background-clip:border-box!important}
+html.pd-pro{scrollbar-color:rgba(243,193,100,.55) transparent}
+html.pd-pro ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,227,161,.25),rgba(243,193,100,.7),rgba(217,138,61,.25))!important}
+html.pd-pro ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffe3a1,#f3c164,#d98a3d)!important;box-shadow:0 0 10px rgba(243,193,100,.7)}
+html.pd-max{scrollbar-color:rgba(169,139,255,.6) transparent}
+html.pd-max ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(127,243,255,.5),rgba(169,139,255,.75),rgba(255,141,225,.5))!important}
+html.pd-max ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#7ff3ff,#a98bff,#ff8de1)!important}
+
+/* the buttons in the top bar: glass pills with a glowing edge, like Ask Kiln */
+html.pd #top .btn,html.pd #top select,html.pd #top .lgBtn{border-radius:999px!important;backdrop-filter:blur(10px);transition:transform .15s,box-shadow .25s,background .25s,border-color .25s}
+html.pd-pro #top .btn:not(.pri){background:linear-gradient(rgba(34,23,12,.82),rgba(34,23,12,.82)) padding-box,linear-gradient(135deg,rgba(255,227,161,.75),rgba(217,138,61,.25) 50%,rgba(255,170,120,.6)) border-box!important;border:1px solid transparent!important;color:#fff1da!important;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,235,200,.12)!important}
+html.pd-pro #top .btn:not(.pri) svg{color:#ffd58a;filter:drop-shadow(0 0 4px rgba(243,193,100,.6))}
+html.pd-pro #top .btn:not(.pri):hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(243,160,70,.35),0 0 0 1px rgba(255,220,150,.4)!important}
+html.pd-max #top .btn:not(.pri){background:linear-gradient(rgba(12,9,32,.82),rgba(12,9,32,.82)) padding-box,conic-gradient(from var(--pdA),#7ff3ff,#a98bff,#ff8de1,#ffe58a,#7ff3ff) border-box!important;border:1px solid transparent!important;color:#eef0ff!important;animation:pdSpin 6s linear infinite;box-shadow:0 4px 16px rgba(0,0,0,.4)!important}
+html.pd-max #top .btn:not(.pri) svg{color:#9fe9ff;filter:drop-shadow(0 0 5px rgba(127,243,255,.8))}
+html.pd-max #top .btn:not(.pri):hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(169,139,255,.45)!important}
+html.pd #top .tsLessons,html.pd #top [id*="Done"],html.pd #top .chip{border-radius:999px!important}
+
+/* menu icons sit on small glowing tiles */
+html.pd #navList .nav svg{box-sizing:content-box;padding:5px;border-radius:9px;flex:none;transition:transform .2s,box-shadow .2s,background .2s}
+html.pd-pro #navList .nav svg{color:#ffd58a!important;background:linear-gradient(145deg,rgba(255,215,140,.18),rgba(217,138,61,.08));box-shadow:inset 0 0 0 1px rgba(243,193,100,.28)}
+html.pd-pro #navList .nav:hover svg,html.pd-pro #navList .nav.on svg{background:linear-gradient(145deg,#ffe3a1,#f3c164 55%,#d98a3d);color:#241405!important;box-shadow:0 0 14px rgba(243,170,80,.55)}
+html.pd-max #navList .nav svg{color:#9fe9ff!important;background:linear-gradient(145deg,rgba(127,243,255,.14),rgba(169,139,255,.12),rgba(255,141,225,.08));box-shadow:inset 0 0 0 1px rgba(169,139,255,.35)}
+html.pd-max #navList .nav:hover svg,html.pd-max #navList .nav.on svg{background:conic-gradient(from var(--pdA),#7ff3ff,#a98bff,#ff8de1,#ffe58a,#7ff3ff);color:#0a0420!important;box-shadow:0 0 16px rgba(169,139,255,.6);animation:pdSpin 4s linear infinite;transform:scale(1.06)}
+html.pd #navList .nav:hover svg{transform:scale(1.08) rotate(-4deg)}

@@ -2557,7 +2557,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
     <div class="prOfferC"><span>Offer ends in</span><div class="prClock" id="prClock"><i><b>0</b>days</i><i><b>00</b>hours</i><i><b>00</b>min</i><i><b>00</b>sec</i></div></div>
     <button type="button" class="btn pri prClaim" id="prClaim">Claim 70% Off</button>
   </div>
-  <div class="prToggle" role="radiogroup" aria-label="Billing period"><button type="button" class="on" data-per="month" role="radio" aria-checked="true">Monthly</button><button type="button" data-per="year" role="radio" aria-checked="false">Yearly <em>Save 30%</em></button></div>
+  <div class="prToggle" role="radiogroup" aria-label="Billing period"><button type="button" class="on" data-per="month" role="radio" aria-checked="true">Monthly</button><button type="button" data-per="year" role="radio" aria-checked="false">Yearly <em class="prSaveO">Save up to 80%</em><em class="prSaveN">Save 30%</em></button></div>
   <div class="prPlans" id="prPlans">
     <div class="prPlan">
       <div class="prName">Free</div>
@@ -2576,9 +2576,11 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <span class="prBadge">Most popular</span>
       <div class="prName">XorVathor Pro</div>
       <div class="prPrice prM"><b>$4.99</b><span>/ month</span></div>
-      <div class="prPrice prY"><b>$41.99</b><span>/ year</span></div>
+      <div class="prPrice prY prYo"><b>$11.99</b><span>first year</span></div>
+      <div class="prPrice prY prYn"><b>$41.99</b><span>/ year</span></div>
       <p class="prDeal prM prOfferOnly"><b>$1.50</b> your first month with the 70% launch offer</p>
-      <p class="prDeal prY">Just <b>$3.49 / month</b>, billed yearly</p>
+      <p class="prDeal prY prYo"><b>Limited time: save 80%</b> compared with paying monthly. After the first year, $41.99 a year.</p>
+      <p class="prDeal prY prYn">That is <b>$3.49 a month</b>, paid once a year</p>
       <ul class="prList">
         <li>No ads, anywhere</li>
         <li>Every Pro 4D game unlocked, including the real 4D games</li>
@@ -2597,9 +2599,11 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <span class="prBadge prBadgeMax">Max ∞</span>
       <div class="prName">XorVathor Max</div>
       <div class="prPrice prM"><b>$9.99</b><span>/ month</span></div>
-      <div class="prPrice prY"><b>$83.99</b><span>/ year</span></div>
+      <div class="prPrice prY prYo"><b>$59.99</b><span>first year</span></div>
+      <div class="prPrice prY prYn"><b>$83.99</b><span>/ year</span></div>
       <p class="prDeal prM prOfferOnly"><b>$3.00</b> your first month with the 70% launch offer</p>
-      <p class="prDeal prY">Just <b>$6.99 / month</b>, billed yearly</p>
+      <p class="prDeal prY prYo"><b>Limited time: save 50%</b> compared with paying monthly. After the first year, $83.99 a year.</p>
+      <p class="prDeal prY prYn">That is <b>$6.99 a month</b>, paid once a year</p>
       <ul class="prList">
         <li>Everything in Pro</li>
         <li>The Max Academy: 500 deeper lessons with Brain-Hacks</li>
@@ -2613,6 +2617,20 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. My plan starts right away and renews every <span class="prPer">month</span> until I cancel.</span></label>
       <p class="prAgreeMsg" role="status"></p>
       <div class="prSafe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>Safe payment by Polar. Cancel any time.</span></div>
+    </div>
+  </div>
+  <div class="prPlan prCraft" id="prCraft" hidden>
+    <div class="prCraftArt" aria-hidden="true">🧱</div>
+    <div class="prCraftTx">
+      <span class="prBadge prBadgeCraft">9-day offer</span>
+      <div class="prName">XorCraft on its own</div>
+      <div class="prPrice"><b>$6.99</b><span>one payment · yours forever</span></div>
+      <p class="prSub">The full XorVathor block world: mine, build and survive in 0D, 1D, 2D, 3D and 4D. No subscription. XorCraft is also included in Max. This offer ends in <b id="prCraftClock">9 days</b>.</p>
+    </div>
+    <div class="prCraftBuy">
+      <a class="btn pri prBtn prBuy" data-plan="craft" data-month="https://buy.polar.sh/polar_cl_WwnDAZfjKB28bXwJqgy9mFGyHAlPjRMRzXeqZ1xmins" data-year="https://buy.polar.sh/polar_cl_WwnDAZfjKB28bXwJqgy9mFGyHAlPjRMRzXeqZ1xmins" href="https://buy.polar.sh/polar_cl_WwnDAZfjKB28bXwJqgy9mFGyHAlPjRMRzXeqZ1xmins" target="_blank" rel="noopener">Get XorCraft for $6.99</a>
+      <label class="prAgree"><input type="checkbox" class="prAgreeBox"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>. This is a one-time payment.</span></label>
+      <p class="prAgreeMsg" role="status"></p>
     </div>
   </div>
   <div class="prManage" id="prManage"><a class="btn" id="prPortal" href="https://polar.sh/xorvathor-app/portal" target="_blank" rel="noopener">Manage my subscription</a><span>See receipts, change your card, or cancel.</span></div>
@@ -4649,7 +4667,7 @@ window.MC4D={open(){$('mc').classList.remove('mc-hidden');S.open=true;if(!booted
   setDim,runCmd,say,FL,CH,buildRoom,checkRoom,flatTarget,flatPoint,unstick,setHidden,isNight,tToTicks,ticksToT,sleep,inSlice,solidAt,drawFlat,weatherUi}};
 })();
 
-document.getElementById('craftPlay').onclick=()=>{if(window.TESSERRA_PLAN&&TESSERRA_PLAN()!=='max'){location.hash='#pricing';return}if(window.speechSynthesis)speechSynthesis.cancel();MC4D.open()};
+document.getElementById('craftPlay').onclick=()=>{const own=(()=>{try{const p=window.TESSERRA.profile();return !!(p&&(p.ents||[]).includes('craft'))}catch(e){return false}})();if(!own&&window.TESSERRA_PLAN&&TESSERRA_PLAN()!=='max'){location.hash='#pricing';return}if(window.speechSynthesis)speechSynthesis.cancel();MC4D.open()};
 </script>
 
 <div id="lgO"><div id="lgBox" role="dialog" tabindex="-1">
@@ -16753,8 +16771,8 @@ function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(K
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
 async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')){const c=await sb();if(c){const{data:se}=await c.auth.getSession();const ses=se&&se.session;
-  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();let adm=false;try{const ar=await c.from('admins').select('user_id').maybeSingle();adm=!!(ar&&ar.data)}catch(e){}
-   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),admin:adm})}}}}catch(e){}planUI()}
+  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();let adm=false;try{const ar=await c.from('admins').select('user_id').maybeSingle();adm=!!(ar&&ar.data)}catch(e){}let ents=[];try{const er=await c.from('entitlements').select('item,active');ents=((er&&er.data)||[]).filter(x=>x.active).map(x=>x.item)}catch(e){}
+   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),admin:adm,ents})}}}}catch(e){}planUI()}
 function planOf(){if(!prof)return'none';if(prof.admin&&prof.via!=='local'){let v='';try{if(String(prof.email||'').toLowerCase()==='shihab.alabri@icloud.com')v=localStorage.getItem('xv-admin-view')||''}catch(e){}return v==='free'||v==='pro'||v==='trial'?v:'max'}if((prof.plan==='pro'||prof.plan==='max')&&!subGone())return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
 /* a paid plan lasts until the end of the month that was paid for (one day of grace for a renewal on its way); the server turns it off too */
 function subGone(){const u=Date.parse(prof&&prof.until||'');return !!u&&Date.now()>u+DAY}
@@ -16773,7 +16791,7 @@ function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===p
  w.onclick=e=>{if(e.target===w)w.remove()};D.body.appendChild(w);setTimeout(()=>{try{go.focus()}catch(e){}},60)}
 function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);try{stAcct()}catch(e){}const mg=D.getElementById('prManage');if(mg){mg.hidden=!(pl==='pro'||pl==='max');const ms=mg.querySelector('span');if(ms){ms.dataset.base=ms.dataset.base||ms.textContent;ms.textContent=(subLine()?subLine()+'. ':'')+tr(ms.dataset.base)}}
  /* the pricing page: the plan you have, and how long the trial still runs */
- D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Go Pro'))});
+ D.querySelectorAll('.prBuy').forEach(b=>{const mine=b.dataset.plan===pl;b.classList.toggle('prMine',mine);b.setAttribute('aria-disabled',mine?'true':'false');if(b.dataset.plan==='craft')return;b.textContent=tr(mine?'Your plan ✓':(b.dataset.plan==='max'?'Go Max':'Upgrade to Pro'))});
  let box=D.getElementById('prMineBox');const sec=D.getElementById('p-pricing');
  if(sec&&!box){box=el('div','prMineBox');box.id='prMineBox';const pl0=sec.querySelector('.prPlans');sec.insertBefore(box,pl0)}
  if(box){const left=Math.max(0,Math.ceil((trialEnd()-Date.now())/DAY));
@@ -16785,7 +16803,7 @@ function planUI(){const pl=planOf();H.dataset.plan=pl;welcome(pl);try{stAcct()}c
  D.querySelectorAll('#navList a.nav').forEach(a=>a.classList.toggle('tsNavLock',(pl==='free'&&LOCK.has(a.dataset.id))||(pl!=='max'&&MAXONLY.has(a.dataset.id))));
  gate()}
 function gate(){const id=location.hash.replace('#','');D.querySelectorAll('.tsLockBox').forEach(x=>x.remove());D.querySelectorAll('.page.tsLocked').forEach(x=>x.classList.remove('tsLocked'));
- const pl0=planOf(),mx=MAXONLY.has(id);if(mx?pl0==='max':(pl0!=='free'||!LOCK.has(id)))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
+ const pl0=planOf(),mx=MAXONLY.has(id);if(mx?pl0==='max':(pl0!=='free'||!LOCK.has(id)))return;if(id==='craft'&&prof&&(prof.ents||[]).includes('craft'))return;const sec=D.getElementById('p-'+id);if(!sec)return;sec.classList.add('tsLocked');
  const b=el('div','tsLockBox'+(mx?' tsLockMax':''));b.appendChild(el('div','tsLockIc',mx?'💎':'🔒'));b.appendChild(el('h2','tsH2',mx?'This is part of XorVathor Max':'This is part of XorVathor Pro'));
  b.appendChild(el('p','tsP',mx?(id==='craft'?'XorCraft, the full block world in 0D to 4D, is part of XorVathor Max. Go Max to play it, with every Max and Pro game and Kiln Max.':'This game is made for Max. Go Max to play Hyperpool, Slice Sculptor, Polytope Storm, Fourfold Siege, Slice Diver, Orbit Zero, Hypersnake and XorCraft, with every Pro game and Kiln Max.'):'Your 2-day free trial has ended. Go Pro to open all 16 lessons, the Pro games, the exercises and the final quiz, and Kiln Pro.'));
  const r=el('div','tsRow');const go=el('a','tsBtn tsPri tsBig','See Pro and Max');go.href='#pricing';r.appendChild(go);const bk=el('a','tsBtn tsGhost tsBig','Lessons 1 to 4');bk.href='#lesson-1';r.appendChild(bk);b.appendChild(r);

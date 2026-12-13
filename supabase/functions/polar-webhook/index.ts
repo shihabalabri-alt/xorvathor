@@ -12,6 +12,7 @@ const PLAN_BY_PRODUCT: Record<string, string> = {
   "ca6311b9-0642-4e1e-8821-c93f5f6a8cd5": "pro",   // Pro yearly
   "c90feabd-8614-4606-b3fc-d16ec7c781b7": "max",   // Max yearly
 };
+const ONE_TIME: Record<string, string> = { "3d65681b-5fc7-4466-8806-974b8608b770": "craft" };   // XorCraft forever
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const enc = new TextEncoder();
 
@@ -54,6 +55,20 @@ Deno.serve(async (req) => {
   if (!(await verify(body, req.headers))) return new Response("bad signature", { status: 403 });
   const ev = JSON.parse(body);
   const s = ev.data ?? {};
+  // one-time purchases: XorCraft forever
+  if (ev.type === "order.paid" || ev.type === "order.refunded") {
+    const pid = s.product_id ?? s.product?.id ?? s.items?.[0]?.product_id;
+    const item = ONE_TIME[pid]; if (!item) return new Response(JSON.stringify({ ignored: "product" }), { status: 202 });
+    try {
+      const email = String(s.customer?.email ?? s.user?.email ?? "").toLowerCase();
+      const ref = s.metadata?.reference_id ?? s.customer?.external_id;
+      let uid: string | null = UUID.test(String(ref ?? "")) ? String(ref) : null;
+      if (!uid && email) uid = await userIdByEmail(email);
+      await rest("entitlements?on_conflict=order_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ order_id: s.id, user_id: uid, email: email || null, item, active: ev.type === "order.paid" }) });
+      return new Response(JSON.stringify({ received: true, item }));
+    } catch (e) { console.error(e); return new Response("error", { status: 500 }) }
+  }
   if (!String(ev.type ?? "").startsWith("subscription.")) return new Response(JSON.stringify({ ignored: ev.type }), { status: 202 });
   try {
     const revoked = ev.type === "subscription.revoked" || ["canceled", "unpaid", "incomplete_expired"].includes(s.status) && !s.cancel_at_period_end && ev.type !== "subscription.canceled";
