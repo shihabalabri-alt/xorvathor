@@ -939,7 +939,7 @@ void main(){
     ['diver', 'slice-diver', 'Slice Diver', 'max', '🚀', 'Fly through a real-time 3D world of 4D objects. Dodge through the fourth dimension.', 6, 'action'],
     ['orbit', 'orbit-zero', 'Orbit Zero', 'max', '🪐', 'Real 4D gravity: no orbit is stable. Touch every beacon, avoid the mines.', 6, 'explore'],
     ['snake', 'hypersnake', 'Hypersnake', 'max', '🐍', 'Snake on a 5×5×5×5 board with eight directions to turn.', 6, 'action'],
-    ['craft', 'craft', '4D Craft', 'max', '🧱', 'The full block world: mine, build and survive in 0D, 1D, 2D, 3D and 4D. Endless worlds.', 0, 'explore', 1],
+    ['craft', 'craft', 'XorCraft', 'max', '🧱', 'The full block world: mine, build and survive in 0D, 1D, 2D, 3D and 4D. Endless worlds.', 0, 'explore', 1],
     ['wscan', 'game', 'W-Scanner', 'free', '📡', 'Name the 4D object from its 3D slice before it slips out of our world. Free for everyone.', 0, 'action', 1]];
   const HALLS = [];
   function hall(root) {
