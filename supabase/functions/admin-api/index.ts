@@ -1,6 +1,6 @@
 // XorVathor owner page server. Only accounts in public.admins can use it (checked on every request).
 // Lists users and plans, shows one user's full record (activity, reports, scores, Kiln use),
-// handles reports, gives plans, and saves the site settings with a full history for restoring.
+// handles reports, gives plans, and saves the site settings with a full history for restoring. Also lists the last 30 days of game plays for the Games page.
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 // Only the owner app on the laptop (http://localhost:8000) may call this from a browser.
@@ -77,6 +77,15 @@ Deno.serve(async (req) => {
         provider: u.app_metadata?.provider ?? "email", providers: u.app_metadata?.providers ?? [], name: u.user_metadata?.name ?? u.user_metadata?.full_name ?? null,
         plan: isLive(s) ? s.plan : Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free", admin: !!isAdm?.length },
         sub: s, reports, scores, kiln, activity: act, entitlements: ents }, 200, o);
+    }
+    if (a === "games") {
+      const since = new Date(Date.now() - 30 * 864e5).toISOString();
+      const [starts, scores, admins] = await Promise.all([
+        rest(`activity?kind=eq.game&at=gte.${since}&select=user_id,detail,at&order=at.desc&limit=20000`).catch(() => []),
+        rest(`game_scores?created_at=gte.${since}&select=user_id,game,mode,score,created_at&order=created_at.desc&limit=20000`).catch(() => []),
+        rest("admins?select=user_id")]);
+      const own = new Set(admins.map((x: any) => x.user_id));
+      return json({ starts: starts.filter((x: any) => !own.has(x.user_id)), scores: scores.filter((x: any) => !own.has(x.user_id)) }, 200, o);
     }
     if (a === "settings-get") {
       const cur = await rest("site_settings?id=eq.1&select=data,updated_at,updated_by");
