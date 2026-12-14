@@ -152,9 +152,16 @@
       if (!rows.length) { ol.innerHTML = '<li class="xgDim">' + (mode === 'daily' ? 'Nobody has played today’s challenge yet. Be the first!' : 'No scores yet. Be the first on the board!') + '</li>'; return }
       ol.innerHTML = rows.map((r, i) => '<li class="' + (r.me ? 'me' : '') + '"><span>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><b>' + esc(r.name) + (r.me ? ' (you)' : '') + '</b><i>' + Number(r.score).toLocaleString() + '</i></li>').join('')
     }
+    /* a small "get more games" offer on the game screens, matched to the player's plan (none for Max) */
+    function upsell() {
+      const p = D.documentElement.dataset.plan || 'free'; if (p === 'max') return '';
+      const t = p === 'pro' ? '<b>Want every game?</b> Max unlocks all the Max games too, like XorCraft, Slice Diver and Fourfold Siege.'
+        : '<b>Want more games?</b> Pro unlocks the Pro games, like Hyperdrift Rally. Max unlocks every game.';
+      return '<div class="xgUp"><span>' + t + '</span><a class="btn" href="#pricing">' + (p === 'pro' ? 'Get Max' : 'See plans') + '</a></div>'
+    }
     function overlay(inner, goLabel, boardMode) {
       over.innerHTML = '<div class="xgOverIn"><div class="xgMain"><div class="xgTier">' + (cfg.tier === 'max' ? 'MAX GAME' : cfg.tier === 'free' ? 'FREE GAME' : 'PRO GAME') + '</div>' + inner +
-        '<div class="xgBtns"><button type="button" class="btn pri xgGo">' + goLabel + '</button>' + (cfg.noDaily ? '' : '<button type="button" class="btn xgDaily" title="The same game for every player today">📅 Daily challenge</button>') + '</div><div class="xgMsg" role="status"></div></div>' +
+        '<div class="xgBtns"><button type="button" class="btn pri xgGo">' + goLabel + '</button>' + (cfg.noDaily ? '' : '<button type="button" class="btn xgDaily" title="The same game for every player today">📅 Daily challenge</button>') + '</div><div class="xgMsg" role="status"></div>' + upsell() + '</div>' +
         '<div class="xgSide"><div class="xgBoard"><div class="xgTabs"><button type="button" data-m="normal">🌍 World top 10</button>' + (cfg.noDaily ? '' : '<button type="button" data-m="daily">📅 Today</button>') + '</div><ol class="xgList"></ol></div>' + medalsHtml() + '</div></div>';
       over.hidden = false;
       const go = over.querySelector('.xgGo'), dl = over.querySelector('.xgDaily'), msg = over.querySelector('.xgMsg');

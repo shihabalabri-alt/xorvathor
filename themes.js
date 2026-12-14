@@ -85,7 +85,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
     c.globalCompositeOperation = 'source-over'
   }
   function loop(now) {
-    raf = 0; if (!cur) return; if (D.hidden) { raf = requestAnimationFrame(loop); return }
+    raf = 0; if (!cur) return; if (D.hidden || (D.querySelector('.page.on .xgRoot') && D.querySelector('.page.on canvas')) || D.querySelector('#mc:not(.mc-hidden)')) { raf = requestAnimationFrame(loop); return } /* a game is on screen: give it the whole graphics card */
     const dt = Math.min(.1, (now - last) / 1000 || .016); if (now - last < 30) { raf = requestAnimationFrame(loop); return }
     const ms = now - last; last = now; const t = (now - t0) / 1000;
     if (ms > 55) { if (++slow > 20) { scale = Math.max(.28, scale * .85); slow = 0 } } else slow = Math.max(0, slow - 1);
