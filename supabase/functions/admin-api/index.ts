@@ -3,8 +3,9 @@
 // handles reports, gives plans, and saves the site settings with a full history for restoring.
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ORIGINS = [/^https:\/\/(www\.)?xorvathor\.com$/, /^https:\/\/xorvathor(-[a-z0-9-]+)?\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
-const cors = (o: string) => ({ "Access-Control-Allow-Origin": ORIGINS.some((r) => r.test(o)) ? o : "https://xorvathor.com", "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" });
+// Only the owner app on the laptop (http://localhost:8000) may call this from a browser.
+const ORIGINS = [/^http:\/\/localhost:8000$/, /^http:\/\/127\.0\.0\.1:8000$/];
+const cors = (o: string) => ({ "Access-Control-Allow-Origin": ORIGINS.some((r) => r.test(o)) ? o : "http://localhost:8000", "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" });
 const json = (b: unknown, s: number, o: string) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", ...cors(o) } });
 async function rest(path: string, init: RequestInit = {}) {
   const r = await fetch(`${SB_URL}/rest/v1/${path}`, { ...init, headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
@@ -29,6 +30,7 @@ const uuid = (v: unknown) => /^[0-9a-f-]{36}$/i.test(String(v)) ? String(v) : nu
 Deno.serve(async (req) => {
   const o = req.headers.get("origin") ?? "";
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(o) });
+  if (!ORIGINS.some((r) => r.test(o))) return json({ code: "forbidden" }, 403, o);
   const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, Authorization: req.headers.get("authorization") ?? "" } });
   if (!ur.ok) return json({ code: "signin" }, 401, o);
   const me = await ur.json();
