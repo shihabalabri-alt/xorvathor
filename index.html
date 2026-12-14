@@ -16741,7 +16741,7 @@ function stAcct(){const w=D.getElementById('stWho');if(!w)return;const pl=planOf
   so.checked=get();so.onchange=()=>{if(window.XG&&XG.sound)XG.sound(so.checked);else try{localStorage.setItem('xv-game-sound',JSON.stringify(so.checked))}catch(e){}};addEventListener('hashchange',()=>{if(location.hash==='#prefs')so.checked=get()})}
  const cg=D.getElementById('stClearGames');if(cg)cg.onclick=()=>{if(!confirm(tr('Clear your best scores, medals and Hyper Garden on this device?')))return;try{Object.keys(localStorage).filter(k=>k.startsWith('xv-game-')&&k!=='xv-game-sound').forEach(k=>localStorage.removeItem(k))}catch(e){}cg.textContent=tr('Cleared ✓');cg.disabled=true};
  addEventListener('hashchange',()=>{if(location.hash==='#prefs')stAcct()});stAcct()})();
-window.TESSERRA={sb,show,hide,signIn,signOut,profile:()=>prof,open:()=>open,shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
+window.TESSERRA={sb,show,hide,signIn,signOut,profile:()=>prof,open:()=>open,gates:{LOCK,MAXONLY,planUI},shapes:SECTIONS.map(s=>s.shape),stars:()=>P,mouse:()=>mouse};
 })();
 
 </script>
