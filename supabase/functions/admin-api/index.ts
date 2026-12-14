@@ -1,6 +1,6 @@
 // XorVathor owner page server. Only accounts in public.admins can use it (checked on every request).
 // Lists users and plans, shows one user's full record (activity, reports, scores, Kiln use),
-// handles reports, gives plans, and saves the site settings with a full history for restoring. Also lists the last 30 days of game plays for the Games page.
+// handles reports, gives plans, bans and unbans accounts (sign-in ban + bans table, with history), and saves the site settings with a full history for restoring. Also lists the last 30 days of game plays for the Games page.
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 // Only the owner app on the laptop (http://localhost:8000) may call this from a browser.
@@ -25,6 +25,12 @@ async function allUsers() {
 }
 const isLive = (s: any) => (s?.plan === "pro" || s?.plan === "max") && ["active", "trialing", "past_due"].includes(s.status) && (!s.current_period_end || Date.parse(s.current_period_end) + 864e5 > Date.now());
 const TRIAL = 2 * 864e5;
+// Supabase sign-in ban: blocks signing in and refreshing a session for the given time ("none" lifts it)
+async function authBan(id: string, dur: string) {
+  const r = await fetch(`${SB_URL}/auth/v1/admin/users/${id}`, { method: "PUT", headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ ban_duration: dur }) });
+  if (!r.ok) throw new Error("auth ban " + r.status + " " + await r.text());
+}
+const liveBan = (b: any) => !!b && (!b.until || Date.parse(b.until) > Date.now());
 const uuid = (v: unknown) => /^[0-9a-f-]{36}$/i.test(String(v)) ? String(v) : null;
 
 Deno.serve(async (req) => {
@@ -64,19 +70,45 @@ Deno.serve(async (req) => {
       const id = uuid(body.id); if (!id) return json({ code: "bad" }, 400, o);
       const u = await authUser(id); if (!u) return json({ code: "nouser" }, 404, o);
       const em = encodeURIComponent(String(u.email || "").toLowerCase());
-      const [sub, reports, scores, kiln, act, ents, isAdm] = await Promise.all([
+      const [sub, reports, scores, kiln, act, ents, isAdm, ban0, banHist] = await Promise.all([
         rest(`subscriptions?user_id=eq.${id}&select=*`),
         rest(`reports?or=(user_id.eq.${id},email.ilike.${em})&select=id,created_at,email,kind,message,page,plan,status&order=created_at.desc&limit=200`),
         rest(`game_scores?user_id=eq.${id}&select=game,mode,day,score,created_at&order=created_at.desc&limit=200`),
         rest(`kiln_usage?user_id=eq.${id}&select=day,n&order=day.desc&limit=60`),
         rest(`activity?user_id=eq.${id}&select=at,kind,detail&order=at.desc&limit=1000`),
         rest(`entitlements?user_id=eq.${id}&select=item,active,created_at`).catch(() => []),
-        rest(`admins?user_id=eq.${id}&select=user_id`)]);
-      const s = sub?.[0] ?? null;
+        rest(`admins?user_id=eq.${id}&select=user_id`), rest(`bans?user_id=eq.${id}&select=*`), rest(`ban_history?user_id=eq.${id}&select=*&order=at.desc&limit=100`)]);
+      const s = sub?.[0] ?? null; const ban = liveBan(ban0?.[0]) ? ban0[0] : null;
       return json({ user: { id, email: u.email, joined: u.created_at, last: u.last_sign_in_at, confirmed: !!(u.email_confirmed_at || u.confirmed_at),
         provider: u.app_metadata?.provider ?? "email", providers: u.app_metadata?.providers ?? [], name: u.user_metadata?.name ?? u.user_metadata?.full_name ?? null,
         plan: isLive(s) ? s.plan : s?.status !== "removed" && Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free", admin: !!isAdm?.length },
-        sub: s, reports, scores, kiln, activity: act, entitlements: ents }, 200, o);
+        sub: s, reports, scores, kiln, activity: act, entitlements: ents, ban, banHistory: banHist }, 200, o);
+    }
+    if (a === "ban" || a === "ban-change") {
+      const id = uuid(body.id); if (!id) return json({ code: "bad" }, 400, o);
+      if (id === me.id || (await rest(`admins?user_id=eq.${id}&select=user_id`))?.length) return json({ code: "admin" }, 400, o);
+      const u = await authUser(id); if (!u) return json({ code: "nouser" }, 404, o);
+      const forever = !!body.forever, mins = Math.round(Number(body.minutes));
+      if (!forever && !(mins >= 1 && mins <= 60 * 24 * 365 * 50)) return json({ code: "bad" }, 400, o);
+      const until = forever ? null : new Date(Date.now() + mins * 6e4).toISOString();
+      const reason = String(body.reason || "").slice(0, 300) || null, note = String(body.note || "").slice(0, 1000) || null;
+      await authBan(id, forever ? "876000h" : mins + "m");
+      await rest("bans?on_conflict=user_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ user_id: id, email: u.email, until, reason, show_reason: body.showReason !== false, note, banned_by: me.email, created_at: new Date().toISOString() }) });
+      await rest("ban_history", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: id, email: u.email, action: a === "ban" ? "ban" : "change", until, forever, reason, note, by_email: me.email }) });
+      return json({ ok: true, until, forever }, 200, o);
+    }
+    if (a === "unban") {
+      const id = uuid(body.id); if (!id) return json({ code: "bad" }, 400, o);
+      const b = (await rest(`bans?user_id=eq.${id}&select=email`))?.[0];
+      await authBan(id, "none");
+      await rest(`bans?user_id=eq.${id}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+      await rest("ban_history", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: id, email: b?.email ?? null, action: "unban", note: String(body.note || "").slice(0, 1000) || null, by_email: me.email }) });
+      return json({ ok: true }, 200, o);
+    }
+    if (a === "bans") {
+      const [bans, hist] = await Promise.all([rest("bans?select=*&order=created_at.desc"), rest("ban_history?select=*&order=at.desc&limit=500")]);
+      return json({ bans: bans.filter(liveBan), ended: bans.filter((b: any) => !liveBan(b)), history: hist }, 200, o);
     }
     if (a === "games") {
       const since = new Date(Date.now() - 30 * 864e5).toISOString();
@@ -121,6 +153,7 @@ Deno.serve(async (req) => {
     const reps = await rest("reports?select=user_id,email,status").catch(() => []);
     const since = new Date(Date.now() - 864e5).toISOString();
     const act = await rest(`activity?at=gte.${since}&select=user_id`).catch(() => []);
+    const bans = new Map((await rest("bans?select=user_id,until,reason").catch(() => [])).filter(liveBan).map((b: any) => [b.user_id, b]));
     const byU = new Map(subs.map((s: any) => [s.user_id, s]));
     const kByU = new Map(kiln.map((k: any) => [k.user_id, k.n]));
     const activeToday = new Set(act.map((x: any) => x.user_id));
@@ -130,7 +163,7 @@ Deno.serve(async (req) => {
       const nRep = reps.filter((r: any) => r.user_id === u.id || (r.email && String(r.email).toLowerCase() === em)).length;
       return { id: u.id, email: u.email, joined: u.created_at, last: u.last_sign_in_at, plan: live ? s.plan : s?.status !== "removed" && Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free",
         until: s.current_period_end ?? null, ending: !!s.cancel_at_period_end, paid: live && !!s.stripe_subscription, admin: admins.has(u.id), kiln: kByU.get(u.id) ?? 0,
-        reports: nRep, active: activeToday.has(u.id) };
+        reports: nRep, active: activeToday.has(u.id), banned: bans.has(u.id), banUntil: (bans.get(u.id) as any)?.until ?? null, banReason: (bans.get(u.id) as any)?.reason ?? null };
     }).sort((x, y) => Date.parse(y.joined) - Date.parse(x.joined));
     const people = rows.filter((r) => !r.admin);
     const count = (p: string) => people.filter((r) => r.plan === p).length;
@@ -138,6 +171,6 @@ Deno.serve(async (req) => {
     return json({ users: rows, totals: { users: people.length, subscribed: people.filter((r) => r.plan === "pro" || r.plan === "max").length, paying: people.filter((r) => r.paid).length,
       notSubscribed: people.filter((r) => r.plan === "free" || r.plan === "trial").length, pro: count("pro"), max: count("max"), trial: count("trial"), free: count("free"),
       newWeek: people.filter((r) => Date.parse(r.joined) > week).length, activeToday: people.filter((r) => r.active).length,
-      kilnToday: kiln.reduce((n: number, k: any) => n + k.n, 0), gamesToday: scores.length, openReports: reps.filter((r: any) => r.status === "open").length, reports: reps.length } }, 200, o);
+      kilnToday: kiln.reduce((n: number, k: any) => n + k.n, 0), gamesToday: scores.length, openReports: reps.filter((r: any) => r.status === "open").length, reports: reps.length, banned: people.filter((r) => r.banned).length } }, 200, o);
   } catch (e) { console.error(e); return json({ code: "error" }, 500, o) }
 });

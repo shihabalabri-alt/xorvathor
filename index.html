@@ -2408,6 +2408,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <script type="module" src="games-rally.js"></script>
 <script src="themes.js" defer></script>
 <script src="admin.js" defer></script>
+<script src="ban.js" defer></script>
 <script src="ux.js" defer></script>
 <script src="upsell.js" defer></script>
 <script src="academy.js" defer></script>
@@ -14232,6 +14233,7 @@ function ask(q,shown,act){q=String(q||'').trim();if((!q&&!act)||run)return;open(
     if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed'){SAMPLE=null;OFF='off';sync();note(m,'aiErr',WHY.off);return}
     if(c==='rate_limited'){note(m,'aiErr',WHY.busy);return}
     if(c==='signin'||c==='nocredit'||c==='nokey'||c==='busy'){m.remove();mq.remove();if(bot()){own(q,shown,act);setTimeout(()=>{const g=$('aiLog').lastElementChild;if(g)note(g,'aiWait',c==='signin'?tr('Sign in and Kiln answers with its full AI.'):tr('Kiln is very busy right now. Press Get a full answer to try again.'))},(window.__botMs===undefined?320:window.__botMs)+40)}else offline(q);return}
+    if(c==='banned'){note(m,'aiErr',tr('Your account is banned, so Kiln is not available.'));try{window.XV_BAN&&XV_BAN.check()}catch(x){}return}
     if(c==='limit'){note(m,'aiErr',tr(e.plan==='max'?'You have asked all your questions for today. Kiln is back tomorrow.':'You have asked all your questions for today. Kiln is back tomorrow, or go Max for many more.'));return}
     if(c==='busy'){note(m,'aiErr',tr('Kiln is very busy right now. Try again in a minute.'),[q,shown]);return}
     if(c==='session_expired'){note(m,'aiErr',WHY.login);return}
@@ -16548,6 +16550,7 @@ function sb(){if(SBc)return Promise.resolve(SBc);if(!SB_URL||!SB_KEY||SB_URL.ind
   s.onload=()=>{try{SBc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'tesserra-auth',detectSessionInUrl:false}})}catch(e){SBc=null}SBp=null;res(SBc)};
   s.onerror=()=>{s.remove();SBp=null;res(null)};D.head.appendChild(s)});return SBp}
 function sbErr(e){const m=String(e&&e.message||e||'');
+ if(/banned/i.test(m)){setTimeout(()=>{try{window.XV_BAN&&XV_BAN.check()}catch(x){}},500);return 'This account is banned by the XorVathor team.'}
  if(/invalid login/i.test(m))return 'The email or the password is wrong.';
  if(/not confirmed/i.test(m))return 'NOTCONF';
  if(/already registered|already exists/i.test(m))return 'This email already has an account. Sign in instead.';

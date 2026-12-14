@@ -82,6 +82,8 @@ Deno.serve(async (req) => {
   const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, Authorization: auth } });
   if (!ur.ok) return json({ code: "signin" }, 401, origin);
   const user = await ur.json(); const uid: string = user.id;
+  // banned by the owner: no Kiln
+  try { const b = await rest(`bans?user_id=eq.${uid}&select=until`); if (b?.[0] && (!b[0].until || Date.parse(b[0].until) > Date.now())) return json({ code: "banned", until: b[0].until }, 403, origin) } catch (e) { console.error(e) }
   // their plan
   let plan = "free";
   try {
@@ -90,7 +92,7 @@ Deno.serve(async (req) => {
     const live = s && (s.plan === "pro" || s.plan === "max") && ["active", "trialing", "past_due"].includes(s.status) &&
       (!s.current_period_end || Date.parse(s.current_period_end) + 864e5 > Date.now());
     if (live) plan = s.plan;
-    else if (Date.now() - Date.parse(user.created_at) < TRIAL_MS) plan = "trial";
+    else if (s?.status !== "removed" && Date.now() - Date.parse(user.created_at) < TRIAL_MS) plan = "trial";
   } catch (e) { console.error(e) }
   // what they asked
   let body: any; try { body = await req.json() } catch { return json({ code: "bad" }, 400, origin) }
