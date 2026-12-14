@@ -1375,6 +1375,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 </head>
 <body>
 <script>try{if(!localStorage.getItem('tesserra-profile')&&!localStorage.getItem('tesserra_user')&&!navigator.webdriver){document.documentElement.classList.add('tsWait');setTimeout(function(){document.documentElement.classList.remove('tsWait')},20000)}}catch(e){}</script>
+<script>/* v50: put the plan on the page before anything is drawn, from the plan saved on this device (the same rules as planOf below), so Pro and Max never flash the Free look first */(function(){try{var p=JSON.parse(localStorage.getItem('tesserra-profile')||'null');if(!p)return;var DAY=864e5,pl='free';if(p.admin&&p.via!=='local'){var v='';try{if(String(p.email||'').toLowerCase()==='shihab.alabri@icloud.com')v=localStorage.getItem('xv-admin-view')||''}catch(e){}pl=(v==='free'||v==='pro'||v==='trial')?v:'max'}else{var u=Date.parse(p.until||'');if((p.plan==='pro'||p.plan==='max')&&!(u&&Date.now()>u+DAY))pl=p.plan;else{var t=Date.parse(p.since||'')||p.t||Date.now();pl=(!p.notrial&&Date.now()<t+2*DAY)?'trial':'free'}}var H=document.documentElement;H.dataset.plan=pl;var q=pl==='trial'?'pro':pl,off=false;try{off=localStorage.getItem('xv-pd')==='off'}catch(e){}if((q==='pro'||q==='max')&&!off)H.classList.add('pd','pd-'+q)}catch(e){}})();</script>
 <script>try{if(localStorage.getItem('4dlab-bg')!=='plain')document.documentElement.classList.add('space')}catch(e){document.documentElement.classList.add('space')}</script>
 <div id="space" aria-hidden="true"><canvas id="spFar"></canvas><canvas id="spGal"></canvas><canvas id="spLive"></canvas></div>
 <nav id="side">
@@ -16701,8 +16702,13 @@ function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(K
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
 async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')){const c=await sb();if(c){const{data:se}=await c.auth.getSession();const ses=se&&se.session;
-  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();let adm=false;try{const ar=await c.from('admins').select('user_id').maybeSingle();adm=!!(ar&&ar.data)}catch(e){}let ents=[];try{const er=await c.from('entitlements').select('item,active');ents=((er&&er.data)||[]).filter(x=>x.active).map(x=>x.item)}catch(e){}
-   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),notrial:!!(data&&data.status==='removed'),admin:adm,ents})}}}}catch(e){}planUI()}
+  if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();let adm=false;try{const ar=await c.from('admins').select('user_id,role').maybeSingle();adm=!!(ar&&ar.data&&ar.data.role!=='admin')/* ban-only admins keep their own plan */}catch(e){}let ents=[];try{const er=await c.from('entitlements').select('item,active');ents=((er&&er.data)||[]).filter(x=>x.active).map(x=>x.item)}catch(e){}
+   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),notrial:!!(data&&data.status==='removed'),admin:adm,ents});liveWire(c,ses.user.id)}}}}catch(e){}planUI()}
+/* v50 live plan: when the owner gives, takes or changes a plan (or bans), this page hears it at once and updates with no refresh */
+let liveId='',liveT=0;function liveWire(c,uid){if(liveId===uid||!c.channel)return;liveId=uid;const go=()=>{clearTimeout(liveT);liveT=setTimeout(()=>{loadPlan();try{window.XV_BAN&&XV_BAN.check()}catch(e){}},150)};
+ try{c.channel('xv-u-'+uid).on('broadcast',{event:'refresh'},go).subscribe()}catch(e){}
+ try{c.channel('xv-sub-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'subscriptions',filter:'user_id=eq.'+uid},go).subscribe()}catch(e){}
+ addEventListener('focus',go);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});setInterval(()=>{if(!document.hidden)loadPlan()},60000)}
 function planOf(){if(!prof)return'none';if(prof.admin&&prof.via!=='local'){let v='';try{if(String(prof.email||'').toLowerCase()==='shihab.alabri@icloud.com')v=localStorage.getItem('xv-admin-view')||''}catch(e){}return v==='free'||v==='pro'||v==='trial'?v:'max'}if((prof.plan==='pro'||prof.plan==='max')&&!subGone())return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
 /* a paid plan lasts until the end of the month that was paid for (one day of grace for a renewal on its way); the server turns it off too */
 function subGone(){const u=Date.parse(prof&&prof.until||'');return !!u&&Date.now()>u+DAY}
@@ -16710,7 +16716,10 @@ function subLine(){const u=Date.parse(prof&&prof.until||'');if(!u)return'';const
 function trialEnd(){if(prof&&prof.notrial)return 0;/* the owner set this account to Free: no trial */const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
 window.TESSERRA_PLAN=()=>planOf();
 /* v47: the first time a plan is Pro or Max on this device: a welcome, with what opened */
-function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===pl)return;upd({welcomed:pl});
+function welcome(pl,later){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===pl)return;
+ /* wait until the Max intro has finished, so the two never pile up */
+ if(!later){let n=0;const w8=()=>{if(++n>40||(!D.getElementById('pdIntro')&&D.readyState==='complete'&&n>3))welcome(pl,1);else setTimeout(w8,250)};setTimeout(w8,250);return}
+ upd({welcomed:pl});
  const w=el('div','tsWelcome tsW-'+pl);w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');const c=el('div','tsWCard');
  c.appendChild(el('div','tsWCrown',pl==='max'?'💎':'👑'));c.appendChild(el('div','tsWKick',pl==='max'?'XORVATHOR MAX':'XORVATHOR PRO'));
  c.appendChild(el('h2','tsH2',pl==='max'?'Welcome to Max!':'Welcome to Pro!'));
