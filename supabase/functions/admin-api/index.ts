@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
       const uid = await rest("rpc/user_id_by_email", { method: "POST", body: JSON.stringify({ p_email: String(body.email || "").toLowerCase() }) });
       if (typeof uid !== "string") return json({ code: "nouser" }, 404, o);
       await rest("subscriptions?on_conflict=user_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({ user_id: uid, email: String(body.email).toLowerCase(), plan, status: plan === "free" ? "canceled" : "active", current_period_end: null, cancel_at_period_end: false, updated_at: new Date().toISOString() }) });
+        body: JSON.stringify({ user_id: uid, email: String(body.email).toLowerCase(), plan, status: plan === "free" ? "removed" : "active", current_period_end: null, cancel_at_period_end: false, updated_at: new Date().toISOString() }) });
       return json({ ok: true }, 200, o);
     }
     if (a === "user") {
@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
       const s = sub?.[0] ?? null;
       return json({ user: { id, email: u.email, joined: u.created_at, last: u.last_sign_in_at, confirmed: !!(u.email_confirmed_at || u.confirmed_at),
         provider: u.app_metadata?.provider ?? "email", providers: u.app_metadata?.providers ?? [], name: u.user_metadata?.name ?? u.user_metadata?.full_name ?? null,
-        plan: isLive(s) ? s.plan : Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free", admin: !!isAdm?.length },
+        plan: isLive(s) ? s.plan : s?.status !== "removed" && Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free", admin: !!isAdm?.length },
         sub: s, reports, scores, kiln, activity: act, entitlements: ents }, 200, o);
     }
     if (a === "games") {
@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
       const s: any = byU.get(u.id) ?? {}; const live = isLive(s);
       const em = String(u.email || "").toLowerCase();
       const nRep = reps.filter((r: any) => r.user_id === u.id || (r.email && String(r.email).toLowerCase() === em)).length;
-      return { id: u.id, email: u.email, joined: u.created_at, last: u.last_sign_in_at, plan: live ? s.plan : Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free",
+      return { id: u.id, email: u.email, joined: u.created_at, last: u.last_sign_in_at, plan: live ? s.plan : s?.status !== "removed" && Date.now() - Date.parse(u.created_at) < TRIAL ? "trial" : "free",
         until: s.current_period_end ?? null, ending: !!s.cancel_at_period_end, paid: live && !!s.stripe_subscription, admin: admins.has(u.id), kiln: kByU.get(u.id) ?? 0,
         reports: nRep, active: activeToday.has(u.id) };
     }).sort((x, y) => Date.parse(y.joined) - Date.parse(x.joined));

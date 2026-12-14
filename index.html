@@ -16699,12 +16699,12 @@ async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,erro
  if(error||!data||!data.user)return;upd({id:data.user.id,since:data.user.created_at||''});loadPlan()}catch(e){}}
 async function loadPlan(){try{if(prof&&(prof.via==='google'||prof.via==='email')){const c=await sb();if(c){const{data:se}=await c.auth.getSession();const ses=se&&se.session;
   if(ses){const{data}=await c.from('subscriptions').select('plan,status,current_period_end,cancel_at_period_end').maybeSingle();let adm=false;try{const ar=await c.from('admins').select('user_id').maybeSingle();adm=!!(ar&&ar.data)}catch(e){}let ents=[];try{const er=await c.from('entitlements').select('item,active');ents=((er&&er.data)||[]).filter(x=>x.active).map(x=>x.item)}catch(e){}
-   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),admin:adm,ents})}}}}catch(e){}planUI()}
+   upd({id:ses.user.id,since:prof.since||ses.user.created_at||'',plan:data&&data.plan||'free',until:data&&data.current_period_end||'',ending:!!(data&&data.cancel_at_period_end),notrial:!!(data&&data.status==='removed'),admin:adm,ents})}}}}catch(e){}planUI()}
 function planOf(){if(!prof)return'none';if(prof.admin&&prof.via!=='local'){let v='';try{if(String(prof.email||'').toLowerCase()==='shihab.alabri@icloud.com')v=localStorage.getItem('xv-admin-view')||''}catch(e){}return v==='free'||v==='pro'||v==='trial'?v:'max'}if((prof.plan==='pro'||prof.plan==='max')&&!subGone())return prof.plan;return Date.now()<trialEnd()?'trial':'free'}
 /* a paid plan lasts until the end of the month that was paid for (one day of grace for a renewal on its way); the server turns it off too */
 function subGone(){const u=Date.parse(prof&&prof.until||'');return !!u&&Date.now()>u+DAY}
 function subLine(){const u=Date.parse(prof&&prof.until||'');if(!u)return'';const d=new Date(u).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});return tr(prof.ending?'Ends on':'Renews on')+' '+d}
-function trialEnd(){const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
+function trialEnd(){if(prof&&prof.notrial)return 0;/* the owner set this account to Free: no trial */const s=Date.parse(prof&&prof.since||'')||(prof&&prof.t)||Date.now();return s+TRIAL_DAYS*DAY}
 window.TESSERRA_PLAN=()=>planOf();
 /* v47: the first time a plan is Pro or Max on this device: a welcome, with what opened */
 function welcome(pl){if(pl!=='pro'&&pl!=='max')return;if(prof&&prof.welcomed===pl)return;upd({welcomed:pl});
