@@ -73,7 +73,7 @@
     const batch = Q.splice(0, 50);
     try { const c = await TS().sb(); const { data } = await c.auth.getSession(); if (!data || !data.session) return; await c.from('activity').insert(batch) } catch (e) { }
   }
-  function pageView() { const id = location.hash.replace('#', '') || 'home'; if (id === lastPage) return; lastPage = id; log('page', id) }
+  function pageView() { const id = location.hash.replace('#', '') || 'home'; if (!/^[a-z0-9-]{1,60}$/i.test(id)) return; /* only page names: never sign-in tokens or other data after # */ if (id === lastPage) return; lastPage = id; log('page', id) }
   addEventListener('hashchange', pageView);
   D.addEventListener('click', e => {
     const t = e.target; if (!t || !t.closest) return;
