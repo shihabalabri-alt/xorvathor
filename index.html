@@ -177,8 +177,8 @@ code{background:#f2f1f7;border-radius:4px;padding:1px 6px;font-size:13px}
 @keyframes gsh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @media (max-width:860px){.gamebox canvas{height:360px}.gHud{padding:10px 12px}.gHud b{font-size:14px}.gTitle{font-size:34px}.gHold{width:100%;flex-direction:row;align-items:center}.gHold .gEn{flex:1}.gOpt{padding:11px 12px;font-size:14px}}
 @media (max-width:860px){
- #side{position:fixed;left:-270px;z-index:30;transition:left .25s;box-shadow:0 0 40px rgba(0,0,0,.15)}
- #side.open{left:0}
+ #side{position:fixed;left:0;transform:translate3d(-272px,0,0);z-index:30;transition:transform .22s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 0 40px rgba(0,0,0,.15);overscroll-behavior:contain}
+ #side.open{transform:none}
  #menuBtn{display:grid;place-items:center}
  .hero{grid-template-columns:1fr}
  .page{padding:24px 16px 70px}
@@ -1314,6 +1314,12 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 .tsChipItem:hover{background:rgba(255,236,214,.07)}
 /* Pro and Max see no ads */
 html[data-plan="pro"] ins.adsbygoogle,html[data-plan="max"] ins.adsbygoogle,html[data-plan="pro"] .google-auto-placed,html[data-plan="max"] .google-auto-placed{display:none!important}
+
+/* phones and tablets: fit game start screens, no copying of text */
+@media (max-width:640px){.xgOver{padding:16px 14px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.xgOver p{font-size:13.5px;line-height:1.45}.xgOverIn{margin:0 auto}.gOverlay{padding:16px 14px;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}.gOverlay p{font-size:13.5px;line-height:1.45}.gOverlay h1,.gOverlay h2,.gOverlay .gTitle{font-size:32px!important;margin:0 0 6px}}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,canvas,a{-webkit-user-drag:none}
 </style>
 <script>
 /* v30: Kiln designs the look of the site ("make the site purple", "make it neon", "design the site for me", "make the text bigger").
@@ -4528,6 +4534,8 @@ function bind(){const cv=$('mcCv'),inp=$('mcChatIn');
  /* touch screens */
  const touchOn=()=>{lastTouch=performance.now();if(!S.touch){S.touch=true;$('mc').classList.add('touch')}};
  if(matchMedia('(pointer:coarse)').matches){S.touch=true;$('mc').classList.add('touch')}
+ if(navigator.maxTouchPoints>0&&(matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>1&&/iPad|Macintosh/.test(navigator.userAgent))){S.touch=true;$('mc').classList.add('touch')}
+ $('mc').addEventListener('touchstart',()=>touchOn(),{capture:true,passive:true});$('mc').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchOn()},true);
  const aimAt=t=>{const r=cv.getBoundingClientRect();FL.mx=t.clientX-r.left;FL.my=t.clientY-r.top};
  let tl=null;cv.addEventListener('touchstart',e=>{touchOn();if(S.screen!=='play')return;if(CH.open){closeChat(true);return}const t=e.changedTouches[0];tl={x:t.clientX,y:t.clientY,id:t.identifier};if(S.dim<=2)aimAt(t)},{passive:true});
  cv.addEventListener('touchmove',e=>{lastTouch=performance.now();if(!tl)return;for(const t of e.changedTouches)if(t.identifier===tl.id){if(S.dim<=2)aimAt(t);else{turnYaw((t.clientX-tl.x)*.006*S.sens);S.pitch=clampPitch(S.pitch-(t.clientY-tl.y)*.006*S.sens)}tl.x=t.clientX;tl.y=t.clientY}e.preventDefault()},{passive:false});
@@ -16745,5 +16753,6 @@ window.TESSERRA={sb,show,hide,signIn,signOut,profile:()=>prof,open:()=>open,gate
 })();
 
 </script>
+<script>/* text on the site can't be copied (typing boxes still work) */(()=>{const ok=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');for(const ev of['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(ev,e=>{if(!ok(e.target))e.preventDefault()},true);document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acx]$/i.test(e.key)&&!ok(e.target)){e.preventDefault()}},true)})()</script>
 </body>
 </html>

@@ -20,7 +20,7 @@ html.pd ::-webkit-scrollbar{width:10px;height:10px}
 html.pd ::-webkit-scrollbar-thumb{border-radius:10px;border:2px solid transparent;background-clip:padding-box}
 html.pd ::-webkit-scrollbar-track{background:transparent}
 #pdIntro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#12082e,#020107 70%);transition:opacity .6s,visibility .6s;cursor:pointer}
-#pdIntro.gone{opacity:0;visibility:hidden}
+#pdIntro.gone{opacity:0;visibility:hidden;pointer-events:none}
 #pdIntro b{font:700 min(26vw,220px)/1 "Unbounded",Inter,sans-serif;letter-spacing:-.04em;background:linear-gradient(90deg,#7ff3ff,#a98bff,#ff8de1,#ffe58a,#7ff3ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pdHolo 2.4s linear infinite;filter:drop-shadow(0 0 30px rgba(160,130,255,.55))}
 #pdIntro small{position:absolute;bottom:14vh;left:0;right:0;text-align:center;font:600 13px/1 Inter,sans-serif;letter-spacing:.42em;color:#bfb6ff;text-transform:uppercase}
 @keyframes pdHolo{to{background-position:300% 0}}
