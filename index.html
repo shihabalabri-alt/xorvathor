@@ -1170,8 +1170,8 @@ html[data-plan="max"] ::selection{background:#3f3480}
 .xgPad button.xgHint{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a,0 0 18px rgba(255,184,61,.7);animation:xgHint .8s ease-in-out infinite alternate}
 @keyframes xgHint{to{box-shadow:0 0 0 2px #ffd27a,0 0 4px rgba(255,184,61,.3)}}
 .tag.xgTagMax{background:#221c47;color:#c3b8ff}
-#navList a.nav[data-id="hyperpush"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="hyper-beat"]::after,#navList a.nav[data-id="hyper-garden"]::after,#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after,#navList a.nav[data-id="fourfold-siege"]::after,#navList a.nav[data-id="craft"]::after,#navList a.nav[data-id="tesseract-tower"]::after,#navList a.nav[data-id="cell-breaker"]::after,#navList a.nav[data-id="pin-cell"]::after,#navList a.nav[data-id="hyperpool"]::after,#navList a.nav[data-id="slice-sculptor"]::after,#navList a.nav[data-id="polytope-storm"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
-#navList a.nav[data-id="hyperpush"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="hyper-beat"]::after,#navList a.nav[data-id="hyper-garden"]::after,#navList a.nav[data-id="tesseract-tower"]::after,#navList a.nav[data-id="cell-breaker"]::after,#navList a.nav[data-id="pin-cell"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
+#navList a.nav[data-id="hyperdrift-rally"]::after,#navList a.nav[data-id="hyperpush"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="hyper-beat"]::after,#navList a.nav[data-id="hyper-garden"]::after,#navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after,#navList a.nav[data-id="fourfold-siege"]::after,#navList a.nav[data-id="craft"]::after,#navList a.nav[data-id="tesseract-tower"]::after,#navList a.nav[data-id="cell-breaker"]::after,#navList a.nav[data-id="pin-cell"]::after,#navList a.nav[data-id="hyperpool"]::after,#navList a.nav[data-id="slice-sculptor"]::after,#navList a.nav[data-id="polytope-storm"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
+#navList a.nav[data-id="hyperdrift-rally"]::after,#navList a.nav[data-id="hyperpush"]::after,#navList a.nav[data-id="w-drift"]::after,#navList a.nav[data-id="tessera-merge"]::after,#navList a.nav[data-id="hyper-beat"]::after,#navList a.nav[data-id="hyper-garden"]::after,#navList a.nav[data-id="tesseract-tower"]::after,#navList a.nav[data-id="cell-breaker"]::after,#navList a.nav[data-id="pin-cell"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
 #navList a.nav[data-id="slice-diver"]::after,#navList a.nav[data-id="orbit-zero"]::after,#navList a.nav[data-id="hypersnake"]::after,#navList a.nav[data-id="fourfold-siege"]::after,#navList a.nav[data-id="craft"]::after,#navList a.nav[data-id="hyperpool"]::after,#navList a.nav[data-id="slice-sculptor"]::after,#navList a.nav[data-id="polytope-storm"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
 /* v49: game upgrades */
 .xgOver{align-items:stretch;justify-content:flex-start}
@@ -1370,6 +1370,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 
 </script>
 <link rel="stylesheet" href="themes.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <script>try{if(!localStorage.getItem('tesserra-profile')&&!localStorage.getItem('tesserra_user')&&!navigator.webdriver){document.documentElement.classList.add('tsWait');setTimeout(function(){document.documentElement.classList.remove('tsWait')},20000)}}catch(e){}</script>
@@ -2340,6 +2341,20 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   </div>
 </section>
 
+<section class="page" id="p-hyperdrift-rally">
+  <span class="tag amber">Pro game · New · Racing in 4D</span>
+  <h1>Hyperdrift Rally</h1>
+  <p class="lead">Hover racing through four dimensions. In some places two roads share the very same spot in our world, one ana and one kata, and you switch between them by moving through W.</p>
+  <div class="xgRoot" data-xg="rally"></div>
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="info"><h3>The road has a W</h3><p>Every piece of road sits at a height in the fourth dimension. Press Q and E to move your car through W and stay on it. If you lose the road's W, you fall out of our world and lose time.</p></div>
+    <div class="info"><h3>Ghost roads</h3><p>Roads you are not on float as glowing ghosts: above you if they are ana (+W, gold), below you if they are kata (−W, cyan). Ghost roads hide boost pads and barriers. Take them if you dare.</p></div>
+    <div class="info"><h3>W-gates and drifting</h3><p>Fly through a W-gate at its own W for a big boost; the W ruler shows where it is. Hold Shift while turning to drift, and let go for a speed burst.</p></div>
+    <div class="info"><h3>8 tracks, 3 cars</h3><p>From Muscat Loop to the Hyperion Final. Beat three rivals over 3 laps, earn up to 3 stars on each track, and unlock the Dhow and the Khanjar.</p></div>
+  </div>
+</section>
+
 <section class="page" id="p-hyper-garden">
   <span class="tag amber">Pro game · Relax</span>
   <h1>Hyper Garden</h1>
@@ -2389,6 +2404,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <section class="page" id="p-max-10"><div class="acRoot"></div></section>
 <script src="games4d.js" defer></script>
 <script src="games4d-plus.js" defer></script>
+<script type="module" src="games-rally.js"></script>
 <script src="themes.js" defer></script>
 <script src="admin.js" defer></script>
 <script src="ux.js" defer></script>
@@ -2746,6 +2762,7 @@ const svg=(n)=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
 const NAV=[
  ['Overview',[['home','Home','home'],['basics','The basics','seed'],['what-is-4d','What is 4D','info']]],
  ['Games',[['arcade','Game Hall: all games','star'],['game','W-Scanner (free)','game'],['world','4D practice world','globe']]],
+ ['New 4D games',[['hyperdrift-rally','Hyperdrift Rally','dir']]],
  ['Puzzle and brain',[['tessera-merge','Tessera Merge','grid']]],
  ['Action and speed',[['slice-diver','Slice Diver','flip'],['hypersnake','Hypersnake','game']]],
  ['Explore and build',[['craft','XorCraft','blocks'],['w-drift','W-Drift maze','net'],['orbit-zero','Orbit Zero','planet']]],
@@ -3304,7 +3321,7 @@ window.LAB_WORLD={land:wLand,state:()=>({p:WP.slice(),f:WF.slice(),pitch:wPitch,
  objects:()=>WOBJ.map(o=>({t:o.t,c:o.c.slice(),s:o.s.slice(),h:!!o.h})),gap:p=>wSdf(p),reset:wResetPos};
 
 /* ---------------- router ---------------- */
-const PAGES=['home','basics','what-is-4d','pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','max-1','max-2','max-3','max-4','max-5','max-6','max-7','max-8','max-9','max-10','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','w-drift','slice-diver','orbit-zero','hypersnake','tessera-merge','hyper-garden','fourfold-siege','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
+const PAGES=['home','hyperdrift-rally','basics','what-is-4d','pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','max-1','max-2','max-3','max-4','max-5','max-6','max-7','max-8','max-9','max-10','lesson-1','lesson-2','lesson-3','lesson-4','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','make-4d','craft','world','game','arcade','w-drift','slice-diver','orbit-zero','hypersnake','tessera-merge','hyper-garden','fourfold-siege','lab','exercises','quiz','shapes','facts','glossary','pricing','prefs'];
 function route(){let id=location.hash.replace('#','');const OLD={'shadow-lock':'arcade','fold-runner':'arcade','hyperpush':'arcade','hyper-beat':'arcade','hyperpool':'arcade','tesseract-tower':'arcade','cell-breaker':'arcade','slice-sculptor':'arcade','pin-cell':'arcade','polytope-storm':'arcade'};if(OLD[id]){id=OLD[id];try{history.replaceState(null,'','#'+id)}catch(e){}}if(!PAGES.includes(id))id='home';stopSpeak();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
  document.querySelectorAll('.nav').forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on){const sd=$('side'),r=a.getBoundingClientRect(),q=sd.getBoundingClientRect();if(r.height&&(r.top<q.top+50||r.bottom>q.bottom-10))sd.scrollTop+=r.top-q.top-q.height/2}});
@@ -16674,7 +16691,7 @@ chip();if(!prof&&!skip)show();H.classList.remove('tsWait');
    A new account has 2 days of everything (the trial). After that the free plan opens lessons 1 to 4, the basics, the lab,
    XorCraft and the W-Scanner game; the rest shows a lock and the way to Pro. */
 const DAY=864e5,TRIAL_DAYS=2;
-const LOCK=new Set(['pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','w-drift','tessera-merge','hyper-garden']);
+const LOCK=new Set(['hyperdrift-rally','pro-1','pro-2','pro-3','pro-4','pro-5','pro-6','pro-7','pro-8','pro-9','pro-10','pro-11','lesson-5','lesson-6','lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13','lesson-14','lesson-15','lesson-16','exercises','quiz','world','w-drift','tessera-merge','hyper-garden']);
 const MAXONLY=new Set(['max-1','max-2','max-3','max-4','max-5','max-6','max-7','max-8','max-9','max-10','slice-diver','orbit-zero','hypersnake','fourfold-siege','craft']);
 function upd(o){if(!prof)return;Object.assign(prof,o);try{localStorage.setItem(KEY,JSON.stringify(prof))}catch(e){}}
 async function sbGoogle(tok){try{const c=await sb();if(!c)return;const{data,error}=await c.auth.signInWithIdToken({provider:'google',token:tok});

@@ -153,7 +153,7 @@
       ol.innerHTML = rows.map((r, i) => '<li class="' + (r.me ? 'me' : '') + '"><span>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><b>' + esc(r.name) + (r.me ? ' (you)' : '') + '</b><i>' + Number(r.score).toLocaleString() + '</i></li>').join('')
     }
     function overlay(inner, goLabel, boardMode) {
-      over.innerHTML = '<div class="xgOverIn"><div class="xgMain"><div class="xgTier">' + (cfg.tier === 'max' ? 'MAX GAME' : 'PRO GAME') + '</div>' + inner +
+      over.innerHTML = '<div class="xgOverIn"><div class="xgMain"><div class="xgTier">' + (cfg.tier === 'max' ? 'MAX GAME' : cfg.tier === 'free' ? 'FREE GAME' : 'PRO GAME') + '</div>' + inner +
         '<div class="xgBtns"><button type="button" class="btn pri xgGo">' + goLabel + '</button>' + (cfg.noDaily ? '' : '<button type="button" class="btn xgDaily" title="The same game for every player today">📅 Daily challenge</button>') + '</div><div class="xgMsg" role="status"></div></div>' +
         '<div class="xgSide"><div class="xgBoard"><div class="xgTabs"><button type="button" data-m="normal">🌍 World top 10</button>' + (cfg.noDaily ? '' : '<button type="button" data-m="daily">📅 Today</button>') + '</div><ol class="xgList"></ol></div>' + medalsHtml() + '</div></div>';
       over.hidden = false;
