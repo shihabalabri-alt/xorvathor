@@ -188,6 +188,7 @@ code{background:#f2f1f7;border-radius:4px;padding:1px 6px;font-size:13px}
  #crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
  #stopAll{padding:6px 9px!important;font-size:12px!important}
 }
+#stopAll[hidden]{display:none!important}
 #mc{position:fixed;inset:0;z-index:1000;background:#000;font-family:'VT323',monospace;color:#fff;user-select:none;-webkit-user-select:none;overflow:hidden}
 #mc.mc-hidden{display:none}
 #mc .mc-off{display:none!important}
@@ -1390,7 +1391,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
     <div class="pill hide-sm" id="progPill">0 of 16 lessons done</div>
     <div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
       <select id="rate" aria-label="Reading speed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select></div>
-    <button class="btn" id="stopAll" style="padding:6px 12px;font-size:13px">Stop reading</button>
+    <button class="btn" id="stopAll" hidden style="padding:6px 12px;font-size:13px">Stop reading</button>
     <button class="btn pri" id="aiBtn" style="padding:6px 12px;font-size:13px" aria-label="Open Kiln"><svg viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Ask Kiln</span></button>
     <button class="btn" id="langBtn" style="padding:6px 12px;font-size:13px" aria-label="Change the language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span id="langBtnTxt" data-notr>English</span></button>
   </header>
@@ -2815,6 +2816,8 @@ function speak(card,btn,queue){const L=window.LAB_I18N;if(!canSpeak&&!(L&&L.hasT
   if(i===parts.length-1){u.onend=fin;u.onerror=fin}speechSynthesis.speak(u)})}
 function addSpeakers(root=document){root.querySelectorAll('.info').forEach(card=>{if(card.querySelector(':scope > .spk'))return;const b=document.createElement('button');b.className='spk';b.title='Listen';b.setAttribute('aria-label','Read this aloud');b.innerHTML=svg('spk');b.onclick=e=>{e.stopPropagation();speak(card,b)};card.prepend(b)})}
 $('stopAll').onclick=stopSpeak;
+/* v51: the Stop reading button only shows while something is being read aloud */
+(()=>{const b=$('stopAll');if(!b)return;const chk=()=>{let on=false;try{on=!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))}catch(e){}if(!on)on=[...document.querySelectorAll('audio')].some(a=>!a.paused&&!a.ended&&a.currentTime>0);b.hidden=!on};chk();setInterval(chk,400)})();
 function addPageListen(){document.querySelectorAll('.page').forEach(p=>{const lead=p.querySelector('.lead');if(!lead||p.querySelector('.listenAll'))return;
  const b=document.createElement('button');b.className='btn listenAll';b.style.marginBottom='20px';b.innerHTML=svg('spk')+'Listen to this page';
  b.onclick=()=>{const cards=[...p.querySelectorAll('.info')];if(!cards.length)return;const[f,...rest]=cards;speak(f,f.querySelector('.spk'),rest)};lead.after(b)})}
