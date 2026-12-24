@@ -808,6 +808,68 @@ html.space #toast{box-shadow:0 0 0 1px #5a4636,0 10px 30px rgba(0,0,0,.5)}
 .gGhost{color:var(--ink)!important;border-color:#4a3a2c}
 .wpg.w4 .wpl,.wpg.w4 button{color:var(--amber)}
 
+/* ---- W-Scanner v3: the Falaj Observatory console (brass, sandstone and a phosphor scope; the skin sets --gsB and --gsS) ---- */
+#p-game{--gsB:#c9a24a;--gsS:#5fe6cc}
+#p-game .gamebox{background:#06070d;border:1px solid #5b4622;border-radius:18px;box-shadow:0 0 0 4px #171109,0 0 0 5px #5e4620,0 20px 44px rgba(0,0,0,.5);margin:12px 0 16px}
+#p-game .gamebox canvas{height:540px}
+#p-game .gHud{padding:9px 12px;gap:6px;align-items:flex-start;justify-content:flex-start}
+#p-game .gHud>div{background:linear-gradient(#1d170e,#110d08);border:1px solid #4b391b;border-radius:9px;padding:4px 10px 5px;min-width:62px;box-shadow:inset 0 1px 0 rgba(255,220,150,.08)}
+#p-game .gHud .gl{color:#a8895a;font-size:9px;letter-spacing:.18em}
+#p-game .gHud b{color:#f3e3c2;font-size:15.5px;font-weight:600}
+#p-game .gSnd{pointer-events:auto;margin-left:auto;width:38px;height:38px;border-radius:9px;border:1px solid #4b391b;background:linear-gradient(#1d170e,#110d08);font-size:16px;cursor:pointer;line-height:1}
+#p-game .gOverlay{background:radial-gradient(ellipse at 50% 28%,rgba(34,26,14,.94),rgba(5,5,9,.97));color:#e9dcc3;padding:22px 26px;overflow-y:auto}
+#p-game .gOverlay p{color:#cdbb9c;font-size:14px;max-width:580px}
+#p-game .gOverlay p b,#p-game .gKeys b{color:#f6e7c6}
+#p-game .gTitle{font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;letter-spacing:.14em;color:#f6e7c6;font-size:50px;font-weight:600;margin:2px 0 8px;text-shadow:0 2px 0 #3a2a10,0 0 26px rgba(201,162,74,.25)}
+#p-game .gTitle span{color:var(--gsB)}
+#p-game .gsKicker{font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#b8975e}
+#p-game .gsRank{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:0 0 10px;font:12px 'JetBrains Mono',monospace;color:#bfa77c}
+#p-game .gsRank b{color:var(--gsB);font:600 14px Inter,sans-serif;letter-spacing:.04em}
+#p-game .gsRank i,#p-game .gfRank i{display:inline-block;width:150px;height:6px;border-radius:3px;background:#2a2112;overflow:hidden}
+#p-game .gsRank em,#p-game .gfRank em{display:block;height:100%;background:linear-gradient(90deg,var(--gsB),var(--gsS))}
+#p-game .gsModes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 8px}
+#p-game .gGhost{background:rgba(20,15,9,.6);color:#f0e2c4!important;border-color:#5b4622}
+#p-game .gGhost:hover{border-color:var(--gsB)}
+#p-game .gsLink{background:none;border:0;color:var(--gsB);text-decoration:underline;font-size:13px;cursor:pointer;margin:0 0 10px}
+#p-game .gsSkins,#p-game .gsMedals{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 8px}
+#p-game .gsL{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#a8895a;margin-right:4px}
+#p-game .gsSkin{width:30px;height:30px;border-radius:50%;border:2px solid #4b391b;cursor:pointer;padding:0}
+#p-game .gsSkin.on{border-color:#f6e7c6;box-shadow:0 0 0 2px var(--gsB)}
+#p-game .gsSkin.lock{opacity:.3;cursor:not-allowed;filter:grayscale(.7)}
+#p-game .gsMedal{font-size:16px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#15110b;border:1px solid #3a2c15;filter:grayscale(1);opacity:.35}
+#p-game .gsMedal.got{filter:none;opacity:1;border-color:var(--gsB)}
+#p-game .gKeys{color:#9c8664;font-size:12px;margin:4px 0 0}
+#p-game .gFinal{font-size:14.5px;line-height:1.6;margin:0 0 16px;color:#e2d3b6}
+#p-game .gfScore{font:600 46px 'Palatino Linotype',Palatino,Georgia,serif;color:var(--gsB);line-height:1.1}
+#p-game .gfTag{font:600 12px 'JetBrains Mono',monospace;color:var(--gsS);letter-spacing:.1em;margin-bottom:4px}
+#p-game .gfLine b{color:#f6e7c6}
+#p-game .gfRank{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0 0;font:12px 'JetBrains Mono',monospace;color:#bfa77c}
+#p-game .gfRank span:first-child{color:var(--gsB);font:600 14px Inter,sans-serif}
+#p-game .gfMed{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#p-game .gfMed span{border:1px solid var(--gsB);border-radius:8px;padding:3px 10px;background:#1a140b;color:#f6e7c6;font-size:13px}
+#p-game .gOpts{grid-template-columns:repeat(2,1fr)}
+#p-game .gOpts.six{grid-template-columns:repeat(3,1fr)}
+#p-game .gOpt{background:linear-gradient(#1d170e,#120e09);border:1px solid #4b391b;color:#f0e2c4;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,220,150,.06)}
+#p-game .gOpt:hover:not(:disabled){border-color:var(--gsB);background:linear-gradient(#271e11,#17110a)}
+#p-game .gOpt kbd{background:#2a2112;color:var(--gsB);border:1px solid #4b391b}
+#p-game .gOpt small{display:block;color:#a8895a;font-size:11px;font-weight:400;margin-top:1px}
+#p-game .gOpt.ok{background:linear-gradient(#0f2a22,#0b1d18);border-color:#5fd6a8;color:#9ff0cf}
+#p-game .gOpt.no{background:linear-gradient(#2e1312,#1e0d0c);border-color:#f08a80;color:#ffb3aa}
+#p-game .gOpt:disabled{opacity:1}
+#p-game .gOpts.dim{opacity:.3;pointer-events:none}
+#p-game .gOpts.atlas{grid-template-columns:repeat(4,1fr);gap:7px}
+#p-game .gOpts.atlas .gOpt{padding:9px 11px;font-size:13.5px}
+#p-game .gOpts.atlas .gOpt.cur{border-color:var(--gsS);color:var(--gsS)}
+#p-game .gOpts.atlas .gOpt:disabled{opacity:.4}
+#p-game .gAtBar{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:3px}
+#p-game.gAtl #gHold{opacity:.45}
+#p-game .gHold{background:linear-gradient(#1d170e,#120e09);border-color:#4b391b;color:#f0e2c4}
+#p-game .gHold.on{border-color:var(--gsS);color:var(--gsS);background:#0c1a17}
+#p-game .gWpad kbd{background:#2a2112;color:var(--gsB)}
+@media (max-width:860px){#p-game .gamebox canvas{height:470px}#p-game .gOpts.six,#p-game .gOpts.atlas{grid-template-columns:1fr 1fr}#p-game .gAtBar{grid-template-columns:1fr 1fr}#p-game .gWpad .gHold{min-height:54px}}
+@media (max-width:640px){#p-game .gHud{gap:4px;padding:7px 8px}#p-game .gHud>div{min-width:0;padding:3px 7px 4px}#p-game .gHud b{font-size:13px}#p-game .gHud .gl{font-size:8px;letter-spacing:.1em}#p-game .gHbest{display:none}#p-game .gSnd{width:32px;height:32px;font-size:14px}
+ #p-game .gTitle{font-size:34px!important;letter-spacing:.08em}#p-game .gOverlay{padding:14px 14px}#p-game .gOverlay p{font-size:13px}#p-game .gsModes .gBig{padding:9px 14px;font-size:14px}#p-game .gfScore{font-size:36px}#p-game .gKeys{display:none}#p-game #gStart>p{display:none}#p-game .gWpad kbd{display:none}#p-game .gWpad .gHold{justify-content:center;padding:8px 6px}}
+
 /* ---- the banner of XorCraft: the same little world, at night (the dots are stars) ---- */
 .craftHero{color:#fbf1e4;text-shadow:3px 3px #000;background:
  radial-gradient(1.6px 1.6px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 27% 48%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 41% 14%,#fff 50%,transparent 51%),
@@ -1419,7 +1481,7 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
     <button class="lcard" id="homeAi" type="button"><div class="n">ASK</div><div class="t" data-notr>Kiln</div><div class="d">Kiln is the AI of XorVathor. Ask it about 4D or about the world. It explains in easy words, gives examples and quizzes you.</div></button>
     <a class="lcard" href="#craft"><div class="n">PLAY</div><div class="t">XorCraft</div><div class="d">A Minecraft-style block game in 0D, 1D, 2D, 3D and 4D. The 4D world turns by itself while you walk, and a small window shows the hidden fourth direction.</div></a>
     <a class="lcard" href="#world"><div class="n">PLAY</div><div class="t">4D practice world</div><div class="d">Walk inside a 4D world and learn to move through W, step by step.</div></a>
-    <a class="lcard" href="#game"><div class="n">PLAY</div><div class="t">W-Scanner game</div><div class="d">Name the 4D object from its slices before it leaves our space.</div></a>
+    <a class="lcard" href="#game"><div class="n">PLAY</div><div class="t">W-Scanner game</div><div class="d">Sweep through W, read the slices and name 16 real 4D objects. Ranks, skins, medals and a daily challenge.</div></a>
     <a class="lcard" href="#make-4d"><div class="n">BUILD</div><div class="t">How to make 4D</div><div class="d">Draw a tesseract by hand, with math, with code, or with straws.</div></a>
     <a class="lcard" href="#exercises"><div class="n">PRACTICE</div><div class="t">Exercises</div><div class="d">Count, predict and calculate your way through 4D.</div></a>
     <a class="lcard" href="#shapes"><div class="n">RESOURCES</div><div class="t">Shape library</div><div class="d">All six regular 4D shapes, live and rotating.</div></a>
@@ -2233,9 +2295,9 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 
 <!-- ================= GAME ================= -->
 <section class="page" id="p-game">
-  <span class="tag amber">Play</span>
+  <span class="tag amber">Play · free</span>
   <h1>W-Scanner</h1>
-  <p class="lead">A 4D object is hiding in the fourth direction, W. It stays still. Your scanner shows only the 3D slice at your own W, and you move that W yourself. Find the object, read its slices, and name it before time runs out.</p>
+  <p class="lead">Night falls over the Falaj Observatory. A 4D object hides somewhere along W, the fourth direction, and it stays perfectly still. Your scanner shows only the 3D slice at your own W, and only you can move that W. Sweep through the object, read how its slices grow, change and vanish, and name it before your time and W fuel run out.</p>
   <div class="gamebox">
     <canvas id="gCv"></canvas>
     <div class="gHud">
@@ -2243,19 +2305,29 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
       <div><span class="gl">ROUND</span><b id="gRound">0</b></div>
       <div><span class="gl">STREAK</span><b id="gStreak">×1.0</b></div>
       <div><span class="gl">LIVES</span><b id="gLives">● ● ●</b></div>
-      <div><span class="gl">BEST</span><b id="gBest">0</b></div>
+      <div class="gHbest"><span class="gl">BEST</span><b id="gBest">0</b></div>
+      <button type="button" class="gSnd" id="gSnd" aria-label="Sound on or off (M)" title="Sound on or off (M)">🔊</button>
     </div>
     <div class="gOverlay" id="gStart">
+      <div class="gsKicker">Falaj Observatory · 4D survey console</div>
       <div class="gTitle">W<span>-</span>SCANNER</div>
-      <p>A 4D object sits still somewhere along W, the fourth direction. You see only the 3D slice at your W. Nothing moves in W unless you move: hold <b>E</b> to go up in W and <b>Q</b> to go down. Watch the slice appear, change shape and vanish as you pass through the object.</p>
-      <p>Pick what it is from four choices. Your W fuel and your time are limited each round, so plan your moves. A sonar ping shows where in W the object sits, but you have only a few.</p>
-      <div class="gKeys">Keys: hold <b>Q</b> / <b>E</b> (or <b>↓</b> / <b>↑</b>) to move your W · <b>Space</b> sonar ping · <b>1–4</b> answer · drag to orbit</div>
-      <button class="btn pri gBig" id="gStartBtn">Start scanning</button>
+      <div class="gsRank" id="gsRank"></div>
+      <p>A 4D object sits still somewhere along W. You see only the 3D slice at your W, and nothing moves in W unless you move: hold <b>E</b> to go up in W and <b>Q</b> to go down. Watch the slice appear, change shape and vanish, then pick what the object is. Sixteen real 4D objects to discover, from the tesseract to the spheritorus.</p>
+      <div class="gsModes">
+        <button class="btn pri gBig" id="gStartBtn">Start scanning</button>
+        <button class="btn gBig gGhost" id="gDailyBtn">📅 Daily challenge</button>
+        <button class="btn gBig gGhost" id="gAtlasBtn">🔭 Atlas · practice</button>
+      </div>
+      <button type="button" class="gsLink" id="gTutBtn">How to play: replay the tutorial</button>
+      <div class="gsSkins" id="gsSkins"></div>
+      <div class="gsMedals" id="gsMedals"></div>
+      <div class="gKeys">Keys: hold <b>Q</b> / <b>E</b> (or <b>↓</b> / <b>↑</b>) to move your W · <b>Space</b> sonar · <b>1–6</b> answer · <b>Enter</b> next · <b>M</b> sound · drag to orbit</div>
     </div>
     <div class="gOverlay hidden" id="gOver">
+      <div class="gsKicker">Scan report</div>
       <div class="gTitle" style="font-size:34px">Scanner offline</div>
       <div class="gFinal" id="gFinal"></div>
-      <div class="row" style="justify-content:center"><button class="btn pri gBig" id="gAgain">Play again</button><a class="btn gBig gGhost" href="#lesson-4">Review slices</a></div>
+      <div class="row" style="justify-content:center"><button class="btn pri gBig" id="gAgain">Play again</button><button class="btn gBig gGhost" id="gMenuBtn">Menu</button><a class="btn gBig gGhost" href="#lesson-4">Review slices</a></div>
     </div>
   </div>
   <div class="gCtrl">
@@ -2264,10 +2336,10 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
   </div>
   <h2>Field guide</h2>
   <div class="grid2">
-    <div class="info"><h3>How the scanner works</h3><p>The object stays still. You move through W, the fourth direction, and the scanner shows the 3D slice of the object at your W, like a Flatlander moving up and down through a sphere in lesson 2. The W gauge on the left shows your W. Each move uses W fuel, and the fuel bar at the bottom shows what is left this round. A sonar ping marks on the gauge the part of W where the object is.</p></div>
-    <div class="info"><h3>Scoring</h3><p>A correct answer is worth 100 points, plus up to 150 more the faster you answer and up to 50 more for W fuel you did not use. Every correct answer in a row adds 10 percent to your multiplier. A wrong answer or running out of time costs one of your three lives. Every third correct answer in a row gives you one more sonar ping. Later rounds give less time and less fuel, and the object hides farther from W = 0.</p></div>
-    <div class="info"><h3>Spotting the smooth ones</h3><p>The hypersphere is perfectly smooth. Its slice is always a round ball: biggest at its middle in W, smaller as you move away. The 600-cell and 120-cell are nearly round too, but they're made of many straight edges. The 600-cell's slices are built from small triangles, and the 120-cell's are the busiest of all.</p></div>
-    <div class="info"><h3>Spotting the simple ones</h3><p>The 5-cell has only 5 corners, so its slices are simple, with very few edges. A straight-on tesseract gives a cube that suddenly appears and stays the same size as you move. The 16-cell starts as a point, grows into an octahedron and shrinks again. The 24-cell sits in between, with medium-busy slices.</p></div>
+    <div class="info"><h3>How the scanner works</h3><p>The object stays still. You move through W, the fourth direction, and the round scope shows the true 3D slice of the object at your W, like a Flatlander moving up and down through a sphere in lesson 2. The W gauge on the left shows your W. Each move uses W fuel (the water bar), and the clock is the sand bar. A sonar ping marks on the gauge the part of W where the object is. The film strip at the bottom keeps the slice at every quarter step of W you have passed through, and its line shows how big each slice was.</p></div>
+    <div class="info"><h3>Scoring, streaks and ranks</h3><p>A correct answer is worth 100 points, plus up to 150 more the faster you answer, up to 50 more for W fuel you did not use, and 40 more if you did not use the sonar. Every correct answer in a row adds 10 percent to your multiplier. Streak rewards: every 3 in a row gives a sonar ping, 5 makes your fuel tank bigger, 7 gives a life, 10 gives 500 points. Your points also count as XP: six ranks, from Apprentice scanner to Hyper-navigator, unlock new objects and new scanner skins. Later rounds tilt the objects in 4D, hide them farther away in W, and give six choices.</p></div>
+    <div class="info"><h3>Read the size line</h3><p>The line on the film strip is the best clue. A hypersphere's line is a round arch. A spherical cone or a cubic pyramid goes up or down in a straight line. A tesseract, spherinder, cubinder or torus prism seen straight on is flat: the slice appears suddenly and keeps its size. Duoprisms and the duocylinder make prisms and cylinders that get longer or shorter.</p></div>
+    <div class="info"><h3>Read the slice itself</h3><p>The 5-cell has only 5 corners, so its slices have very few edges. The 16-cell grows from a point into an octahedron. The 24-cell has medium-busy slices, the 600-cell's are covered in small triangles, and the 120-cell's are the busiest of all. Ring shapes, the spheritorus and the torus prism, give doughnuts. The daily challenge is the same 10 objects for every player, and the Atlas lets you study any object you have unlocked with no clock and no fuel limit.</p></div>
   </div>
 </section>
 
@@ -2282,56 +2354,56 @@ window.KILN_LOOK={apply,parse,surprise,current:()=>cur,size:()=>size,names:NAMES
 <section class="page" id="p-slice-diver">
   <span class="tag xgTagMax">Max game</span>
   <h1>Slice Diver</h1>
-  <p class="lead">Dive down a tunnel full of real 4D objects, drawn live on your graphics card. You see only their 3D slice. Shift your W and they grow, shrink and vanish.</p>
+  <p class="lead">Dive through five zones of Oman, past live slices of all six regular 4D shapes. Shift your W and every crystal grows, shrinks or vanishes.</p>
   <div class="xgRoot" data-xg="diver"></div>
   <h2>How it works</h2>
   <div class="grid2">
-    <div class="info"><h3>Every object is 4D</h3><p>The hyperspheres, tesseracts, duocylinders and spheritori in the tunnel are true four-dimensional shapes, spinning in the XW plane. The screen shows the 3D slice of each one at your W, so they change shape as they turn and as you move.</p></div>
-    <div class="info"><h3>Dodging through W</h3><p>A hypersphere is biggest at its own W and shrinks to nothing a little way off. Move your W away from an object's W and its slice gets smaller, then disappears. You fly straight through the place where it was.</p></div>
-    <div class="info"><h3>Phase walls</h3><p>Red phase walls fill the whole tunnel, so you can't steer around them. They are thin in W, so shift your W outside the red band on the gauge and they vanish. Each one you pass through is worth 250 points.</p></div>
-    <div class="info"><h3>The W gauge</h3><p>The bar on the right shows the W range each object fills in the next 30 metres: grey for objects, red for walls and gold dots for orbs. The triangle is your W. Keep it in the gaps and on the gold.</p></div>
+    <div class="info"><h3>Every crystal is 4D</h3><p>Each obstacle is a true slice of a regular 4D shape (5-cell, tesseract, 16-cell, 24-cell, 120-cell, 600-cell) at your W. Hits are checked against the real 4D shape, so a near miss in W is really a miss.</p></div>
+    <div class="info"><h3>Dodging through W</h3><p>Hold Q or E to change W. Move away from a shape's W and its slice shrinks, then disappears, and you fly straight through. Near misses and phasing through score bonus points.</p></div>
+    <div class="info"><h3>Zones and guardians</h3><p>Five zones, from Muscat Night to the Zero Core, each with its own colours and shapes. Each ends with a giant guardian: find the W where its slice opens a gap. Mashrabiya phase gates only let you through inside their W window.</p></div>
+    <div class="info"><h3>Power-ups and medals</h3><p>Collect hypersphere orbs and four power-ups: shield, magnet, slow and W-sight. A short tutorial teaches the basics, and 10 medals wait for the best divers.</p></div>
   </div>
 </section>
 
 <section class="page" id="p-w-drift">
   <span class="tag amber">Pro game</span>
   <h1>W-Drift</h1>
-  <p class="lead">A maze in four directions. You can only ever see one flat slice of it. Find the three shards and reach the portal before the drift clock runs out.</p>
+  <p class="lead">A falaj labyrinth in four dimensions. You only ever see one flat slice of it. Collect the crystals, find the keys and escape before the djinn catch you.</p>
   <div class="xgRoot" data-xg="wdrift"></div>
   <h2>How it works</h2>
   <div class="grid2">
-    <div class="info"><h3>Slices</h3><p>Each slice is a flat maze in X and Y. A blue triangle in a room is a door up or down in Z. A gold triangle is a door across in W. Use them to jump to another slice.</p></div>
-    <div class="info"><h3>The 4D map</h3><p>The small map shows every slice: Z goes across, W goes up. It shows where you are, which slices hold shards, and the slice with the portal.</p></div>
-    <div class="info"><h3>Phase energy</h3><p>Every jump to another slice uses one point of phase energy. It comes back one point every 2.5 seconds, so plan your route through the fourth dimension.</p></div>
-    <div class="info"><h3>Levels</h3><p>The maze grows from 3 rooms on each side, 81 rooms in all, to 5 on each side: 625 rooms. Each portal you reach adds time to the clock.</p></div>
+    <div class="info"><h3>Slices and doors</h3><p>Each slice is a flat XY maze. Blue stairs move you in Z (Q/E) and gold arches are W doors (R/F). Every W has its own floor colour, so you always know where you are.</p></div>
+    <div class="info"><h3>Keys, crystals and djinn</h3><p>Collect the 3 frankincense crystals to open the spring, and find coloured keys for the locks. The djinn chase you, but each one can never leave its own slice: step into another W to escape.</p></div>
+    <div class="info"><h3>The 4D map</h3><p>The map shows every slice at once, with arrows on the doors that lead in Z and W, so you can plan your route through the fourth dimension.</p></div>
+    <div class="info"><h3>12 levels, 3 stars</h3><p>Mazes grow from 3x3 to 5x5 slices, with sand vents from level 5. Each level gives a star for escaping, one for all the dates and one for beating par without being hit. 10 medals to win.</p></div>
   </div>
 </section>
 
 <section class="page" id="p-orbit-zero">
   <span class="tag xgTagMax">Max game</span>
   <h1>Orbit Zero</h1>
-  <p class="lead">Fly a probe around a 4D star. In four dimensions gravity weakens with the cube of the distance, so no orbit is stable. Keep correcting, and touch every beacon.</p>
+  <p class="lead">Fly a probe around a 4D star. In four dimensions gravity falls off faster than in 3D, so no orbit is stable. Keep correcting, and complete every mission.</p>
   <div class="xgRoot" data-xg="orbit"></div>
   <h2>How it works</h2>
   <div class="grid2">
     <div class="info"><h3>Real 4D physics</h3><p>In our 3D world gravity weakens with the square of the distance, and orbits can last forever. In 4D it weakens with the cube. A tiny push makes an orbit spiral in or fly away, so planets could not exist in a 4D universe.</p></div>
-    <div class="info"><h3>Seeing Z and W</h3><p>The screen shows X and Y, with Z tilted upward. W cannot be shown, so it is a colour: blue for minus W, white for zero, gold for plus W. The gauges on the right show your Z and W and the nearest beacon’s.</p></div>
-    <div class="info"><h3>Catching a beacon</h3><p>A beacon drawn with a solid ring is in your W. A dashed ring is off in W: the label tells you how far. Thrust in W with Q and E until the ring turns solid, then fly into it.</p></div>
-    <div class="info"><h3>Fuel and lives</h3><p>Thrust uses fuel, and each level starts with a full tank. Leftover fuel gives bonus points. Falling into the star or drifting into deep space costs a life.</p></div>
+    <div class="info"><h3>Thrust in four directions</h3><p>Thrust in X, Y, Z and W. W is shown as colour: blue for minus W, white for zero, gold for plus W. Golden W-gates only let you through when your W matches theirs.</p></div>
+    <div class="info"><h3>10 missions</h3><p>Touch beacons, collect fuel cells, dodge mines and 4D asteroids on fixed orbits. After mission 10 comes endless Deep Space.</p></div>
+    <div class="info"><h3>Fuel and Assist</h3><p>Thrust uses fuel. Press C for Assist to make your orbit circular, but it costs fuel too. Run dry and you drift for 15 seconds before you are lost.</p></div>
   </div>
 </section>
 
 <section class="page" id="p-hypersnake">
   <span class="tag xgTagMax">Max game</span>
   <h1>Hypersnake</h1>
-  <p class="lead">Snake on a 5 by 5 by 5 by 5 board: 625 rooms, all 25 slices on screen at once, and eight directions to turn.</p>
+  <p class="lead">A desert serpent on a 5 by 5 by 5 by 5 board: 625 rooms, all 25 slices on screen at once, and eight directions to turn.</p>
   <div class="xgRoot" data-xg="snake"></div>
   <h2>How it works</h2>
   <div class="grid2">
-    <div class="info"><h3>Reading the board</h3><p>The big grid is made of 25 small boards. Boards side by side are one step apart in Z. Boards above and below are one step apart in W. Your slice glows blue, and the slice with food has a pink frame.</p></div>
-    <div class="info"><h3>Eight directions</h3><p>Arrows move in X and Y. Q and E move in Z, to the next board left or right. F and R move in W, to the next board down or up. You can never turn straight back.</p></div>
-    <div class="info"><h3>Your slice</h3><p>On wide screens the big board on the right is your slice. Blue and gold rings mark your body in the slices one step away in Z or W, so you can see what is waiting next door.</p></div>
-    <div class="info"><h3>Food and prisms</h3><p>The line at the bottom tells you how far the food is in each direction. Every 5 meals a rainbow prism appears for a short time: it gives 60 points and cuts your tail by two.</p></div>
+    <div class="info"><h3>Reading the board</h3><p>The big map is made of 25 small boards. Each row is one W and each column one Z. Every W has its own carpet colour, and the next cell glows red if moving into it would kill you.</p></div>
+    <div class="info"><h3>Eight directions</h3><p>Arrows move in X and Y. Q and E move in Z, R and F move in W. Your W changes only when you turn into it, never on its own.</p></div>
+    <div class="info"><h3>10 levels</h3><p>Rocks appear from level 3 and two fruits sit on the board. On levels 1 to 3 the edges are soft bumpers, and a grace beat before any crash gives you time to learn. From level 4 the edges kill.</p></div>
+    <div class="info"><h3>Power-ups</h3><p>Slow, ghost, shrink, double points and the rainbow prism. You have 3 lives, and 10 medals to earn.</p></div>
   </div>
 </section>
 
@@ -3054,107 +3126,319 @@ function initMake(){$('codeTxt').textContent=CODE;$('copyCode').onclick=async()=
  $('coordTbl').innerHTML=h;$('coordTbl').closest('.info').classList.add('no-say-table')}
 
 /* ---------------- W-Scanner game ---------------- */
-/* Nothing moves in W by itself. The 4D object stays still at its place in W; the player moves their own W (Q / E, arrow keys or the
-   buttons), and the picture is the true 3D slice of the object at that W. Each round has limited W fuel and limited time. */
-const GS=['5-cell','tesseract','16-cell','24-cell','600-cell','120-cell','hypersphere'];
-const GN={...NAMES,'hypersphere':'Hypersphere'};
-const GTIP={'5-cell':'Only 5 corners, so its slices have very few edges.','tesseract':'Made of cubes: its slices have flat, boxy faces.','16-cell':'Grows from a point into an octahedron, then shrinks back.','24-cell':'Medium-busy slices, often like an octahedron with its corners cut.','600-cell':'Nearly round, built from lots of small triangles.','120-cell':'The busiest of all: hundreds of edges, nearly round.','hypersphere':'Perfectly smooth: always a round ball, biggest at its middle.'};
-const GWMAX=2,GSPD=.8;
-const G={state:'idle',score:0,lives:3,streak:0,round:0,best:0,name:'',P4:null,F:null,E:null,c:0,w0:-1,w1:1,el:0,lim:12,pw:0,fuel:3,fuelMax:3,sonar:3,sonarOn:false,mv:{up:0,dn:0,kUp:0,kDn:0},revT:0,ok:false,opts:[],yaw:.4,pitch:.38,parts:[],last:0,correct:0,gain:0};
-try{G.best=+(localStorage.getItem('4dlab-wscan-best')||0)}catch(e){}
-const gc=$('gCv'),gx=gc.getContext('2d');let gStars=[];
-let ACX=null;function gTone(f,d=.12,type='sine',v=.05,delay=0){try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();const t=ACX.currentTime+delay,o=ACX.createOscillator(),g=ACX.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ACX.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function gRandRot(){let M=I4();for(let i=0;i<6;i++)M=rotL(M,PLANES[i][1],PLANES[i][2],Math.random()*Math.PI*2);return M}
-function gPool(r){return r<=3?['tesseract','5-cell','16-cell','hypersphere']:r<=7?['tesseract','5-cell','16-cell','hypersphere','24-cell','600-cell']:GS}
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function gHud(){$('gScore').textContent=G.score;$('gRound').textContent=G.round;$('gStreak').textContent='×'+(1+G.streak*.1).toFixed(1);
- $('gLives').textContent=[0,1,2].map(i=>i<G.lives?'●':'○').join(' ');$('gBest').textContent=G.best;
- $('gPeekL').textContent='Sonar · '+G.sonar;$('gHold').disabled=G.state==='scan'&&(G.sonar<=0||G.sonarOn);$('gHold').classList.toggle('on',G.sonarOn&&G.state==='scan')}
-function gOptsRender(){const o=$('gOpts');o.innerHTML='';G.opts.forEach((n,i)=>{const b=document.createElement('button');b.className='gOpt';b.innerHTML=`<kbd>${i+1}</kbd>${GN[n]}`;b.onclick=()=>gAnswer(i);o.appendChild(b)})}
-function gStart(){Object.assign(G,{score:0,lives:3,streak:0,round:0,parts:[],correct:0,pw:0,sonar:3,sonarOn:false});$('gStart').classList.add('hidden');$('gOver').classList.add('hidden');gTone(440,.1);gTone(660,.15,'sine',.05,.08);gNext()}
-function gNext(){G.round++;const pool=gPool(G.round);G.name=pool[Math.floor(Math.random()*pool.length)];
- /* where the object sits in W: at W = 0 in the first rounds, then farther away, so you have to search for it */
- G.c=G.round<=2?0:(Math.random()*2-1)*Math.min(1,.3+G.round*.07);
- if(G.name==='hypersphere'){G.P4=null;G.F=null;G.E=null;G.w0=G.c-1;G.w1=G.c+1}
- else{const sh=getShape(G.name),M=G.round<=2?I4():gRandRot();G.P4=apply(M,sh.V).map(q=>[q[0],q[1],q[2],q[3]+G.c]);G.F=sh.F;G.E=sh.E;const ws=G.P4.map(q=>q[3]);G.w0=Math.min(...ws);G.w1=Math.max(...ws)}
- /* your W stays where you left it: nothing moves in W by itself, not even between rounds */
- G.fuelMax=Math.max(1.6,3.2-G.round*.1);G.fuel=G.fuelMax;G.lim=Math.max(8,15-G.round*.4);G.el=0;G.sonarOn=false;G.state='scan';
- let others=shuffle(pool.filter(s=>s!==G.name));if(others.length<3)others=others.concat(shuffle(GS.filter(s=>s!==G.name&&!others.includes(s))));
- G.opts=shuffle([G.name,...others.slice(0,3)]);gOptsRender();gHud();gTone(220,.25,'triangle',.04)}
-function gAnswer(i){if(G.state!=='scan'||!G.opts[i])return;const pick=G.opts[i];G.ok=pick===G.name;const btns=$('gOpts').querySelectorAll('.gOpt');
- btns.forEach((b,j)=>{b.disabled=true;if(G.opts[j]===G.name)b.classList.add('ok');else if(j===i)b.classList.add('no')});
- if(G.ok){const frac=Math.max(0,1-G.el/G.lim),ff=Math.max(0,G.fuel/G.fuelMax),pts=Math.round((100+150*frac+50*ff)*(1+G.streak*.1));G.score+=pts;G.streak++;G.correct++;G.gain=pts;
-  if(G.streak%3===0)G.sonar=Math.min(5,G.sonar+1);
-  [523,659,784].forEach((f,k)=>gTone(f,.22,'sine',.05,k*.07));gBurst('#5DCAA5');gBurst('#EF9F27')}
- else gMiss();gResolve()}
-function gMiss(){G.lives--;G.streak=0;G.gain=0;gTone(150,.35,'sawtooth',.04);const box=gc.parentElement;box.classList.remove('gShake');void box.offsetWidth;box.classList.add('gShake')}
-function gResolve(){G.state='reveal';G.revT=performance.now();
- if(G.score>G.best){G.best=G.score;try{localStorage.setItem('4dlab-wscan-best',String(G.best))}catch(e){}}gHud()}
-function gSonar(){if(G.state!=='scan'||G.sonar<=0||G.sonarOn)return;G.sonar--;G.sonarOn=true;gTone(880,.12,'sine',.05);gTone(1320,.2,'sine',.035,.1);gHud()}
-function gBurst(c){for(let i=0;i<40;i++){const a=Math.random()*7,s=1+Math.random()*4;G.parts.push({x:gc.clientWidth/2,y:gc.clientHeight/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}}
-function gOver(){G.state='over';$('gFinal').innerHTML=`Score <b>${G.score}</b><br>You identified ${G.correct} of ${G.round} objects · best ${G.best}`;$('gOver').classList.remove('hidden');gTone(330,.3,'triangle',.05);gTone(220,.5,'triangle',.05,.2);gHud()}
-function gProj(p,W,H){const sc=Math.min(W,H)*.26,cy=Math.cos(G.yaw),sy=Math.sin(G.yaw),cp=Math.cos(G.pitch),sp=Math.sin(G.pitch);const x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y1=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,g=5/(5-z2);return[W/2+x1*g*sc,H/2+34-y1*g*sc]}
-/* the true 3D slice of the 4D object at W = w: every 2D face that crosses w gives one edge of the slice */
-function gSliceSegs(w){const out=[];if(!G.P4){const dw=w-G.c,r2=1-dw*dw;if(r2<=0)return out;const r=Math.sqrt(r2),N=28;
-  const ring=(f)=>{for(let k=0;k<N;k++){out.push(f(k/N*Math.PI*2),f((k+1)/N*Math.PI*2))}};
+/* v3: the Falaj Observatory console. The hard rules, kept on purpose:
+   - every object is a real 4D solid, and the picture is its true 3D slice at YOUR W, worked out from its 4D geometry
+     (every 2D face of the solid that crosses your W gives one edge of the slice);
+   - nothing moves in W by itself. Each object has a fixed 4D tilt that never changes, it sits still at its place in W, and your W
+     changes only while you hold a W key or button. Between rounds your W stays where you left it;
+   - the only motion that is not yours is the slow 3D orbit of the camera, and a 3D turn never changes anything's W. */
+const GSTEP=.25,GWMAX=2,GSPD=.8,GNB=17;
+const GLIB={
+ 'tesseract':{n:'Tesseract',g:'box',t:0,tip:'Made of 8 cubes. Straight on, a cube appears all at once and keeps its size. Tilted, its slices are boxy shapes with flat faces.'},
+ '5-cell':{n:'5-cell',g:'point',t:0,tip:'The 4D triangle: only 5 corners, so its slices are simple, with few edges: tetrahedra and triangular prisms.'},
+ '16-cell':{n:'16-cell',g:'point',t:0,tip:'Straight on, it starts as a point, grows into an octahedron, then shrinks back to a point.'},
+ 'hypersphere':{n:'Hypersphere',g:'round',t:0,tip:'Perfectly smooth: always a round ball, biggest at its middle in W and shrinking fast near its ends.'},
+ 'spherinder':{n:'Spherinder',g:'box',t:1,tip:'A ball stretched along W. Straight on, a full ball appears suddenly, keeps its size, then vanishes. Tilted, it is a stretched ball with flat ends.'},
+ 'cubepyr':{n:'Cubic pyramid',g:'point',t:1,tip:'A cube at its base and a point at its tip: the cube slices shrink steadily, in a straight line, down to a point.'},
+ '24-cell':{n:'24-cell',g:'round',t:2,tip:'Made of 24 octahedra: medium-busy slices, like cubes and octahedra with their corners cut off.'},
+ 'sphcone':{n:'Spherical cone',g:'point',t:2,tip:'A ball at its base and a point at its tip: the ball slices shrink in a straight line, not in a curve like the hypersphere.'},
+ 'duo33':{n:'3-3 duoprism',g:'duo',t:2,tip:'A triangle times a triangle: its slices are triangular prisms that get longer or shorter as you move.'},
+ '600-cell':{n:'600-cell',g:'round',t:3,tip:'Nearly round, built from 600 tetrahedra: its slices are covered in small triangles.'},
+ 'cubinder':{n:'Cubinder',g:'duo',t:3,tip:'A circle times a square. Straight on, a cylinder appears suddenly and keeps its size.'},
+ 'spheritorus':{n:'Spheritorus',g:'ring',t:3,tip:'A 4D ring: its slices are doughnuts whose tube gets thinner toward its ends. Tilted, the doughnut can split in two.'},
+ '120-cell':{n:'120-cell',g:'round',t:4,tip:'The busiest of all: 120 dodecahedra, hundreds of edges, nearly round.'},
+ 'duocyl':{n:'Duocylinder',g:'duo',t:4,tip:'A circle times a circle: its slices are cylinders that get longer or shorter, with smooth round sides.'},
+ 'duo55':{n:'5-5 duoprism',g:'duo',t:4,tip:'A pentagon times a pentagon: its slices are pentagonal prisms that get longer or shorter.'},
+ 'torprism':{n:'Torus prism',g:'ring',t:5,tip:'A doughnut stretched along W. Straight on, a full doughnut appears suddenly and keeps its size.'}};
+const GS=Object.keys(GLIB),GN={},GTIP={};GS.forEach(k=>{GN[k]=GLIB[k].n;GTIP[k]=GLIB[k].tip});
+const GREG=['5-cell','tesseract','16-cell','24-cell','600-cell','120-cell'],GSMOOTH=['hypersphere','spherinder','duocyl','spheritorus'];
+const GRANK=[['Apprentice scanner',0],['Falaj keeper',800],['Dune surveyor',2500],['Star reader',6000],['Astrolabe master',12000],['Hyper-navigator',22000]];
+/* scanner skins: sky top, sky low, dunes, brass, slice glow, slice core, sand (time), water (fuel); unlock: rank number, or a medal id */
+const GSKIN=[
+ {id:'brass',n:'Brass astrolabe',sky:['#070a18','#1b1530'],dune:'#1d140c',b:'#c9a24a',s:'#5fe6cc',c:'#d9fff6',sand:'#e3a443',water:'#4fc3d9',u:0},
+ {id:'falaj',n:'Falaj water',sky:['#04121a','#0b2a33'],dune:'#0d1a17',b:'#8fb7c2',s:'#5cc4ff',c:'#e2f5ff',sand:'#d9b06a',water:'#38b6ff',u:1},
+ {id:'luban',n:'Frankincense smoke',sky:['#140b07','#2d1a10'],dune:'#24150b',b:'#d9a066',s:'#ffc777',c:'#fff1d6',sand:'#f0b25a',water:'#7fd0c0',u:2},
+ {id:'rose',n:'Jebel Akhdar rose',sky:['#12071a','#2b1030'],dune:'#1c0d18',b:'#d8a0a8',s:'#ff8fb8',c:'#ffe3ee',sand:'#e8a46a',water:'#8fb8ff',u:'streak5'},
+ {id:'silver',n:'Silver khanjar',sky:['#07090d','#171b22'],dune:'#101216',b:'#c3c9d3',s:'#dfe8f5',c:'#ffffff',sand:'#c9b48a',water:'#9fd6e8',u:3},
+ {id:'dawn',n:'Desert dawn',sky:['#1c0b2a','#6b2a1d'],dune:'#2a120c',b:'#eaa24c',s:'#ffe08a',c:'#fffbe6',sand:'#ffb347',water:'#7cc6e8',u:4},
+ {id:'khareef',n:'Khareef green',sky:['#04120a','#0e2a1a'],dune:'#0b1a10',b:'#a9c27a',s:'#8ff59a',c:'#efffe8',sand:'#d8c27a',water:'#5fd8c0',u:'daily'}];
+const GMED=[['first','🎯','First contact','Name your first 4D object.'],['nosonar','🦉','Owl eyes','Name 5 objects in one run without any sonar ping.'],['light','🍃','Light touch','Answer right using less than a quarter of your W fuel.'],
+ ['quick','⚡','Quick draw','Answer right within 4 seconds.'],['streak5','🔥','Five in a row','Get 5 right in a row.'],['streak10','🌟','Ten in a row','Get 10 right in a row.'],
+ ['regular','💠','All six','Name all six regular 4D polytopes.'],['smooth','🫧','Smooth operator','Name the hypersphere, spherinder, duocylinder and spheritorus.'],
+ ['daily','📅','Daily scanner','Finish a daily challenge.'],['score','🏆','5,000 club','Score 5,000 in one run.']];
+const GST=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('4dlab-wscan-v3')||'{}')||{}}catch(e){}return Object.assign({xp:0,got:{},medals:[],skin:'brass',tut:0,daily:{},dailyN:0,runs:0},s)})();
+function gSave(){try{localStorage.setItem('4dlab-wscan-v3',JSON.stringify(GST))}catch(e){}}
+const gRank=()=>{let r=0;GRANK.forEach((x,i)=>{if(GST.xp>=x[1])r=i});return r};
+const gSkin=()=>GSKIN.find(s=>s.id===GST.skin&&gSkinOpen(s))||GSKIN[0];
+function gSkinOpen(s){return typeof s.u==='number'?gRank()>=s.u:GST.medals.includes(s.u)}
+let gSndOn=true;try{gSndOn=localStorage.getItem('xv-game-sound')!=='false'}catch(e){}
+
+/* ---- the 4D solids. Each is a list of 4D corners V and its 2D faces F ---- */
+function gEdges(F){const s=new Set,E=[];F.forEach(f=>f.forEach((a,i)=>{const b=f[(i+1)%f.length],k=a<b?a*65536+b:b*65536+a;if(!s.has(k)){s.add(k);E.push(a<b?[a,b]:[b,a])}}));return E}
+function gUV(nl,nb,r){const V=[[0,r,0]];for(let b=1;b<nb;b++){const la=Math.PI*b/nb;for(let l=0;l<nl;l++){const lo=2*Math.PI*l/nl;V.push([r*Math.sin(la)*Math.cos(lo),r*Math.cos(la),r*Math.sin(la)*Math.sin(lo)])}}V.push([0,-r,0]);
+ const id=(b,l)=>1+(b-1)*nl+((l%nl)+nl)%nl,S=V.length-1,F=[];
+ for(let l=0;l<nl;l++){F.push([0,id(1,l+1),id(1,l)]);F.push([S,id(nb-1,l),id(nb-1,l+1)]);for(let b=1;b<nb-1;b++)F.push([id(b,l),id(b,l+1),id(b+1,l+1),id(b+1,l)])}return{V,F}}
+function gCube(s){const V=[];for(let i=0;i<8;i++)V.push([i&1?s:-s,i&2?s:-s,i&4?s:-s]);return{V,F:[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]]}}
+function gTorus(R,r,na,nb){const V=[],F=[];for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const a=2*Math.PI*i/na,b=2*Math.PI*j/nb;V.push([(R+r*Math.cos(b))*Math.cos(a),r*Math.sin(b),(R+r*Math.cos(b))*Math.sin(a)])}
+ const v=(i,j)=>(i%na)*nb+(j%nb);for(let i=0;i<na;i++)for(let j=0;j<nb;j++)F.push([v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1)]);return{V,F}}
+/* a prism: the 3D solid stretched along W (from -h to +h) */
+function gPrism(M,h){const n=M.V.length,V=[...M.V.map(p=>[p[0],p[1],p[2],-h]),...M.V.map(p=>[p[0],p[1],p[2],h])],F=[...M.F,...M.F.map(f=>f.map(i=>i+n))];gEdges(M.F).forEach(([a,b])=>F.push([a,b,b+n,a+n]));return{V,F}}
+/* a pyramid: the 3D solid at W = h0, every corner joined to one tip at W = h1 */
+function gPyr(M,h0,h1){const n=M.V.length,V=[...M.V.map(p=>[p[0],p[1],p[2],h0]),[0,0,0,h1]],F=[...M.F];gEdges(M.F).forEach(([a,b])=>F.push([a,b,n]));return{V,F}}
+/* a p-q duoprism: a p-gon in the XY plane times a q-gon in the ZW plane */
+function gDuo(p,q,ph){const a=Math.SQRT1_2,V=[],F=[];for(let i=0;i<p;i++)for(let j=0;j<q;j++){const s=2*Math.PI*i/p,t=2*Math.PI*j/q+ph;V.push([a*Math.cos(s),a*Math.sin(s),a*Math.cos(t),a*Math.sin(t)])}
+ const v=(i,j)=>(i%p)*q+(j%q);for(let j=0;j<q;j++)F.push([...Array(p).keys()].map(i=>v(i,j)));for(let i=0;i<p;i++)F.push([...Array(q).keys()].map(j=>v(i,j)));
+ for(let i=0;i<p;i++)for(let j=0;j<q;j++)F.push([v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1)]);return{V,F}}
+/* the spheritorus: every point within r of a circle of radius R in the XY plane. Its surface is a circle of 2-spheres */
+function gSphTor(R,r,na){const S=gUV(10,6,1),n=S.V.length,V=[],F=[];for(let k=0;k<na;k++){const a=2*Math.PI*k/na,c=Math.cos(a),s=Math.sin(a);S.V.forEach(q=>{const d=R+r*q[0];V.push([d*c,d*s,r*q[1],r*q[2]])});S.F.forEach(f=>F.push(f.map(i=>i+k*n)))}
+ const E=gEdges(S.F);for(let k=0;k<na;k++){const o=k*n,o2=((k+1)%na)*n;E.forEach(([a,b])=>F.push([a+o,b+o,b+o2,a+o2]))}return{V,F}}
+const GMESH={};
+function gMesh(id){if(GMESH[id])return GMESH[id];let m;
+ if(GREG.includes(id)){const s=getShape(id);m={V:s.V,F:s.F,E:s.E}}
+ else if(id==='hypersphere')m={V:[],F:[],E:[],ball:1};
+ else{m=id==='spherinder'?gPrism(gUV(14,7,.78),.55):id==='cubepyr'?gPyr(gCube(.6),-.6,.78):id==='sphcone'?gPyr(gUV(14,7,.82),-.6,.8):id==='duo33'?gDuo(3,3,0):id==='duo55'?gDuo(5,5,0):
+   id==='cubinder'?gDuo(20,4,Math.PI/4):id==='duocyl'?gDuo(20,20,0):id==='spheritorus'?gSphTor(.6,.36,18):gPrism(gTorus(.56,.24,16,8),.5);m.E=gEdges(m.F)}
+ return GMESH[id]=m}
+
+/* ---- seeded chance, so the daily challenge is the same for every player ---- */
+function gMul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gToday=()=>new Date().toISOString().slice(0,10);
+let gR=Math.random;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(gR()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* a fixed 4D tilt: 0 straight, 1 one turn into W, 2 a full random turn. Turns in XY, XZ, YZ come last: they change no W */
+function gTilt(kind){let M=I4();if(kind===1){const pl=3+Math.floor(gR()*3);M=rotL(M,PLANES[pl][1],PLANES[pl][2],(.35+gR()*.45)*(gR()<.5?-1:1))}
+ else if(kind===2)for(let i=0;i<6;i++)M=rotL(M,PLANES[i][1],PLANES[i][2],gR()*Math.PI*2);
+ if(kind)for(let i=0;i<3;i++)M=rotL(M,PLANES[i][1],PLANES[i][2],gR()*Math.PI*2);return M}
+/* put the object in W: corners P (4D), its W range, and for each face its W range (to skip faces quickly) */
+function gPlace(id,M,c){const m=gMesh(id),o={id,F:m.F,E:m.E,ball:m.ball,c,P:[]};
+ if(m.ball){o.w0=c-1;o.w1=c+1;return o}
+ const Q=apply(M,m.V);let lo=1e9,hi=-1e9;Q.forEach(q=>{lo=Math.min(lo,q[3]);hi=Math.max(hi,q[3])});
+ c=Math.max(-1.95-lo,Math.min(1.95-hi,c));o.c=c;o.P=Q.map(q=>[q[0],q[1],q[2],q[3]+c]);o.w0=lo+c;o.w1=hi+c;
+ o.fr=new Float32Array(m.F.length*2);m.F.forEach((f,k)=>{let a=1e9,b=-1e9;for(const i of f){const w=o.P[i][3];if(w<a)a=w;if(w>b)b=w}o.fr[2*k]=a;o.fr[2*k+1]=b});return o}
+/* the true 3D slice of the object at W = w, as a flat list of segment ends */
+function gSliceOf(o,w){const out=[];if(!o)return out;
+ if(o.ball){const dw=w-o.c,r2=1-dw*dw;if(r2<=0)return out;const r=Math.sqrt(r2),N=28,ring=f=>{for(let k=0;k<N;k++)out.push(f(k/N*Math.PI*2),f((k+1)/N*Math.PI*2))};
   [-60,-30,0,30,60].forEach(d=>{const la=d*Math.PI/180,rr=r*Math.cos(la),y=r*Math.sin(la);ring(t=>[rr*Math.cos(t),y,rr*Math.sin(t)])});
   [0,45,90,135].forEach(d=>{const lo=d*Math.PI/180;ring(t=>[r*Math.cos(t)*Math.cos(lo),r*Math.sin(t),r*Math.cos(t)*Math.sin(lo)])});return out}
- for(const f of G.F){const pts=[];for(let i=0;i<f.length;i++){const a=G.P4[f[i]],b=G.P4[f[(i+1)%f.length]],da=a[3]-w,db=b[3]-w;if((da<0)!==(db<0)){const t=da/(da-db);pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}if(pts.length>=2)out.push(pts[0],pts[1])}return out}
-function gFrame(now){const W=gc.clientWidth,H=gc.clientHeight,r=window.devicePixelRatio||1;if(!W)return;if(gc.width!==Math.round(W*r)||gc.height!==Math.round(H*r)){gc.width=Math.round(W*r);gc.height=Math.round(H*r);gStars=[];for(let i=0;i<120;i++)gStars.push([Math.random()*W,Math.random()*H,Math.random()*1.4+.3,Math.random()*9])}
- const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;const x=gx;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
- for(const s of gStars){x.fillStyle=`rgba(206,203,246,${.12+.3*Math.abs(Math.sin(now*.0004+s[3]))})`;x.fillRect(s[0],s[1],s[2],s[2])}
- if(!gDrag)G.yaw+=dt*.35;   /* the camera orbits in 3D; this never changes anything's W */
+ const P=o.P,F=o.F,fr=o.fr;
+ for(let k=0;k<F.length;k++){if(w<fr[2*k]||w>fr[2*k+1])continue;const f=F[k],L=f.length;let pts=null;
+  for(let i=0;i<L;i++){const a=P[f[i]],b=P[f[i+1===L?0:i+1]],da=a[3]-w,db=b[3]-w;if((da<0)!==(db<0)){const t=da/(da-db);(pts||(pts=[])).push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}
+  if(pts&&pts.length>=2){out.push(pts[0],pts[1]);if(pts.length>=4)out.push(pts[2],pts[3])}}return out}
+const gRad=S=>{let m=0;for(const p of S){const d=p[0]*p[0]+p[1]*p[1]+p[2]*p[2];if(d>m)m=d}return Math.sqrt(m)};
+
+const G={state:'idle',mode:'survey',score:0,lives:3,streak:0,round:0,rounds:0,best:0,name:'',obj:null,P4:null,F:null,E:null,c:0,w0:-1,w1:1,el:0,lim:12,pw:0,fuel:3,fuelMax:3,tank:1,sonar:3,sonarOn:false,usedSonar:false,
+ mv:{up:0,dn:0,kUp:0,kDn:0},revT:0,ok:false,pick:'',opts:[],yaw:.4,pitch:.38,parts:[],fx:[],last:0,correct:0,gain:0,seen:[],sc:{w:NaN,s:[]},tut:0,tutDir:1,noSon:0,runMed:[],runNew:[],xp0:0,atlasTilt:0,hit:false,bestStreak:0};
+try{G.best=+(localStorage.getItem('4dlab-wscan-best')||0)}catch(e){}
+const gc=$('gCv'),gx=gc.getContext('2d');let gBG=null,gBGk='';
+/* ---- sound: short tones, a hum whose pitch follows your W while you move, and a ping when the slice appears ---- */
+let ACX=null,gHumO=null,gHumG=null;
+function gAC(){try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume()}catch(e){}return ACX}
+function gTone(f,d=.12,type='sine',v=.05,delay=0,f2){if(!gSndOn)return;try{const A=gAC();if(!A)return;const t=A.currentTime+delay,o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(A.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+let gHumOn=false,gHumW=0;
+function gHum(on,w){if(on===gHumOn&&(!on||Math.abs(w-gHumW)<.01))return;gHumOn=on;gHumW=w;try{if(!gSndOn&&!gHumG)return;const A=gAC();if(!A)return;if(!gHumO){gHumO=A.createOscillator();gHumG=A.createGain();gHumO.type='triangle';gHumG.gain.value=0;gHumO.connect(gHumG).connect(A.destination);gHumO.start()}
+ const t=A.currentTime;gHumG.gain.setTargetAtTime(on&&gSndOn?.022:0,t,.05);gHumO.frequency.setTargetAtTime(150+(w+2)*62,t,.04)}catch(e){}}
+function gSndSet(v){gSndOn=v;if(v)gAC();try{localStorage.setItem('xv-game-sound',v?'true':'false')}catch(e){}$('gSnd').textContent=v?'🔊':'🔇';if(!v)gHum(false,0)}
+
+function gHud(){const d=G.mode==='daily';$('gScore').textContent=G.score.toLocaleString();$('gRound').textContent=d?G.round+'/10':G.mode==='atlas'?'·':G.round;$('gStreak').textContent='×'+(1+G.streak*.1).toFixed(1);
+ $('gLives').textContent=d||G.mode==='atlas'?'—':[0,1,2,3].slice(0,Math.max(3,G.lives)).map(i=>i<G.lives?'●':'○').join(' ');$('gBest').textContent=G.best.toLocaleString();
+ $('gPeekL').textContent=G.mode==='atlas'?'Sonar · ∞':'Sonar · '+G.sonar;$('gHold').disabled=G.state==='scan'&&G.mode!=='atlas'&&(G.sonar<=0||G.sonarOn);$('gHold').classList.toggle('on',G.sonarOn&&G.state==='scan')}
+function gOptsRender(){const o=$('gOpts');o.innerHTML='';o.classList.remove('dim');o.classList.toggle('six',G.opts.length>4);o.classList.remove('atlas');
+ G.opts.forEach((n,i)=>{const b=document.createElement('button');b.className='gOpt';b.innerHTML=`<kbd>${i+1}</kbd><span>${GN[n]}${GST.got[n]||G.state==='idle'?'':'<small>new to you</small>'}</span>`;b.onclick=()=>gAnswer(i);o.appendChild(b)})}
+function gFx(t,col,big){G.fx.push({t,col:col||'#f3e3c2',big:!!big,a:performance.now()})}
+function gMedal(id){if(GST.medals.includes(id))return;GST.medals.push(id);G.runMed.push(id);gSave();const m=GMED.find(x=>x[0]===id);if(m)gFx('Medal: '+m[1]+' '+m[2],'#ffd98a',1);[784,988,1175,1568].forEach((f,k)=>gTone(f,.25,'sine',.04,.35+k*.09))}
+function gPool(){const r=G.round;if(G.mode==='daily'){const cap=r<=3?1:r<=6?3:5;return GS.filter(k=>GLIB[k].t<=cap)}
+ const cap=Math.min(gRank(),1+Math.floor((r-1)/3));return GS.filter(k=>GLIB[k].t<=cap)}
+function gStart(mode){mode=mode||'survey';if(gSndOn)gAC();gR=Math.random;
+ Object.assign(G,{mode,score:0,lives:3,streak:0,round:0,parts:[],fx:[],correct:0,sonar:3,sonarOn:false,tank:1,noSon:0,runMed:[],runNew:[],xp0:GST.xp,tut:0,bestStreak:0});
+ if(mode==='daily'){let h=2166136261;for(const ch of 'wscan'+gToday())h=Math.imul(h^ch.charCodeAt(0),16777619);gR=gMul(h)}
+ $('gStart').classList.add('hidden');$('gOver').classList.add('hidden');$('p-game').classList.toggle('gAtl',mode==='atlas');gTone(440,.1);gTone(660,.15,'sine',.05,.08);
+ if(mode==='atlas'){gAtlas(GS.find(k=>GLIB[k].t<=gRank()));return}
+ if(mode==='survey'&&!GST.tut){gTutor();return}gNext()}
+function gLoad(id,M,c){const o=gPlace(id,M,c);G.obj=o;G.name=id;G.c=o.c;G.w0=o.w0;G.w1=o.w1;G.P4=o.ball?null:o.P;G.F=o.F;G.E=o.E;G.sc={w:NaN,s:[]};G.seen=new Array(GNB).fill(null);G.hit=false;gSee(G.pw,G.pw)}
+/* the first-play lesson: the object sits just above (or below) you, and you move through it yourself */
+function gTutor(){G.tut=1;G.round=0;G.tutDir=G.pw<=.3?1:-1;gLoad('tesseract',I4(),G.pw+G.tutDir*1.15);G.fuelMax=G.fuel=99;G.lim=1e9;G.el=0;G.state='scan';G.sonarOn=false;G.usedSonar=false;
+ G.opts=['hypersphere','tesseract','16-cell','5-cell'];gOptsRender();gHud();gTone(220,.25,'triangle',.04)}
+function gNext(){G.round++;G.tut=0;const pool=gPool(),r=G.round;G.name=pool[Math.floor(gR()*pool.length)];
+ const kind=r<=2?0:r<=5?(gR()<.5?0:1):(gR()<.45?1:2),c=r<=2?0:(gR()*2-1)*Math.min(1.3,.3+r*.08);
+ gLoad(G.name,gTilt(kind),c);
+ if(!GST.got[G.name]&&!G.runNew.includes(G.name)&&G.mode!=='daily'){G.runNew.push(G.name);gFx('New object in the field: '+GN[G.name],'#ffd98a',1)}
+ G.fuelMax=Math.max(1.8,3.4-r*.08)*G.tank;G.fuel=G.fuelMax;G.lim=Math.max(9,18-r*.45);G.el=0;G.sonarOn=false;G.usedSonar=false;G.state='scan';
+ /* the choices: easy ones first, later ones from the same family, and six choices from round 10 */
+ const n=r>=10?6:4,same=shuffle(pool.filter(s=>s!==G.name&&GLIB[s].g===GLIB[G.name].g)),rest=shuffle(pool.filter(s=>s!==G.name&&GLIB[s].g!==GLIB[G.name].g));
+ let others=r>=5?same.concat(rest):rest.concat(same);if(others.length<n-1)others=others.concat(shuffle(GS.filter(s=>s!==G.name&&!others.includes(s))));
+ G.opts=shuffle([G.name,...others.slice(0,n-1)]);gOptsRender();gHud();gTone(220,.25,'triangle',.04)}
+/* Atlas: practise on any object you have unlocked, with no clock and no fuel limit */
+function gAtlas(id){G.mode='atlas';G.round=0;G.tut=0;gR=Math.random;const M=G.atlasTilt?gTilt(G.atlasTilt):I4();gLoad(id,M,0);G.fuelMax=G.fuel=99;G.lim=1e9;G.el=0;G.sonarOn=true;G.state='scan';G.opts=[];
+ const o=$('gOpts'),rk=gRank();o.classList.remove('six');o.classList.add('atlas');
+ o.innerHTML=GS.map(k=>{const L=GLIB[k].t>rk;return`<button class="gOpt gAt${k===id?' cur':''}" data-k="${k}"${L?' disabled title="Unlocks at the rank '+GRANK[GLIB[k].t][0]+'"':''}><span>${L?'🔒 ':''}${GN[k]}</span></button>`}).join('')+
+  `<div class="gAtBar"><button class="gOpt${G.atlasTilt===0?' cur':''}" data-t="0"><span>Straight</span></button><button class="gOpt${G.atlasTilt===1?' cur':''}" data-t="1"><span>Tilted into W</span></button><button class="gOpt${G.atlasTilt===2?' cur':''}" data-t="2"><span>Any tilt</span></button><button class="gOpt" data-x="1"><span>⟵ Menu</span></button></div>`;
+ o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>gAtlas(b.dataset.k));o.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{G.atlasTilt=+b.dataset.t;gAtlas(G.name)});o.querySelector('[data-x]').onclick=gMenu;gHud()}
+function gMenu(){G.state='idle';$('p-game').classList.remove('gAtl');$('gOver').classList.add('hidden');gStartPanel();$('gStart').classList.remove('hidden');G.opts=GS.slice(0,4);gOptsRender();$('gOpts').querySelectorAll('.gOpt').forEach(b=>b.disabled=true);gHud()}
+function gAnswer(i){if(G.state!=='scan'||G.mode==='atlas'||!G.opts[i])return;const pick=G.opts[i];G.pick=pick;G.ok=pick===G.name;const btns=$('gOpts').querySelectorAll('.gOpt');
+ btns.forEach((b,j)=>{b.disabled=true;if(G.opts[j]===G.name)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ if(G.tut){G.gain=0;if(G.ok){[523,659,784].forEach((f,k)=>gTone(f,.22,'sine',.05,k*.07));gBurst(gSkin().s)}else gTone(180,.3,'sawtooth',.03);GST.tut=1;gSave();gResolve();return}
+ if(G.ok){const frac=Math.max(0,1-G.el/G.lim),ff=Math.max(0,G.fuel/G.fuelMax),pts=Math.round((100+150*frac+50*ff+(G.usedSonar?0:40))*(1+G.streak*.1));G.score+=pts;G.streak++;G.correct++;G.gain=pts;
+  G.bestStreak=Math.max(G.bestStreak,G.streak);const rk0=gRank();GST.xp+=pts;GST.got[G.name]=(GST.got[G.name]||0)+1;
+  if(!G.usedSonar)G.noSon++;gMedal('first');if(G.noSon>=5)gMedal('nosonar');if(ff>.75)gMedal('light');if(G.el<4)gMedal('quick');
+  if(GREG.every(k=>GST.got[k]))gMedal('regular');if(GSMOOTH.every(k=>GST.got[k]))gMedal('smooth');if(G.score>=5000)gMedal('score');
+  /* streak rewards */
+  if(G.streak%3===0){G.sonar=Math.min(5,G.sonar+1);gFx('Streak '+G.streak+': one more sonar ping',gSkin().s)}
+  if(G.streak===5){G.tank=1.2;gMedal('streak5');gFx('Streak 5: your W fuel tank is 20% bigger',gSkin().water,1)}
+  if(G.streak===7&&G.mode!=='daily'){G.lives=Math.min(4,G.lives+1);gFx('Streak 7: one more life','#ff9d9d',1)}
+  if(G.streak===10){G.score+=500;gMedal('streak10');gFx('Streak 10: +500 bonus','#ffd98a',1)}
+  const rk1=gRank();if(rk1>rk0){gFx('New rank: '+GRANK[rk1][0],'#ffd98a',1);const nw=GS.filter(k=>GLIB[k].t===rk1).map(k=>GN[k]);if(nw.length)gFx('Unlocked: '+nw.join(', '),gSkin().s,1);[392,523,659,784,1047].forEach((f,k)=>gTone(f,.3,'triangle',.04,.2+k*.1))}
+  gSave();[523,659,784].forEach((f,k)=>gTone(f,.22,'sine',.05,k*.07));gBurst(gSkin().s);gBurst(gSkin().b)}
+ else gMiss();gResolve()}
+function gMiss(){if(G.mode!=='daily')G.lives--;G.streak=0;G.gain=0;G.noSon=0;gTone(150,.35,'sawtooth',.04);const box=gc.parentElement;box.classList.remove('gShake');void box.offsetWidth;box.classList.add('gShake')}
+function gResolve(){G.state='reveal';G.revT=performance.now();gHum(false,G.pw);
+ /* after the answer, the strip fills in the slices you did not visit (dimmer), so you see the whole object W by W */
+ if(G.obj)for(let i=0;i<GNB;i++)if(!G.seen[i]){const q=gSliceOf(G.obj,-GWMAX+i*GSTEP);G.seen[i]={s:q,r:gRad(q),late:1}}
+ if(G.mode!=='atlas'&&G.score>G.best){G.best=G.score;try{localStorage.setItem('4dlab-wscan-best',String(G.best))}catch(e){}}gHud()}
+function gAdvance(){if(G.state!=='reveal')return;if(G.mode==='daily'?G.round>=10:G.lives<=0)gOver();else gNext()}
+function gSonar(){if(G.state!=='scan'||G.mode==='atlas'||G.sonar<=0||G.sonarOn)return;G.sonar--;G.sonarOn=true;G.usedSonar=true;gTone(1400,.5,'sine',.045,0,320);gTone(1400,.3,'sine',.02,.45,500);gHud()}
+function gBurst(c){const r=gx.canvas.clientWidth;for(let i=0;i<30;i++){const a=Math.random()*7,s=1+Math.random()*4;G.parts.push({x:r/2,y:gc.clientHeight*.42,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}}
+function gOver(){G.state='over';GST.runs++;let h='';const xp=GST.xp-G.xp0,rk=gRank(),nx=GRANK[rk+1];
+ if(G.mode==='daily'){const d=gToday(),first=GST.daily[d]==null;GST.daily[d]=Math.max(GST.daily[d]||0,G.score);if(first)GST.dailyN++;gMedal('daily');h+=`<div class="gfTag">📅 Daily challenge · ${d}</div>`}
+ gSave();h+=`<div class="gfScore">${G.score.toLocaleString()}</div><div class="gfLine">You named <b>${G.correct}</b> of ${G.round} objects · best streak ${G.bestStreak} · best score ${G.best.toLocaleString()}</div>`;
+ if(G.mode==='daily')h+=`<div class="gfLine">Your best today: <b>${GST.daily[gToday()].toLocaleString()}</b>. A new daily challenge comes at midnight (UTC), the same for every player.</div>`;
+ h+=`<div class="gfRank"><span>${GRANK[rk][0]}</span><i><em style="width:${nx?Math.round(100*(GST.xp-GRANK[rk][1])/(nx[1]-GRANK[rk][1])):100}%"></em></i><span>${nx?(nx[1]-GST.xp).toLocaleString()+' XP to '+nx[0]:'Top rank'}</span></div><div class="gfLine">+${xp.toLocaleString()} XP this run</div>`;
+ if(G.runMed.length)h+='<div class="gfMed">'+G.runMed.map(id=>{const m=GMED.find(x=>x[0]===id);return`<span title="${m[3]}">${m[1]} ${m[2]}</span>`}).join('')+'</div>';
+ $('gFinal').innerHTML=h;$('gOpts').classList.add('dim');$('gOver').classList.remove('hidden');gTone(330,.3,'triangle',.05);gTone(220,.5,'triangle',.05,.2);gHud()}
+function gStartPanel(){const rk=gRank(),nx=GRANK[rk+1];
+ $('gsRank').innerHTML=`<b>${GRANK[rk][0]}</b><i><em style="width:${nx?Math.round(100*(GST.xp-GRANK[rk][1])/(nx[1]-GRANK[rk][1])):100}%"></em></i><span>${GST.xp.toLocaleString()} XP${nx?' · next: '+nx[0]:''}</span><span>${GS.filter(k=>GLIB[k].t<=rk).length} of ${GS.length} objects unlocked</span>`;
+ const dd=GST.daily[gToday()];$('gDailyBtn').textContent=dd==null?'📅 Daily challenge':'📅 Daily · today '+dd.toLocaleString();
+ $('gsSkins').innerHTML='<span class="gsL">Scanner skin</span>'+GSKIN.map(s=>{const op=gSkinOpen(s),need=typeof s.u==='number'?'reach the rank '+GRANK[s.u][0]:'win the medal '+GMED.find(m=>m[0]===s.u)[2];
+  return`<button class="gsSkin${s.id===gSkin().id?' on':''}${op?'':' lock'}" data-s="${s.id}" title="${s.n}${op?'':' · locked: '+need}" aria-label="${s.n}" style="background:radial-gradient(circle at 50% 40%,${s.s} 0 22%,${s.sky[1]} 24% 60%,${s.b} 62% 70%,${s.sky[0]} 72%)"></button>`}).join('');
+ $('gsSkins').querySelectorAll('.gsSkin').forEach(b=>b.onclick=()=>{const s=GSKIN.find(x=>x.id===b.dataset.s);if(!gSkinOpen(s)){gTone(160,.15,'square',.03);return}GST.skin=s.id;gSave();gSkinCss();gStartPanel();gTone(880,.08)});
+ $('gsMedals').innerHTML='<span class="gsL">Medals '+GST.medals.length+'/'+GMED.length+'</span>'+GMED.map(m=>`<span class="gsMedal${GST.medals.includes(m[0])?' got':''}" title="${m[2]}: ${m[3]}">${m[1]}</span>`).join('')}
+function gSkinCss(){const s=gSkin(),p=$('p-game');p.style.setProperty('--gsB',s.b);p.style.setProperty('--gsS',s.s);gBGk=''}
+/* the history of your scan: each step of a quarter in W that you have passed through keeps the true slice at that W */
+function gSee(a,b){if(!G.obj)return;const lo=Math.min(a,b)-1e-9,hi=Math.max(a,b)+1e-9;for(let i=0;i<GNB;i++){const v=-GWMAX+i*GSTEP;if(v>=lo&&v<=hi&&!G.seen[i]){const s=gSliceOf(G.obj,v);G.seen[i]={s,r:gRad(s)}}}}
+function gSliceSegs(w){if(!G.obj)return[];if(G.sc.w!==w)G.sc={w,s:gSliceOf(G.obj,w)};return G.sc.s}
+function gPj(p,cx,cy,sc){const cy_=Math.cos(G.yaw),sy=Math.sin(G.yaw),cp=Math.cos(G.pitch),sp=Math.sin(G.pitch),x1=p[0]*cy_+p[2]*sy,z1=-p[0]*sy+p[2]*cy_,y1=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,g=5/(5-z2);return[cx+x1*g*sc,cy-y1*g*sc,z2]}
+function gProj(p,W,H){return gPj(p,W/2,H/2,Math.min(W,H)*.26)}
+/* the still parts of the picture (the night sky over the dunes, a watchtower, the brass ring) are drawn once and kept */
+function gDrawBG(W,H,L,r){const k=[W,H,r,GST.skin].join();if(k===gBGk&&gBG)return;gBGk=k;const s=gSkin();gBG=gBG||document.createElement('canvas');gBG.width=Math.round(W*r);gBG.height=Math.round(H*r);
+ const x=gBG.getContext('2d');x.setTransform(r,0,0,r,0,0);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,s.sky[0]);g.addColorStop(.75,s.sky[1]);g.addColorStop(1,s.sky[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<Math.round(W*H/2600);i++){const sx=rnd()*W,sy=rnd()*L.hz,a=.25+rnd()*.6;x.fillStyle=`rgba(255,244,222,${a*(1-sy/L.hz*.6)})`;const z=rnd()<.08?1.8:1;x.fillRect(sx,sy,z,z)}
+ /* dunes, a watchtower (burj) and two palms on the horizon */
+ const dn=(y0,amp,col,ph)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=8)x.lineTo(i,y0-amp*(.6*Math.sin(i/W*5.2+ph)+.4*Math.sin(i/W*11.7+ph*2)));x.lineTo(W,H);x.fill()};
+ dn(L.hz+6,12,'rgba(0,0,0,.25)',1.3);const tx=W*.84,ty=L.hz-2;x.fillStyle=s.dune;x.beginPath();x.moveTo(tx-15,ty+8);x.lineTo(tx-11,ty-38);x.lineTo(tx+11,ty-38);x.lineTo(tx+15,ty+8);x.fill();for(let i=-11;i<11;i+=6)x.fillRect(tx+i,ty-44,4,7);
+ const palm=(px,py,h)=>{x.strokeStyle=s.dune;x.lineWidth=3;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+4,py-h/2,px+2,py-h);x.stroke();x.lineWidth=2.2;for(let a=0;a<7;a++){const an=-Math.PI*.95+a*Math.PI*.3/1;x.beginPath();x.moveTo(px+2,py-h);x.quadraticCurveTo(px+2+Math.cos(an)*h*.35,py-h+Math.sin(an)*h*.25-6,px+2+Math.cos(an)*h*.5,py-h+Math.sin(an)*h*.12+8);x.stroke()}};
+ palm(W*.1,L.hz+4,40);palm(W*.135,L.hz+6,30);dn(L.hz+14,9,s.dune,0);
+ /* the brass ring of the astrolabe around the scope */
+ const {cx,cy,R}=L;x.fillStyle='rgba(3,4,9,.62)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();g=x.createRadialGradient(cx,cy-R*.3,R*.2,cx,cy,R);g.addColorStop(0,'rgba(255,255,255,.04)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fill();
+ x.lineWidth=7;g=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,s.b);g.addColorStop(.5,'#3a2a12');g.addColorStop(1,s.b);x.strokeStyle=g;x.beginPath();x.arc(cx,cy,R+4,0,7);x.stroke();
+ x.strokeStyle=s.b;x.globalAlpha=.55;x.lineWidth=1;x.beginPath();x.arc(cx,cy,R-3,0,7);x.stroke();for(let i=0;i<72;i++){const a=i/72*Math.PI*2,l=i%6===0?9:4;x.beginPath();x.moveTo(cx+Math.cos(a)*(R-3),cy+Math.sin(a)*(R-3));x.lineTo(cx+Math.cos(a)*(R-3-l),cy+Math.sin(a)*(R-3-l));x.stroke()}x.globalAlpha=1;
+ x.fillStyle=s.b;[0,1,2,3].forEach(i=>{const a=i*Math.PI/2-Math.PI/2,px=cx+Math.cos(a)*(R+4),py=cy+Math.sin(a)*(R+4);x.beginPath();x.moveTo(px,py-6);x.lineTo(px+5,py);x.lineTo(px,py+6);x.lineTo(px-5,py);x.fill()})}
+function gLay(W,H){const ph=W<640,top=ph?62:64,strH=ph?50:62,barH=ph?30:34,sy=H-barH-strH,hz=sy-6,gx0=ph?22:40,cy=(top+sy)/2+4,R=Math.max(60,Math.min((sy-top)/2-10,W*(ph?.37:.3))),cx=ph?W/2+14:W/2;return{ph,top,strH,barH,sy,hz,gx0,cx,cy,R}}
+function gDrawSlice(x,S,cx,cy,sc,s,lw,thin,al){al=al||1;if(!S.length)return;const n=S.length,P=new Array(n);for(let i=0;i<n;i++)P[i]=gPj(S[i],cx,cy,sc);
+ x.lineCap='round';if(!thin){x.strokeStyle=s.s;x.globalAlpha=.16;x.lineWidth=lw*4;x.beginPath();for(let i=0;i<n;i+=2){x.moveTo(P[i][0],P[i][1]);x.lineTo(P[i+1][0],P[i+1][1])}x.stroke()}
+ /* nearer edges are brighter, so the 3D shape reads well */
+ for(let b=0;b<3;b++){x.strokeStyle=b===2?s.c:s.s;x.globalAlpha=(thin?.9:[.38,.7,1][b])*al;x.lineWidth=thin?lw:lw*[.8,1,1.15][b];x.beginPath();for(let i=0;i<n;i+=2){const z=(P[i][2]+P[i+1][2])/2,bb=z<-.25?0:z<.25?1:2;if(bb!==b)continue;x.moveTo(P[i][0],P[i][1]);x.lineTo(P[i+1][0],P[i+1][1])}x.stroke()}x.globalAlpha=1}
+function gFrame(now){const W=gc.clientWidth,H=gc.clientHeight,r=Math.min(2,window.devicePixelRatio||1);if(!W)return;if(gc.width!==Math.round(W*r)||gc.height!==Math.round(H*r)){gc.width=Math.round(W*r);gc.height=Math.round(H*r)}
+ const dt=Math.min(.1,(now-(G.last||now))/1000);G.last=now;const x=gx,s=gSkin(),L=gLay(W,H),{cx,cy,R}=L;gDrawBG(W,H,L,r);x.setTransform(1,0,0,1,0,0);x.drawImage(gBG,0,0);x.setTransform(r,0,0,r,0,0);
+ if(!gDrag)G.yaw+=dt*.3;   /* the camera orbits in 3D; this never changes anything's W */
+ const atl=G.mode==='atlas';let moving=false;
  // scanning: the clock runs, and your W changes only while you hold a W key or button
- if(G.state==='scan'){G.el+=dt;
+ if(G.state==='scan'){if(!G.tut&&!atl)G.el+=dt;
   const dir=((G.mv.up||G.mv.kUp)?1:0)-((G.mv.dn||G.mv.kDn)?1:0);
-  if(dir&&G.fuel>0){const nw=Math.max(-GWMAX,Math.min(GWMAX,G.pw+dir*Math.min(GSPD*dt,G.fuel))),used=Math.abs(nw-G.pw);G.pw=nw;G.fuel=Math.max(0,G.fuel-used)}
-  if(G.el>=G.lim){G.ok=false;$('gOpts').querySelectorAll('.gOpt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===G.name)b.classList.add('ok')});gMiss();gResolve()}}
- const w=G.pw,live=G.state==='scan'||G.state==='reveal';
- // W gauge: your W, from −2 to +2
- const gx0=34,gt=104,gb=H-62,wy=v=>gb-(v+GWMAX+.1)/(2*GWMAX+.2)*(gb-gt);
- x.strokeStyle='#2c2944';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(gx0,wy(GWMAX));x.lineTo(gx0,wy(-GWMAX));x.stroke();
- if(live&&(G.sonarOn||G.state==='reveal')){x.strokeStyle='rgba(93,202,165,.85)';x.lineWidth=8;x.beginPath();x.moveTo(gx0,wy(G.w1));x.lineTo(gx0,wy(G.w0));x.stroke();
-  if(G.P4){x.strokeStyle='rgba(93,202,165,.55)';x.lineWidth=1;x.beginPath();for(const q of G.P4){const yy=wy(q[3]);x.moveTo(gx0-9,yy);x.lineTo(gx0-5,yy)}x.stroke()}}
- x.fillStyle='#8d8aa8';x.font='11px JetBrains Mono,monospace';x.textAlign='center';x.fillText('YOUR W',gx0+6,gt-14);x.textAlign='left';
- [2,1,0,-1,-2].forEach(v=>{x.fillText((v>0?'+':v<0?'−':' ')+Math.abs(v),gx0+10,wy(v)+4)});
- if(live){x.fillStyle='#EF9F27';x.beginPath();x.arc(gx0,wy(w),7,0,7);x.fill();x.font='600 12px JetBrains Mono,monospace';x.fillText((w>=0?'+':'−')+Math.abs(w).toFixed(2),gx0+34,wy(w)+4)}
+  if(dir&&G.fuel>0){const a=G.pw,nw=Math.max(-GWMAX,Math.min(GWMAX,G.pw+dir*Math.min(GSPD*dt,G.fuel))),used=Math.abs(nw-G.pw);G.pw=nw;if(!G.tut&&!atl)G.fuel=Math.max(0,G.fuel-used);gSee(a,nw);moving=used>0}
+  gHum(moving,G.pw);
+  if(G.el>=G.lim){G.ok=false;G.pick='';$('gOpts').querySelectorAll('.gOpt').forEach((b,j)=>{b.disabled=true;if(G.opts[j]===G.name)b.classList.add('ok')});gMiss();gResolve()}}
+ const w=G.pw,live=G.state==='scan'||G.state==='reveal',sc=R*.7;
+ // the rete: an eight-pointed star that turns with the camera (3D only)
+ x.save();x.translate(cx,cy);x.rotate(G.yaw*.5);x.strokeStyle=s.b;x.globalAlpha=.1;x.lineWidth=1;x.beginPath();for(let i=0;i<=16;i++){const a=i/16*Math.PI*2,rr=i%2?R*.62:R*.9;x[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr)}x.stroke();
+ x.beginPath();x.arc(0,0,R*.62,0,7);x.stroke();x.globalAlpha=1;x.restore();
+ // W gauge: your W, from −2 to +2, like the water level in a falaj channel
+ const gx0=L.gx0,gt=L.top+22,gb=L.sy-16,wy=v=>gb-(v+GWMAX)/(2*GWMAX)*(gb-gt);
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(gx0-6,gt-6,12,gb-gt+12);x.strokeStyle=s.b;x.globalAlpha=.7;x.lineWidth=1;x.strokeRect(gx0-6,gt-6,12,gb-gt+12);x.globalAlpha=1;
+ if(live){const gw=x.createLinearGradient(0,wy(w),0,gb);gw.addColorStop(0,s.water);gw.addColorStop(1,'rgba(0,0,0,.2)');x.fillStyle=gw;x.globalAlpha=.55;x.fillRect(gx0-5,wy(w),10,gb+5-wy(w));x.globalAlpha=1}
+ if(live&&(G.sonarOn||G.state==='reveal'||G.tut)){x.fillStyle=s.s;x.globalAlpha=.85;x.fillRect(gx0+8,wy(G.w1),5,Math.max(2,wy(G.w0)-wy(G.w1)));x.globalAlpha=1;
+  if(G.P4&&G.P4.length<200){x.strokeStyle=s.s;x.globalAlpha=.5;x.beginPath();for(const q of G.P4){const yy=wy(q[3]);x.moveTo(gx0+14,yy);x.lineTo(gx0+18,yy)}x.stroke();x.globalAlpha=1}}
+ x.font='10px JetBrains Mono,monospace';x.textAlign='left';x.fillStyle=s.b;for(let i=0;i<GNB;i++){const v=-GWMAX+i*GSTEP,yy=wy(v),big=i%4===0;x.globalAlpha=big?.9:.45;x.fillRect(gx0-6,yy-.5,big?7:4,1);if(big&&!L.ph)x.fillText((v>0?'+':v<0?'−':' ')+Math.abs(v),gx0-38,yy+3.5)}x.globalAlpha=1;
+ if(!L.ph){x.textAlign='center';x.fillText('YOUR W',gx0,gt-12)}
+ if(live){x.fillStyle=s.c;x.strokeStyle=s.b;x.lineWidth=2;x.beginPath();x.moveTo(gx0+9,wy(w));x.lineTo(gx0+19,wy(w)-6);x.lineTo(gx0+19,wy(w)+6);x.closePath();x.fill();x.beginPath();x.arc(gx0,wy(w),5.5,0,7);x.fill();x.stroke();
+  x.textAlign='left';x.font='600 12px JetBrains Mono,monospace';x.fillStyle=s.c;x.fillText((w>=0?'+':'−')+Math.abs(w).toFixed(2),gx0+22,wy(w)+4)}
  // the slice at your W
- if(G.state==='scan'){const S=gSliceSegs(w).map(p=>gProj(p,W,H));x.save();x.shadowColor='#F0997B';x.shadowBlur=14;x.strokeStyle='#F5C4B3';x.lineWidth=G.P4&&G.P4.length>100?1.3:2.2;x.lineCap='round';x.beginPath();for(let i=0;i<S.length;i+=2){x.moveTo(S[i][0],S[i][1]);x.lineTo(S[i+1][0],S[i+1][1])}x.stroke();x.restore();
-  const moving=(G.mv.up||G.mv.kUp||G.mv.dn||G.mv.kDn)&&G.fuel>0;
-  x.textAlign='center';x.font='13px Inter,sans-serif';x.fillStyle='#c3c1d8';
-  x.fillText(G.fuel<=0?'Your W fuel is used up. Answer from what you saw.':moving?'Moving through W…':'Nothing moves in W unless you do. Hold Q / E or the ▲ ▼ buttons to move your W.',W/2,96);
-  if(!S.length){x.fillStyle='#5f5c7a';x.fillText(G.sonarOn?(w<G.w0?'The object is higher in W. Move up.':'The object is lower in W. Move down.'):'Nothing here at this W. Move through W to search for it.',W/2,H/2+16)}
-  // fuel and time bars
-  const bx=110,bw=W-170;x.textAlign='left';x.font='10.5px JetBrains Mono,monospace';x.fillStyle='#8d8aa8';x.fillText('W FUEL',50,H-31);x.fillText('TIME',50,H-17);
-  x.fillStyle='#2c2944';x.fillRect(bx,H-38,bw,5);x.fillRect(bx,H-24,bw,5);x.fillStyle='#5DCAA5';x.fillRect(bx,H-38,bw*Math.max(0,G.fuel/G.fuelMax),5);x.fillStyle='#EF9F27';x.fillRect(bx,H-24,bw*Math.max(0,1-G.el/G.lim),5)}
+ if(G.state==='scan'){const S=gSliceSegs(w),big=G.P4&&G.P4.length>100;
+  if(S.length&&!G.hit){G.hit=true;gTone(990,.09,'sine',.04);gTone(1480,.12,'sine',.025,.06)}else if(!S.length)G.hit=false;
+  gDrawSlice(x,S,cx,cy,sc,s,big?1.1:2,false);
+  x.textAlign='center';x.font=(L.ph?'12px':'13px')+' Inter,sans-serif';x.fillStyle='rgba(240,228,205,.88)';
+  let msg=atl?GN[G.name]+' · move through W to see all of its slices':G.fuel<=0?'Your W fuel is used up. Answer from what you saw.':moving?'Moving through W…':L.ph?'Hold ▲ / ▼ to move your W.':'Nothing moves in W unless you do. Hold Q / E or the ▲ ▼ buttons to move your W.';
+  if(!G.tut)x.fillText(msg,W/2,L.top+8);
+  if(!S.length){x.fillStyle='rgba(205,190,165,.75)';x.font='13px Inter,sans-serif';x.fillText(G.sonarOn||G.tut?(w<G.w0?'The object is higher in W. Move up ▲':'The object is lower in W. Move down ▼'):'Nothing here at this W. Search through W.',cx,cy+4)}
+  if(atl){x.font='12px Inter,sans-serif';x.fillStyle='rgba(225,210,185,.85)';gWrap(x,GTIP[G.name],cx,cy+R+(L.ph?-2:2)-26,Math.min(W-40,560),15,2)}
+  // fuel (water) and time (sand) bars
+  const bx=L.ph?64:110,bw=W-bx-(L.ph?14:30),by=H-L.barH+8;x.textAlign='left';x.font='10px JetBrains Mono,monospace';x.fillStyle=s.b;x.fillText('W FUEL',L.ph?10:40,by+6);x.fillText('TIME',L.ph?10:40,by+20);
+  x.fillStyle='rgba(255,255,255,.07)';x.fillRect(bx,by,bw,6);x.fillRect(bx,by+14,bw,6);
+  x.fillStyle=s.water;x.fillRect(bx,by,bw*(G.tut||atl?1:Math.max(0,G.fuel/G.fuelMax)),6);x.fillStyle=G.el/G.lim>.75&&Math.sin(now/90)>0?'#ff7b5c':s.sand;x.fillRect(bx,by+14,bw*(G.tut||atl?1:Math.max(0,1-G.el/G.lim)),6);
+  if(G.tut||atl){x.fillStyle='rgba(0,0,0,.8)';x.font='600 9.5px JetBrains Mono,monospace';x.fillText(atl?'UNLIMITED IN THE ATLAS':'NO LIMITS IN THE TUTORIAL',bx+6,by+6.5)}
+  // readouts on the right
+  if(!L.ph&&W>=720){const rx=W-26;x.textAlign='right';x.font='10px JetBrains Mono,monospace';const rows=[['SLICE',S.length?(S.length/2)+' edges':'empty'],['SIZE',S.length?gRad(S).toFixed(2):'—'],['SEEN',G.seen.filter(Boolean).length+' / '+GNB+' steps'],['SONAR',atl?'always on':G.sonarOn?'on':G.sonar+' left']];
+   rows.forEach(([a,b],i)=>{x.fillStyle=s.b;x.globalAlpha=.75;x.fillText(a,rx,L.top+40+i*34);x.globalAlpha=1;x.fillStyle=s.c;x.font='600 13px JetBrains Mono,monospace';x.fillText(b,rx,L.top+55+i*34);x.font='10px JetBrains Mono,monospace'})}
+  // the tutorial's steps
+  if(G.tut){const far=G.tutDir>0?w>G.w1:w<G.w0,seenN=G.seen.filter(q=>q&&q.s.length).length,up=G.tutDir>0;
+   if(G.tut===1&&S.length)G.tut=2;if(G.tut===2&&!S.length&&far)G.tut=3;
+   const T=G.tut===1?`Step 1 of 3 · Your scanner shows only the 3D slice at your own W. Nothing is here yet. Hold ${up?'E (or ▲)':'Q (or ▼)'} to move ${up?'up':'down'} in W.`:
+    G.tut===2?'Step 2 of 3 · Contact! This cube is a slice of the 4D object. Keep holding: move on through it and watch what happens.':
+    `Step 3 of 3 · Through! A cube appeared all at once and kept its size (see the strip below: ${seenN} slices). Which 4D object does that? Pick it below (1 to 4).`;
+   x.fillStyle='rgba(10,8,5,.82)';const bw2=Math.min(W-24,620),bh=L.ph?58:48;gRR(x,W/2-bw2/2,L.top-6,bw2,bh,10);x.fill();x.strokeStyle=s.b;x.lineWidth=1;x.stroke();
+   x.fillStyle='#f6e7c6';x.font=(L.ph?'12px':'13px')+' Inter,sans-serif';x.textAlign='center';gWrap(x,T,W/2,L.top+12,bw2-24,16,3)}}
  if(G.state==='reveal'){const k=(now-G.revT)/1000;
   /* its full 4D shadow, held still in W; colour shows each part's W (the camera still orbits in 3D) */
-  if(G.P4){const P=G.P4.map(q=>{const qw=q[3]-G.c,f=3/(3-qw);return[...gProj([q[0]*f,q[1]*f,q[2]*f],W,H),qw]});
-   x.lineWidth=G.P4.length>100?.8:1.6;for(const[i,j]of G.E){x.strokeStyle=colW((P[i][2]+P[j][2])/2,.9);x.beginPath();x.moveTo(P[i][0],P[i][1]);x.lineTo(P[j][0],P[j][1]);x.stroke()}}
-  else{const S=gSliceSegs(G.c).map(p=>gProj(p,W,H));x.strokeStyle='#AFA9EC';x.lineWidth=1.4;x.beginPath();for(let i=0;i<S.length;i+=2){x.moveTo(S[i][0],S[i][1]);x.lineTo(S[i+1][0],S[i+1][1])}x.stroke()}
-  x.textAlign='center';x.font='600 22px Inter,sans-serif';x.fillStyle=G.ok?'#5DCAA5':'#F09595';x.fillText((G.ok?'Correct! ':'It was a ')+GN[G.name]+(G.ok?'  +'+G.gain:''),W/2,98);
-  x.font='14px Inter,sans-serif';x.fillStyle='#c3c1d8';x.fillText(GTIP[G.name],W/2,120);
-  x.font='12px Inter,sans-serif';x.fillStyle='#8d8aa8';x.fillText(G.P4?'Its full 4D shadow. Colour shows W; the green band on the gauge is where it sits.':'A hypersphere: its biggest slice, at its middle in W.',W/2,H-18);
-  if(k>2.6){if(G.lives<=0)gOver();else gNext()}}
- // particles
- G.parts=G.parts.filter(p=>p.l>0);for(const p of G.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l-=dt*1.1;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}x.globalAlpha=1}
-let gDrag=false,glx=0,gly=0;
-gc.addEventListener('pointerdown',e=>{gDrag=true;glx=e.clientX;gly=e.clientY;gc.setPointerCapture(e.pointerId)});
-gc.addEventListener('pointermove',e=>{if(!gDrag)return;G.yaw+=(e.clientX-glx)*.008;G.pitch=Math.max(-1.3,Math.min(1.3,G.pitch+(e.clientY-gly)*.008));glx=e.clientX;gly=e.clientY});
-['pointerup','pointercancel'].forEach(ev=>gc.addEventListener(ev,()=>gDrag=false));
+  if(G.P4){const P=G.P4.map(q=>{const qw=q[3]-G.c,f=2.6/(3-qw);return[...gPj([q[0]*f,q[1]*f,q[2]*f],cx,cy,sc),qw]});const E=G.E;
+   x.lineWidth=E.length>500?.7:1.4;const nb=6;for(let b=0;b<nb;b++){x.strokeStyle=colW(-1+2*(b+.5)/nb,.85);x.beginPath();for(const[i,j]of E){const qw=(P[i][3]+P[j][3])/2,bb=Math.max(0,Math.min(nb-1,Math.floor((qw+1)/2*nb)));if(bb!==b)continue;x.moveTo(P[i][0],P[i][1]);x.lineTo(P[j][0],P[j][1])}x.stroke()}}
+  else gDrawSlice(x,gSliceOf(G.obj,G.c),cx,cy,sc,s,1.4,false);
+  x.textAlign='center';x.font='600 '+(L.ph?18:22)+'px Inter,sans-serif';x.fillStyle=G.ok?'#7fe0b0':'#ff9d9d';
+  x.fillText(G.tut?(G.ok?'Yes! A tesseract':'It was a tesseract'):(G.ok?'Correct! ':'It was the ')+GN[G.name]+(G.ok&&G.gain?'  +'+G.gain:''),W/2,L.top+10);
+  x.font='13px Inter,sans-serif';x.fillStyle='rgba(240,228,205,.92)';gWrap(x,GTIP[G.name],W/2,L.top+32,Math.min(W-30,640),16,2);
+  if(!G.ok&&G.pick){x.fillStyle='rgba(255,170,160,.85)';x.font='12px Inter,sans-serif';gWrap(x,'You said '+GN[G.pick]+': '+GTIP[G.pick],W/2,cy+R-58,Math.min(W-30,600),15,2)}
+  x.font='11px Inter,sans-serif';x.fillStyle='rgba(205,190,165,.8)';x.fillText(L.ph?'Tap the scope or press Enter for the next one':'Its whole 4D shadow, colour = W. Press Enter or click the scope for the next object.',W/2,cy+R+(L.ph?-6:-8));
+  if(k>(G.tut?7:3.8))G.tut?(G.tut=0,gNext()):gAdvance()}
+ if(G.state==='idle'||G.state==='over'){const t=now/1000;x.save();x.translate(cx,cy);x.rotate(t*.2);x.strokeStyle=s.s;x.globalAlpha=.35;x.lineWidth=1.2;x.beginPath();x.arc(0,0,R*.35,0,7);x.stroke();x.beginPath();x.moveTo(0,0);x.lineTo(R*.92,0);x.stroke();x.restore();x.globalAlpha=1}
+ // the film strip: every slice you have passed through, at its W
+ gStrip(x,L,W,H,s,w,now);
+ // messages and particles
+ G.fx=G.fx.filter(f=>now-f.a<2600);G.fx.forEach((f,i)=>{const a=(now-f.a)/2600;x.globalAlpha=Math.min(1,(1-a)*2);x.textAlign='center';x.font=(f.big?'600 15px':'13px')+' Inter,sans-serif';const ty=cy-R*.55+i*22-a*14;x.fillStyle='rgba(8,6,4,.7)';const tw=x.measureText(f.t).width+20;gRR(x,W/2-tw/2,ty-15,tw,22,8);x.fill();x.fillStyle=f.col;x.fillText(f.t,W/2,ty+1)});x.globalAlpha=1;
+ G.parts=G.parts.filter(p=>p.l>0);for(const p of G.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l-=dt*1.1;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x-1.5,p.y-1.5,3,3)}x.globalAlpha=1}
+function gStrip(x,L,W,H,s,w,now){const y0=L.sy,h=L.strH,x0=L.ph?8:40,ww=W-x0-(L.ph?8:30),step=ww/GNB>=34?1:2,ids=[];for(let i=0;i<GNB;i+=step)ids.push(i);const cw=ww/ids.length;
+ x.fillStyle='rgba(0,0,0,.42)';gRR(x,x0-4,y0-4,ww+8,h+8,8);x.fill();x.strokeStyle=s.b;x.globalAlpha=.4;x.lineWidth=1;x.stroke();x.globalAlpha=1;
+ const live=G.state==='scan'||G.state==='reveal',rmax=1.05,pts=[];
+ ids.forEach((i,k)=>{const v=-GWMAX+i*GSTEP,X=x0+k*cw,q=live?G.seen[i]:null,here=live&&Math.abs(w-v)<GSTEP*step/2;
+  x.fillStyle=here?'rgba(255,255,255,.08)':'rgba(255,255,255,.025)';x.fillRect(X+1,y0,cw-2,h);
+  if(here){x.strokeStyle=s.c;x.globalAlpha=.6;x.strokeRect(X+1.5,y0+.5,cw-3,h-1);x.globalAlpha=1}
+  if(q&&q.s.length){gDrawSlice(x,q.s,X+cw/2,y0+h/2-5,Math.min(cw,h)*.36,s,.8,true,q.late?.4:1);pts.push([X+cw/2,y0+h-12-(h-22)*Math.min(1,q.r/rmax)])}
+  else if(q){x.fillStyle=s.b;x.globalAlpha=.5;x.fillRect(X+cw/2-1,y0+h/2-6,2,2);x.globalAlpha=1;pts.push(null)}
+  else{x.fillStyle='rgba(255,255,255,.18)';x.font='10px JetBrains Mono,monospace';x.textAlign='center';x.fillText('?',X+cw/2,y0+h/2-2);pts.push(null)}
+  if(!L.ph||k%2===0){x.fillStyle=s.b;x.globalAlpha=.8;x.font='9px JetBrains Mono,monospace';x.textAlign='center';x.fillText((v>0?'+':v<0?'−':'')+Math.abs(v),X+cw/2,y0+h-2);x.globalAlpha=1}});
+ /* the size of each slice you have seen, joined into a line: round objects curve, cones go straight, prisms stay flat */
+ x.strokeStyle=s.sand;x.globalAlpha=.55;x.lineWidth=1.2;x.beginPath();let pen=false;pts.forEach(p=>{if(p){x[pen?'lineTo':'moveTo'](p[0],p[1]);pen=true}else pen=false});x.stroke();x.globalAlpha=1;
+ if(!L.ph){x.fillStyle=s.b;x.globalAlpha=.7;x.font='9px JetBrains Mono,monospace';x.textAlign='left';x.fillText('SLICES YOU HAVE SEEN',x0,y0-8);x.textAlign='right';x.fillText('line = slice size',x0+ww,y0-8);x.globalAlpha=1}}
+function gRR(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function gWrap(x,t,cx,y,mw,lh,max){const ws=String(t).split(' '),out=[];let line='';for(const v of ws){const tt=line?line+' '+v:v;if(line&&x.measureText(tt).width>mw){out.push(line);line=v}else line=tt}if(line)out.push(line);
+ if(out.length>max){out.length=max;let l=out[max-1]+'…';while(x.measureText(l).width>mw&&l.length>2)l=l.slice(0,-2)+'…';out[max-1]=l}out.forEach((l,i)=>x.fillText(l,cx,y+i*lh))}
+let gDrag=false,glx=0,gly=0,gdx=0;
+gc.addEventListener('pointerdown',e=>{gDrag=true;glx=e.clientX;gly=e.clientY;gdx=0;gc.setPointerCapture(e.pointerId)});
+gc.addEventListener('pointermove',e=>{if(!gDrag)return;gdx+=Math.abs(e.clientX-glx)+Math.abs(e.clientY-gly);G.yaw+=(e.clientX-glx)*.008;G.pitch=Math.max(-1.3,Math.min(1.3,G.pitch+(e.clientY-gly)*.008));glx=e.clientX;gly=e.clientY});
+gc.addEventListener('pointerup',()=>{gDrag=false;if(gdx<8&&G.state==='reveal'&&performance.now()-G.revT>500){if(G.tut){G.tut=0;gNext()}else gAdvance()}});
+gc.addEventListener('pointercancel',()=>gDrag=false);
 /* the W buttons move your W only while they are held */
-[['gWup','up'],['gWdn','dn']].forEach(([id,k])=>{const b=$(id),on=e=>{e.preventDefault();G.mv[k]=1;b.classList.add('on')},off=()=>{G.mv[k]=0;b.classList.remove('on')};
+[['gWup','up'],['gWdn','dn']].forEach(([id,k])=>{const b=$(id),on=e=>{e.preventDefault();if(gSndOn)gAC();G.mv[k]=1;b.classList.add('on')},off=()=>{G.mv[k]=0;b.classList.remove('on')};
  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,off));b.addEventListener('contextmenu',e=>e.preventDefault())});
 $('gHold').addEventListener('click',gSonar);
 const gKeyW=e=>{const k=(e.key||'').toLowerCase(),c=e.code||'';return k==='e'||c==='KeyE'||k==='arrowup'?'kUp':k==='q'||c==='KeyQ'||k==='arrowdown'?'kDn':''};
 addEventListener('keydown',e=>{if(!$('p-game').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
  const m=gKeyW(e);if(m){if(G.state==='scan')e.preventDefault();G.mv[m]=1;return}
  if(e.key===' '){if(G.state==='scan'){e.preventDefault();if(!e.repeat)gSonar()}return}
- const n=/^[1-4]$/.test(e.key)?e.key:(/^(?:Digit|Numpad)([1-4])$/.exec(e.code||'')||[])[1];if(n)gAnswer(+n-1)});
+ if(e.key==='Enter'&&G.state==='reveal'&&performance.now()-G.revT>400){e.preventDefault();if(G.tut){G.tut=0;gNext()}else gAdvance();return}
+ if((e.key||'').toLowerCase()==='m'){gSndSet(!gSndOn);return}
+ const n=/^[1-6]$/.test(e.key)?e.key:(/^(?:Digit|Numpad)([1-6])$/.exec(e.code||'')||[])[1];if(n)gAnswer(+n-1)});
 addEventListener('keyup',e=>{const m=gKeyW(e);if(m)G.mv[m]=0});
-addEventListener('blur',()=>{G.mv.up=G.mv.dn=G.mv.kUp=G.mv.kDn=0});
-$('gStartBtn').onclick=gStart;$('gAgain').onclick=gStart;
-G.opts=['tesseract','hypersphere','5-cell','24-cell'];gOptsRender();$('gOpts').querySelectorAll('.gOpt').forEach(b=>b.disabled=true);gHud();
+addEventListener('blur',()=>{G.mv.up=G.mv.dn=G.mv.kUp=G.mv.kDn=0;gHum(false,0)});
+$('gStartBtn').onclick=()=>gStart('survey');$('gAgain').onclick=()=>gStart(G.mode==='daily'?'survey':G.mode);$('gDailyBtn').onclick=()=>gStart('daily');$('gAtlasBtn').onclick=()=>gStart('atlas');
+$('gTutBtn').onclick=()=>{GST.tut=0;gSave();gStart('survey')};$('gMenuBtn').onclick=gMenu;$('gSnd').onclick=()=>gSndSet(!gSndOn);$('gSnd').textContent=gSndOn?'🔊':'🔇';
+gSkinCss();gStartPanel();G.opts=['tesseract','hypersphere','5-cell','24-cell'];gOptsRender();$('gOpts').querySelectorAll('.gOpt').forEach(b=>b.disabled=true);gHud();
 
 /* ---------------- 4D practice world ---------------- */
 /* v21: there is no key for the fourth direction. The ground carries you through W: in some places it slopes into W the way a hill slopes
