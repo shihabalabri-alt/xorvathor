@@ -211,6 +211,8 @@
       if (label) { const s = D.createElement('span'); s.textContent = label; g.appendChild(s) }
       btns.forEach(b => g.appendChild(S.btn(b[0], b[1], b[2], b[3]))); pad.appendChild(g); return g
     };
+    /* one line under the game that says how to use the fourth direction */
+    S.wHint = html => { const p = D.createElement('p'); p.className = 'xgWHint'; p.style.cssText = 'flex-basis:100%;margin:0 0 2px;text-align:center;font:600 13px ' + FONT + ';color:#ffd27a;line-height:1.4'; p.innerHTML = html; pad.insertBefore(p, pad.firstChild); return p };
     S.tools = () => {
       const g = S.group('', [
         [AU.on ? '🔊' : '🔇', () => { AU.on = !AU.on; store.set('sound', AU.on); D.querySelectorAll('.xgSnd').forEach(x => x.textContent = AU.on ? '🔊' : '🔇'); if (!AU.on) { music(false); hum(0) } else if (S.playing) music(true, cfg.music) }, null, 'Sound on or off'],
@@ -397,6 +399,8 @@
     S.group('X Y', [['←', () => mv(1)], ['→', () => mv(0)], ['↑', () => mv(3)], ['↓', () => mv(2)]]);
     S.group('Z', [['Q −', () => mv(5)], ['E +', () => mv(4)]]);
     S.group('W', [['F −', () => mv(7)], ['R +', () => mv(6)]]); S.tools();
+    S.wHint('4th direction: step through a gold door with <b>F</b> / <b>R</b> (or the W buttons) to move your own W. You see only the slice at your W; your W never changes unless you step.');
+    root.xgState = () => ({ state, w: pos[3], z: pos[2], pos: pos.slice(), N, level, energy, open: open ? Array.from(open) : [], shards: shards.map(s => s.slice()), exit: exit.slice() });
     S.menu();
     function gen() {
       const n = N ** 4; open = new Uint8Array(n); const sn = new Uint8Array(n), st = [[0, 0, 0, 0]]; sn[0] = 1;
@@ -487,6 +491,8 @@
         cx.fillStyle = '#58a8ff'; if (o & 16) tri(cx, X + cs * .24, Y + cs * .27, ts, -Math.PI / 2); if (o & 32) tri(cx, X + cs * .24, Y + cs * .73, ts, Math.PI / 2);
         cx.fillStyle = '#ffc94a'; if (o & 64) tri(cx, X + cs * .76, Y + cs * .27, ts, 0); if (o & 128) tri(cx, X + cs * .76, Y + cs * .73, ts, Math.PI)
       }
+      /* shards one door away in Z or W shimmer faintly where they are, with the step that reaches them */
+      for (const s of shards) { const dz = s[2] - z, dw = s[3] - w; if (Math.abs(dz) + Math.abs(dw) === 1) { const [X, Y] = scr(s[0], s[1]); cx.strokeStyle = 'rgba(255,122,217,.45)'; cx.lineWidth = 1.5; cx.setLineDash([3, 4]); cx.beginPath(); cx.arc(X, Y, cs * .2, 0, 7); cx.stroke(); cx.setLineDash([]); txt(cx, dz ? (dz > 0 ? 'Z+' : 'Z−') : (dw > 0 ? 'W+' : 'W−'), X, Y + cs * .3, '700 ' + Math.max(8, Math.round(cs * .1)) + 'px ' + FONT, 'rgba(255,150,225,.8)') } }
       for (const s of shards) if (s[2] === z && s[3] === w) {
         const [X, Y] = scr(s[0], s[1]), r = cs * .17;
         cx.save(); cx.translate(X, Y); cx.rotate(t * 1.6); cx.fillStyle = '#ff7ad9'; cx.shadowColor = '#ff7ad9'; cx.shadowBlur = 18;
@@ -539,7 +545,7 @@
       cx.fillStyle = '#58a8ff'; tri(cx, 22, ly1, 5, -Math.PI / 2); txt(cx, 'Z doors (Q/E)', 32, ly1, '600 12px ' + FONT, '#9fc8ff', 'left');
       cx.fillStyle = '#ffc94a'; tri(cx, lx2, H - 17, 5, 0); txt(cx, 'W doors (F/R)', lx2 + 10, H - 17, '600 12px ' + FONT, '#ffe09a', 'left');
       if (msgT > 0) { msgT -= dt; cx.globalAlpha = clamp(msgT, 0, 1); cx.font = '700 14px ' + FONT; const mw = cx.measureText(msg).width + 24; cx.fillStyle = 'rgba(6,5,11,.8)'; cx.fillRect(gx + gs / 2 - mw / 2, gy + 8, mw, 26); txt(cx, msg, gx + gs / 2, gy + 21, '700 14px ' + FONT, '#fff'); cx.globalAlpha = 1 }
-      S.hud(state === 'idle' ? [] : [['LEVEL', level], ['SHARDS', got + ' / 3'], ['CLOCK', mmss(runT)], ['PHASE', '◆'.repeat(energy) + '◇'.repeat(EMAX - energy)], ['SCORE', score.toLocaleString()], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
+      S.hud(state === 'idle' ? [] : [['LEVEL', level], ['SHARDS', got + ' / 3'], ['YOUR W', '▮'.repeat(w + 1) + '▯'.repeat(N - 1 - w) + ' ' + w], ['Z', z], ['CLOCK', mmss(runT)], ['PHASE', '◆'.repeat(energy) + '◇'.repeat(EMAX - energy)], ['SCORE', score.toLocaleString()], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
     }
   }
 
@@ -557,7 +563,7 @@ float sd4(vec4 q,float ty,float s){
  if(ty<3.5)return length(vec2(length(q.xyz)-s*.72,q.w))-s*.3;
  if(ty<4.5)return length(q)-s;
  return box4(q,vec4(3.6,2.6,.22,.42))-.3;}
-vec4 qOf(vec3 p,vec4 o,vec4 k){vec4 q=vec4(p-o.xyz,uW-o.w);if(k.x<4.5){q.xw=r2(k.z)*q.xw;q.yz=r2(k.z*.7)*q.yz;}return q;}
+vec4 qOf(vec3 p,vec4 o,vec4 k){vec4 q=vec4(p-o.xyz,uW-o.w);if(k.x<4.5){q.xz=r2(k.z)*q.xz;q.yz=r2(k.z*.7)*q.yz;q.xw=r2(k.w-1.)*q.xw;}return q;}
 float tun(vec3 p){return min(3.3-abs(p.x),2.3-abs(p.y));}
 float map(vec3 p){float d=tun(p);for(int i=0;i<10;i++){vec4 k=uQ[i];if(k.w>.5){d=min(d,sd4(qOf(p,uO[i],k),k.x,k.y));}}return d;}
 vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
@@ -602,6 +608,8 @@ void main(){
     const hold = k => [() => { keys[k] = 1 }, () => { keys[k] = 0 }];
     S.group('Steer', [['←', ...hold('l')], ['→', ...hold('r')], ['↑', ...hold('u')], ['↓', ...hold('d')]]);
     S.group('W', [['Q −', ...hold('wm')], ['E +', ...hold('wp')]]); S.tools();
+    S.wHint('4th direction: hold <b>Q</b> / <b>E</b> (or the W buttons) to shift your W. Each shape shows its true slice at your W, so it grows, shrinks or vanishes. Let go and your W stays.');
+    root.xgState = () => ({ state, w: W4, vw, dist, shields, objs: objs.filter(o => o.on).map(o => ({ type: o.type, w: o.w, size: o.size, tilt: o.tilt, z: o.z - dist })) });
     const gc = D.createElement('canvas'); gc.className = 'xgGL'; S.box.insertBefore(gc, S.cv);
     try {
       gl = gc.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) || gc.getContext('experimental-webgl');
@@ -626,13 +634,17 @@ void main(){
       if (ty === 3) return Math.hypot(Math.hypot(q[0], q[1], q[2]) - s * .72, q[3]) - s * .3;
       return box4(q, [3.6, 2.6, .22, .42]) - .3
     }
-    /* the same 4D distance the graphics card uses: q = (point − centre), turned in XW and YZ like the shader */
-    function sdAt(o, x, y, zr, w) { const q = [x - o.x, y - o.y, zr, w - o.w]; if (o.type < 5) { const [a, b] = r2(q[0], q[3], o.ang); q[0] = a; q[3] = b; const [c, d] = r2(q[1], q[2], o.ang * .7); q[1] = c; q[2] = d } return sd4(q, o.type, o.size) }
-    const wExt = o => o.type === 5 ? .72 : o.type === 4 ? o.size : o.type === 3 ? o.size * .3 : o.type === 1 ? o.size * .64 : o.size * .6;
+    /* the same 4D distance the graphics card uses: q = (point − centre). Each shape spins only in the ordinary 3D planes XZ and YZ,
+       then has a fixed tilt into W (XW). The spin never touches W, so while your W stays put, every slice keeps its size and shape:
+       only your own W changes what you see. */
+    function sdAt(o, x, y, zr, w) { const q = [x - o.x, y - o.y, zr, w - o.w]; if (o.type < 5) { let [a, b] = r2(q[0], q[2], o.ang); q[0] = a; q[2] = b; [a, b] = r2(q[1], q[2], o.ang * .7); q[1] = a; q[2] = b; [a, b] = r2(q[0], q[3], o.tilt || 0); q[0] = a; q[3] = b } return sd4(q, o.type, o.size) }
+    /* how far each shape reaches in W from its centre (exact for the tilted shapes): the W gauge draws these bands */
+    const wExt = o => { const s = Math.abs(Math.sin(o.tilt || 0)), c = Math.abs(Math.cos(o.tilt || 0)); return o.type === 5 ? .72 : o.type === 4 || o.type === 0 ? o.size : o.type === 3 ? o.size * (.72 * s + .3) : o.type === 1 ? o.size * .6 * (s + c) + .04 : o.size * .6 * (s + c) };
     function spawn(z) {
       const o = objs.find(x => !x.on); if (!o) return;
       const wall = dist > 250 && R() < Math.min(.3, .12 + dist / 20000), orb = !wall && R() < .3;
-      Object.assign(o, { on: true, z, x: wall ? 0 : (R() * 2 - 1) * 2.3, y: wall ? 0 : (R() * 2 - 1) * 1.5, w: wall ? (R() * 2 - 1) * 1.4 : (R() * 2 - 1) * 1.8, type: wall ? 5 : orb ? 4 : rnd(4), size: orb ? .34 : .8 + R() * (.45 + Math.min(.5, dist / 6000)), ang: R() * 6, spin: wall ? 0 : (R() * 2 - 1) * 1.3, minD: 9, done: false })
+      Object.assign(o, { on: true, z, x: wall ? 0 : (R() * 2 - 1) * 2.3, y: wall ? 0 : (R() * 2 - 1) * 1.5, w: wall ? (R() * 2 - 1) * 1.4 : (R() * 2 - 1) * 1.8, type: wall ? 5 : orb ? 4 : rnd(4), size: orb ? .34 : .8 + R() * (.45 + Math.min(.5, dist / 6000)), ang: R() * 6, spin: wall ? 0 : (R() * 2 - 1) * 1.3, minD: 9, done: false });
+      o.tilt = wall || orb ? 0 : R() * 1.2   /* a fixed lean into W: it never changes while the shape flies */
     }
     function reset() { px = py = vx = vy = W4 = vw = 0; dist = 0; speed = 9; shields = 3; inv = 0; score = 0; orbs = 0; nears = 0; streak = 0; phases = 0; nextZ = 18; sector = 1; objs.forEach(o => o.on = false) }
     function begin() { reset(); state = 'play'; say('Shift W with Q and E to slip past objects', 3) }
@@ -651,11 +663,11 @@ void main(){
       if (live || state === 'idle') {
         const ax = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), ay = (keys.u ? 1 : 0) - (keys.d ? 1 : 0), aw = (keys.wp ? 1 : 0) - (keys.wm ? 1 : 0);
         if (live) {
-          vx += (ax * 9 - vx * 4) * dt; vy += (ay * 9 - vy * 4) * dt; vw += (aw * 6 - vw * 5) * dt;
+          vx += (ax * 9 - vx * 4) * dt; vy += (ay * 9 - vy * 4) * dt; vw += (aw * 6 - vw * (aw ? 5 : 16)) * dt; if (!aw && Math.abs(vw) < .02) vw = 0;   /* let go of Q/E and your W settles at once */
           px = clamp(px + vx * dt, -2.85, 2.85); py = clamp(py + vy * dt, -1.85, 1.85); W4 = clamp(W4 + vw * dt, -2.4, 2.4);
           speed = Math.min(25, 9 + dist / 140); dist += speed * dt; score += speed * dt * (1 + Math.floor(streak / 5) * .5);
           if (dt > 0) hum(.25 + speed / 50)
-        } else { dist += 6 * dt; px = Math.sin(t * .4) * 1.2; py = Math.sin(t * .3) * .6; W4 = Math.sin(t * .25) * 1.3 }
+        } else { dist += 6 * dt; px = Math.sin(t * .4) * 1.2; py = Math.sin(t * .3) * .6; vw = 0 }   /* the menu's fly-by never moves W: W moves only when you press Q or E */
         while (nextZ < dist + 46) { spawn(nextZ); nextZ += Math.max(4.2, 7.5 - dist / 700) * (.8 + R() * .5) }
         for (const o of objs) {
           if (!o.on) continue; o.ang += o.spin * dt;
@@ -689,7 +701,7 @@ void main(){
         const gw = Math.max(64, Math.round(r.width * dpr * quality)), gh = Math.max(48, Math.round(r.height * dpr * quality));
         if (gc.width !== gw || gc.height !== gh) { gc.width = gw; gc.height = gh }
         gl.viewport(0, 0, gw, gh);
-        objs.forEach((o, i) => { UO[i * 4] = o.x || 0; UO[i * 4 + 1] = o.y || 0; UO[i * 4 + 2] = (o.z || 0) - dist; UO[i * 4 + 3] = o.w || 0; UQ[i * 4] = o.type || 0; UQ[i * 4 + 1] = o.size || 1; UQ[i * 4 + 2] = o.ang || 0; UQ[i * 4 + 3] = o.on ? 1 : 0 });
+        objs.forEach((o, i) => { UO[i * 4] = o.x || 0; UO[i * 4 + 1] = o.y || 0; UO[i * 4 + 2] = (o.z || 0) - dist; UO[i * 4 + 3] = o.w || 0; UQ[i * 4] = o.type || 0; UQ[i * 4 + 1] = o.size || 1; UQ[i * 4 + 2] = o.ang || 0; UQ[i * 4 + 3] = o.on ? 1 + (o.tilt || 0) : 0 });
         const shk = S.shakeNow() * .004;
         gl.uniform2f(U.uRes, gw, gh); gl.uniform1f(U.uT, t); gl.uniform1f(U.uW, W4); gl.uniform1f(U.uZ, dist); gl.uniform1f(U.uHit, Math.max(0, hitFx) * .6);
         gl.uniform1f(U.uHue, .62 + sector * .13); gl.uniform1f(U.uRoll, -vx * .035 + (Math.random() - .5) * shk); gl.uniform2f(U.uP, px + (Math.random() - .5) * shk, py + (Math.random() - .5) * shk);
@@ -714,7 +726,7 @@ void main(){
       cx.fillStyle = wCol(W4 / 2.4); tri(cx, gx0 - 16, Yw(W4), 7, 0); cx.fillRect(gx0 - 8, Yw(W4) - 1, 26, 2);
       txt(cx, (W4 >= 0 ? '+' : '−') + Math.abs(W4).toFixed(1), gx0 + 5, gy0 + gh2 + 12, '700 11px ' + FONT, '#fff');
       if (msgT > 0) { msgT -= dt; cx.globalAlpha = clamp(msgT * 1.5, 0, 1); txt(cx, msg, W / 2, H * .3, '800 ' + Math.round(clamp(W / 30, 14, 22)) + 'px ' + FONT, '#fff'); cx.globalAlpha = 1 }
-      S.hud(state === 'idle' ? [] : [['DEPTH', Math.round(dist).toLocaleString() + ' m'], ['SCORE', Math.round(score).toLocaleString()], ['SPEED', Math.round(speed * 3.6) + ' km/h'], ['SHIELDS', '◆'.repeat(Math.max(0, shields)) + '◇'.repeat(3 - Math.max(0, shields))], ['ORBS', orbs], ['COMBO', '×' + (1 + Math.floor(streak / 5) * .5).toFixed(1)]])
+      S.hud(state === 'idle' ? [] : [['DEPTH', Math.round(dist).toLocaleString() + ' m'], ['YOUR W', (W4 >= 0 ? '+' : '−') + Math.abs(W4).toFixed(2)], ['SCORE', Math.round(score).toLocaleString()], ['SPEED', Math.round(speed * 3.6) + ' km/h'], ['SHIELDS', '◆'.repeat(Math.max(0, shields)) + '◇'.repeat(3 - Math.max(0, shields))], ['ORBS', orbs], ['COMBO', '×' + (1 + Math.floor(streak / 5) * .5).toFixed(1)]])
     }
   }
 
@@ -725,7 +737,7 @@ void main(){
     let p = [R0, 0, 0, 0], v = [0, 1 / R0, 0, 0], fuel = 100, level = 1, score = 0, lives = 3, bea = [], mines = [], state = 'idle', thr = {}, trail = [], trailT = 0, msg = '', msgT = 0, boom = null, grazed = false;
     const S = shell(root, {
       id: 'orbit', tier: 'max', name: 'Orbit Zero', title: 'ORBIT ZERO', music: 65, frame, key, start: begin, away: () => { thr = {}; hum(0) },
-      intro: '<p>In our world, planets circle the Sun for billions of years. In 4D they can\'t: gravity weakens with the <b>cube</b> of the distance, and every orbit slowly spirals in or flies away. This is real 4D physics.</p><p>Fly a probe around a 4D star and touch every beacon. Beacons hide off in Z and W, where you can\'t see them. From level 4, dark-matter mines drift in the fourth dimension too. Watch the gauges and the dotted line that shows where you\'re falling.</p>',
+      intro: '<p>In our world, planets circle the Sun for billions of years. In 4D they can\'t: gravity weakens with the <b>cube</b> of the distance, and every orbit slowly spirals in or flies away. This is real 4D physics.</p><p>Fly a probe around a 4D star and touch every beacon. Beacons hide off in Z and W, where you can\'t see them. From level 4, dark-matter mines hide in the fourth dimension too. Watch the gauges and the dotted line that shows where you\'re falling.</p>',
       keys: '<b>←↑↓→</b> thrust X Y · <b>A</b> <b>D</b> thrust Z · <b>Q</b> <b>E</b> thrust W · <b>Space</b> brake · <b>P</b> pause',
       ach: [['first', 'First contact', 'Touch your first beacon'], ['l1', 'Orbiter', 'Clear level 1'], ['l3', 'Phase pilot', 'Clear level 3, the first with W'], ['graze', 'Sun-grazer', 'Fly within 0.6 of the star and live'], ['miser', 'Fuel miser', 'Clear a level with 60% fuel left'], ['l6', 'Deep space', 'Reach level 6']]
     });
@@ -734,6 +746,8 @@ void main(){
     S.group('Z', [['A −', ...hold('zm')], ['D +', ...hold('zp')]]);
     S.group('W', [['Q −', ...hold('wm')], ['E +', ...hold('wp')]]);
     S.group('', [['Brake', ...hold('br'), 'Brake (Space)']]); S.tools();
+    S.wHint('4th direction: thrust in W with <b>Q</b> / <b>E</b> (or the W buttons). Each beacon and mine is a 4D ball: you see its slice at your W, radius √(r² − ΔW²). Only the star\'s real 4D gravity moves you when you let go.');
+    root.xgState = () => ({ state, w: p[3], vw: v[3], p: p.slice(), level, fuel, bea: bea.map(b => ({ p: b.p.slice(), got: b.got })) });
     S.menu();
     const gauss = () => { let u = 0, w = 0; while (!u) u = R(); while (!w) w = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * w) };
     function resetShip() { p = [R0, 0, 0, 0]; v = [0, 1 / R0, 0, 0]; trail = [] }
@@ -790,9 +804,12 @@ void main(){
       }
       return tv
     }
+    /* a 4D ball of radius r seen at your W: its slice is a ball of radius √(r² − ΔW²). Out of your slice it shows only as a faint dashed ghost. */
     function phased(cx, q, r, col, solid, t) {
-      const s = pj(q); cx.strokeStyle = col; cx.lineWidth = solid ? 2.5 : 1.5; cx.globalAlpha = solid ? 1 : .5; cx.shadowColor = col; cx.shadowBlur = solid ? 16 : 0;
-      if (!solid) { cx.setLineDash([4, 5]); cx.lineDashOffset = t * 10 } cx.beginPath(); cx.arc(s[0], s[1], r * sc, 0, 7); cx.stroke(); cx.setLineDash([]); cx.shadowBlur = 0; return s
+      const s = pj(q), dw = q[3] - p[3], rs = Math.sqrt(Math.max(0, r * r - dw * dw));
+      cx.strokeStyle = col; cx.lineWidth = 1.2; cx.globalAlpha = .35; cx.setLineDash([4, 5]); cx.lineDashOffset = t * 10; cx.beginPath(); cx.arc(s[0], s[1], r * sc, 0, 7); cx.stroke(); cx.setLineDash([]);
+      if (rs > 0) { cx.globalAlpha = 1; cx.lineWidth = 2.5; cx.shadowColor = col; cx.shadowBlur = 16; cx.beginPath(); cx.arc(s[0], s[1], Math.max(1.5, rs * sc), 0, 7); cx.stroke(); cx.globalAlpha = .18; cx.fillStyle = col; cx.fill(); cx.shadowBlur = 0 }
+      cx.globalAlpha = solid ? 1 : .5; return s
     }
     function frame(dt) {
       const { cx, W, H } = S, t = S.time;
@@ -802,13 +819,14 @@ void main(){
       S.bg('140,120,255');
       cx.lineWidth = 1;
       for (let r = 1; r <= 6; r++) { cx.strokeStyle = 'rgba(190,180,255,' + (r === R0 ? .12 : .05) + ')'; cx.beginPath(); cx.ellipse(ox, oy, r * sc, r * sc * ct, 0, 0, 7); cx.stroke() }
-      const pul = 1 + .06 * Math.sin(t * 3);
+      /* the star is a 4D ball of light at W = 0: away from W = 0 you see a smaller slice of it */
+      const pul = (1 + .06 * Math.sin(t * 3)) * Math.sqrt(Math.max(.06, 1 - (p[3] / 1.6) ** 2));
       const g = cx.createRadialGradient(ox, oy, 0, ox, oy, sc * 1.6 * pul); g.addColorStop(0, 'rgba(255,240,210,1)'); g.addColorStop(.18, 'rgba(255,190,110,.9)'); g.addColorStop(.45, 'rgba(255,120,60,.25)'); g.addColorStop(1, 'rgba(255,90,40,0)');
       cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, sc * 1.6 * pul, 0, 7); cx.fill();
       { const q = p.slice(), u = v.slice(); for (let i = 0; i < 520; i++) { const a = acc(q); for (let k = 0; k < 4; k++) { u[k] += a[k] * .03; q[k] += u[k] * .03 } const r = Math.hypot(...q); if (r < CRASH || r > LOST) break; if (i % 5 === 0) { const s = pj(q); cx.fillStyle = wCol(q[3] / 3, .55 * (1 - i / 520)); cx.fillRect(s[0] - 1, s[1] - 1, 2, 2) } } }
       for (let i = 1; i < trail.length; i++) { cx.strokeStyle = wCol(trail[i][3] / 3, i / trail.length * .8); cx.lineWidth = 2; line(cx, pj(trail[i - 1]), pj(trail[i])) }
       for (const m of mines) {
-        const dw = m.p[3] - p[3], inph = Math.abs(dw) < .45, s = phased(cx, m.p, .35, '#ff4d5e', inph, t);
+        const dw = m.p[3] - p[3], inph = Math.abs(dw) < .35, s = phased(cx, m.p, .35, '#ff4d5e', inph, t);
         cx.globalAlpha = inph ? 1 : .5; cx.strokeStyle = '#ff4d5e'; cx.lineWidth = 1.5;
         for (let k = 0; k < 8; k++) { const a = k * .785 + t; line(cx, [s[0] + Math.cos(a) * .35 * sc, s[1] + Math.sin(a) * .35 * sc], [s[0] + Math.cos(a) * .5 * sc, s[1] + Math.sin(a) * .5 * sc]) }
         if (!inph) txt(cx, 'W ' + (dw > 0 ? '+' : '−') + Math.abs(dw).toFixed(1), s[0], s[1] - .62 * sc, '700 10px ' + FONT, '#ff8a95'); cx.globalAlpha = 1
@@ -816,7 +834,7 @@ void main(){
       let tgt = null, td = 1e9;
       for (const b of bea) {
         if (b.got) continue; const d = d4(b.p, p); if (d < td) { td = d; tgt = b }
-        const dw = b.p[3] - p[3], inph = Math.abs(dw) < .45, col = wCol(b.p[3] / 3), s = phased(cx, b.p, CATCH, col, inph, t);
+        const dw = b.p[3] - p[3], inph = Math.abs(dw) < CATCH, col = wCol(b.p[3] / 3), s = phased(cx, b.p, CATCH, col, inph, t);
         cx.fillStyle = col; cx.beginPath(); cx.arc(s[0], s[1], 3, 0, 7); cx.fill();
         if (!inph) txt(cx, 'W ' + (dw > 0 ? '+' : '−') + Math.abs(dw).toFixed(1), s[0], s[1] - CATCH * sc - 9, '700 11px ' + FONT, col);
         cx.globalAlpha = 1
@@ -845,7 +863,7 @@ void main(){
       if (msgT > 0) { msgT -= dt; cx.globalAlpha = clamp(msgT, 0, 1); txt(cx, msg, W * .45, 82, '700 15px ' + FONT, '#fff'); cx.globalAlpha = 1 }
       if (state !== 'idle' && fuel <= 0) txt(cx, 'OUT OF FUEL: drifting', W * .45, H - 22, '700 13px ' + FONT, '#ff8076');
       const n = bea.filter(b => b.got).length;
-      S.hud(state === 'idle' ? [] : [['LEVEL', level], ['BEACONS', n + ' / ' + bea.length], ['FUEL', Math.round(fuel) + '%'], ['LIVES', '●'.repeat(Math.max(0, lives)) + '○'.repeat(3 - Math.max(0, lives))], ['SCORE', score.toLocaleString()], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
+      S.hud(state === 'idle' ? [] : [['LEVEL', level], ['BEACONS', n + ' / ' + bea.length], ['YOUR W', (p[3] >= 0 ? '+' : '−') + Math.abs(p[3]).toFixed(2)], ['FUEL', Math.round(fuel) + '%'], ['LIVES', '●'.repeat(Math.max(0, lives)) + '○'.repeat(3 - Math.max(0, lives))], ['SCORE', score.toLocaleString()], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
     }
   }
 
@@ -864,6 +882,8 @@ void main(){
     S.group('X Y', [['←', () => turn(1)], ['→', () => turn(0)], ['↑', () => turn(2)], ['↓', () => turn(3)]]);
     S.group('Z', [['Q −', () => turn(5)], ['E +', () => turn(4)]]);
     S.group('W', [['F −', () => turn(7)], ['R +', () => turn(6)]]); S.tools();
+    S.wHint('4th direction: turn into W with <b>F</b> / <b>R</b> (or the W buttons). Your W changes only on the steps you choose to take in W; the big board is the slice at your W.');
+    root.xgState = () => ({ state, w: sn[0] ? sn[0][3] : null, head: sn[0] ? sn[0].slice() : null, body: sn.map(s => s.slice()), dir, queue: queue.slice(), len: sn.length, food: food && food.slice() });
     S.menu();
     function free() { for (let k = 0; k < 5000; k++) { const c = [rnd(N), rnd(N), rnd(N), rnd(N)]; if (!sn.some(s => same(s, c)) && !(food && same(food, c)) && !(prism && same(prism, c))) return c } return [0, 0, 0, 0] }
     function begin() { sn = [[2, 2, 2, 2], [1, 2, 2, 2], [0, 2, 2, 2]]; dir = 0; queue = []; eaten = 0; intv = .32; score = 0; acc = 0; prism = null; food = null; food = free(); visited = new Set(['2,2']); state = 'play' }
@@ -934,7 +954,7 @@ void main(){
       }
       if (dead > 0) { dead -= dt * .8; cx.fillStyle = 'rgba(255,60,60,' + clamp(dead, 0, 1) * .25 + ')'; cx.fillRect(0, 0, W, H) }
       if (msgT > 0) { msgT -= dt; cx.globalAlpha = clamp(msgT, 0, 1); txt(cx, msg, W / 2, top + 6, '700 15px ' + FONT, '#fff'); cx.globalAlpha = 1 }
-      S.hud(state === 'idle' ? [] : [['LENGTH', sn.length], ['SCORE', score.toLocaleString()], ['SPEED', (1 / intv).toFixed(1) + '/s'], ['SLICES', visited.size + ' / 25'], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
+      S.hud(state === 'idle' ? [] : [['LENGTH', sn.length], ['YOUR W', hd ? '▮'.repeat(hd[3] + 1) + '▯'.repeat(N - 1 - hd[3]) + ' ' + hd[3] : '-'], ['SCORE', score.toLocaleString()], ['SPEED', (1 / intv).toFixed(1) + '/s'], ['SLICES', visited.size + ' / 25'], ['MODE', S.mode === 'daily' ? 'DAILY' : 'RUN']])
     }
   }
 
@@ -947,7 +967,7 @@ void main(){
     ['orbit', 'orbit-zero', 'Orbit Zero', 'max', '🪐', 'Real 4D gravity: no orbit is stable. Touch every beacon, avoid the mines.', 6, 'explore'],
     ['snake', 'hypersnake', 'Hypersnake', 'max', '🐍', 'Snake on a 5×5×5×5 board with eight directions to turn.', 6, 'action'],
     ['craft', 'craft', 'XorCraft', 'max', '🧱', 'The full block world: mine, build and survive in 0D, 1D, 2D, 3D and 4D. Endless worlds.', 0, 'explore', 1],
-    ['wscan', 'game', 'W-Scanner', 'free', '📡', 'Name the 4D object from its 3D slice before it slips out of our world. Free for everyone.', 0, 'action', 1]];
+    ['wscan', 'game', 'W-Scanner', 'free', '📡', 'Move your own W to find the 4D object, then name it from its 3D slice. Free for everyone.', 0, 'action', 1]];
   const HALLS = [];
   function hall(root) {
     let cat = store.get('hall-cat', 'all');
