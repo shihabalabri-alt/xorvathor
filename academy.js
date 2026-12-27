@@ -1,7 +1,7 @@
-/* XorVathor Academy: the Pro lessons (275, in 11 units) and the Max lessons (500, in 10 units).
+/* XorVathor Academy: the Academy lessons (275, in 11 units, pages pro-*) and the Advanced Academy lessons (500, in 10 units, pages max-*). All free.
    The texts come from academy-data.json. Each unit is one page of the site (#pro-1 … #pro-11, #max-1 … #max-10),
    with a 4D shape you can turn by dragging it, the lessons ten at a time, and a search through every lesson.
-   Pro units are for Pro, trial and Max; Max units are for Max (the page lock in index.html does the gating). */
+   Every unit is free and open to everyone. */
 (function () {
   'use strict';
   const D = document;
@@ -104,7 +104,7 @@
   /* ---------------- a unit page ---------------- */
   function lessonHTML(k, l, i) {
     const n = i + 1, id = key(k, i), done = read.has(id);
-    let h = '<article class="acL' + (done ? ' done' : '') + '" id="ac-' + id + '"><div class="acNo">' + (k === 'max' ? 'MAX ' + String(n).padStart(3, '0') : 'Lesson ' + n) + '</div><h3>' + esc(l.t) + '</h3><p class="acX">' + esc(l.x) + '</p>';
+    let h = '<article class="acL' + (done ? ' done' : '') + '" id="ac-' + id + '"><div class="acNo">' + ('Lesson ' + n) + '</div><h3>' + esc(l.t) + '</h3><p class="acX">' + esc(l.x) + '</p>';
     if (l.u) h += '<div class="acTip"><b>Understanding technique</b><p>' + esc(l.u) + '</p></div>';
     if (l.h) h += '<div class="acTip acHack"><b>🧠 Brain-Hack technique</b><p>' + esc(l.h) + '</p></div>';
     if (l.w) { const words = l.w.replace(/^(Pro Link:)/, '').split(/\s*[•·]\s*|\s*(?:Related|Opposites?|Pro Link):\s*/).map(s => s.trim()).filter(s => s && s.length < 60);
@@ -115,13 +115,13 @@
   function render(sec, k, u) {
     const list = DATA[k], per = PER[k], from = (u - 1) * per, to = Math.min(list.length, from + per), units = UNITS[k], [title, kind] = units[u - 1];
     const max = k === 'max';
-    sec.innerHTML = '<div class="acHead"><span class="tag">' + (max ? 'Max Academy' : 'Pro Academy') + ' · Unit ' + u + ' of ' + units.length + '</span><h1>' + esc(title) + '</h1>' +
-      '<p class="lead">' + (max ? 'Lessons ' + (from + 1) + ' to ' + to + ' of 500. Each one goes deeper than Pro, with a Brain-Hack to picture it in seconds and a word web linking it to everything else.' : 'Lessons ' + (from + 1) + ' to ' + to + ' of 275, in plain words, step by step.') + '</p>' +
+    sec.innerHTML = '<div class="acHead"><span class="tag">' + (max ? 'Advanced Academy' : 'Academy') + ' · Unit ' + u + ' of ' + units.length + '</span><h1>' + esc(title) + '</h1>' +
+      '<p class="lead">' + (max ? 'Lessons ' + (from + 1) + ' to ' + to + ' of 500. Each one goes deeper than the first Academy, with a Brain-Hack to picture it in seconds and a word web linking it to everything else.' : 'Lessons ' + (from + 1) + ' to ' + to + ' of 275, in plain words, step by step.') + '</p>' +
       '<div class="acProg"><div><i></i></div><span></span></div></div>' +
       '<div class="acLab' + (max ? ' acLabMax' : '') + '"></div>' +
-      '<div class="acSearch"><input type="search" placeholder="' + (max ? 'Smart Word-Search: type any word, like tesseract, Ana, slice…' : 'Search all 275 Pro lessons…') + '" aria-label="Search the lessons"><div class="acRes" hidden></div></div>' +
+      '<div class="acSearch"><input type="search" placeholder="' + (max ? 'Smart Word-Search: type any word, like tesseract, Ana, slice…' : 'Search all 275 lessons…') + '" aria-label="Search the lessons"><div class="acRes" hidden></div></div>' +
       '<div class="acPager"></div><div class="acList"></div><div class="acPager"></div>' +
-      '<div class="acNext">' + (u > 1 ? '<a class="btn" href="#' + k + '-' + (u - 1) + '">← Unit ' + (u - 1) + '</a>' : '<span></span>') + (u < units.length ? '<a class="btn pri" href="#' + k + '-' + (u + 1) + '">Unit ' + (u + 1) + ': ' + esc(units[u][0]) + ' →</a>' : (max ? '<span class="acEnd">🏆 You finished the Max Academy!</span>' : '<a class="btn pri" href="#max-1">Continue in the Max Academy →</a>')) + '</div>';
+      '<div class="acNext">' + (u > 1 ? '<a class="btn" href="#' + k + '-' + (u - 1) + '">← Unit ' + (u - 1) + '</a>' : '<span></span>') + (u < units.length ? '<a class="btn pri" href="#' + k + '-' + (u + 1) + '">Unit ' + (u + 1) + ': ' + esc(units[u][0]) + ' →</a>' : (max ? '<span class="acEnd">🏆 You finished the Advanced Academy!</span>' : '<a class="btn pri" href="#max-1">Continue in the Advanced Academy →</a>')) + '</div>';
     lab(sec.querySelector('.acLab'), kind, max);
     const pages = Math.ceil((to - from) / PAGE); let pg = 0;
     const show = p => {
@@ -143,7 +143,7 @@
       const words = q.split(/\s+/), hits = [];
       list.forEach((l, i) => { const t = (l.t + ' ' + l.x + ' ' + (l.u || '') + ' ' + (l.h || '') + ' ' + (l.w || '')).toLowerCase(); if (words.every(w => t.includes(w))) hits.push(i) });
       res.hidden = false;
-      res.innerHTML = hits.length ? '<p>' + hits.length + ' lesson' + (hits.length === 1 ? '' : 's') + ' about “' + esc(inp.value.trim()) + '”</p>' + hits.slice(0, 40).map(i => '<button type="button" class="acHit" data-i="' + i + '"><b>' + (max ? 'MAX ' + String(i + 1).padStart(3, '0') : 'Lesson ' + (i + 1)) + '</b> ' + esc(list[i].t) + ' <span>Unit ' + (Math.floor(i / per) + 1) + '</span></button>').join('') : '<p>No lesson has that word yet. Try a shorter word.</p>'
+      res.innerHTML = hits.length ? '<p>' + hits.length + ' lesson' + (hits.length === 1 ? '' : 's') + ' about “' + esc(inp.value.trim()) + '”</p>' + hits.slice(0, 40).map(i => '<button type="button" class="acHit" data-i="' + i + '"><b>' + ('Lesson ' + (i + 1)) + '</b> ' + esc(list[i].t) + ' <span>Unit ' + (Math.floor(i / per) + 1) + '</span></button>').join('') : '<p>No lesson has that word yet. Try a shorter word.</p>'
     }
     inp.addEventListener('input', search); inp.addEventListener('keydown', e => e.stopPropagation());
     show(0);
@@ -152,7 +152,7 @@
   function route() {
     const m = /^#(pro|max)-(\d+)$/.exec(location.hash); if (!m) return; const k = m[1], u = +m[2];
     const sec = D.querySelector('#p-' + k + '-' + u + ' .acRoot'); if (!sec || sec.dataset.done) return;
-    if (D.getElementById('p-' + k + '-' + u).classList.contains('tsLocked')) return;   // locked for this plan: the lock screen shows instead
+    if (D.getElementById('p-' + k + '-' + u).classList.contains('tsLocked')) return;   // (nothing is locked any more: every lesson is free)
     sec.dataset.done = '1'; sec.innerHTML = '<p class="lead">Loading the lessons…</p>';
     load().then(() => render(sec, k, u), () => { sec.dataset.done = ''; sec.innerHTML = '<p class="lead">The lessons could not load. Check your internet and try again.</p>' })
   }
@@ -172,9 +172,6 @@
 .acWord{border:1px solid var(--line);background:rgba(127,127,127,.08);color:inherit;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}.acWord:hover{border-color:var(--acc);color:var(--acc)}
 .acDone{margin-top:14px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font:600 13px Inter,sans-serif;cursor:pointer}.acL.done{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}.acL.done .acDone{background:var(--acc);color:var(--accink,#111);border-color:var(--acc)}
 .acNext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0}.acEnd{font-weight:700;color:var(--acc)}
-#navList a.nav[data-id^="pro-"]::after,#navList a.nav[data-id^="max-"]::after{margin-left:auto;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
-#navList a.nav[data-id^="pro-"]::after{content:"PRO";background:linear-gradient(135deg,#ffd27a,#ffa53d);color:#1f1400}
-#navList a.nav[data-id^="max-"]::after{content:"MAX";background:linear-gradient(135deg,#7fa5ff,#b28cff);color:#0b0d1c}
 html:not(.space):not(.pd) .acLab,html:not(.space):not(.pd) .acRes,html:not(.space):not(.pd) .acSearch input{background:#fafafc}`;
   const st = D.createElement('style'); st.textContent = CSS; D.head.appendChild(st);
   addEventListener('hashchange', () => setTimeout(route, 30));

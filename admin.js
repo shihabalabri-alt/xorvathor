@@ -1,5 +1,5 @@
 /* XorVathor site tools: applies the owner's site settings for every visitor, records signed-in activity,
-   and gives admin accounts a 'Switch my plan' row in Settings. The owner dashboard is not part of the website. */
+   and marks admin accounts. The owner dashboard is not part of the website. */
 (function () {
   'use strict';
   const D = document;
@@ -22,13 +22,6 @@
   function applySite(s) {
     SITE = s && typeof s === 'object' ? s : {};
     const pages = SITE.pages || {}, adm = isAdmin();
-    const G = TS() && TS().gates;
-    if (G) {
-      if (!ORIG) ORIG = { lock: new Set(G.LOCK), max: new Set(G.MAXONLY) };
-      G.LOCK.clear(); ORIG.lock.forEach(x => G.LOCK.add(x)); G.MAXONLY.clear(); ORIG.max.forEach(x => G.MAXONLY.add(x));
-      for (const id in pages) { const p = pages[id].plan; if (!p) continue; G.LOCK.delete(id); G.MAXONLY.delete(id); if (p === 'pro') G.LOCK.add(id); if (p === 'max') G.MAXONLY.add(id) }
-      try { G.planUI() } catch (e) { }
-    }
     const hid = Object.keys(pages).filter(id => pages[id].hide && /^[a-z0-9-]+$/.test(id));
     let st = D.getElementById('xvSiteCss'); if (!st) { st = D.createElement('style'); st.id = 'xvSiteCss'; D.head.appendChild(st) }
     st.textContent = hid.length ? (adm ? hid.map(id => '#navList a.nav[data-id="' + id + '"]').join(',') + '{opacity:.4;text-decoration:line-through}'
@@ -89,12 +82,9 @@
     const sec = D.getElementById('st-account'); if (!sec) return; let r = D.getElementById('admRow');
     if (!isAdmin()) { if (r) r.remove(); return }
     if (!D.getElementById('admCss')) { const st = D.createElement('style'); st.id = 'admCss'; st.textContent = '#admRow .admSeg{display:inline-flex;gap:4px;flex-wrap:wrap}#admRow .admSeg button.on{outline:2px solid var(--acc)}'; D.head.appendChild(st) }
-    if (r) return; let v = ''; try { v = localStorage.getItem('xv-admin-view') || 'max' } catch (e) { v = 'max' }
+    if (r) return;
     r = D.createElement('div'); r.id = 'admRow';
-    r.innerHTML = (isOwner() ? '<div class="stRow"><div class="stL"><b>Switch my plan</b><span>Only on your account. See the whole site as Normal, Pro or Max.</span></div><div class="stC"><span class="admSeg">' +
-      ['free', 'pro', 'max'].map(p => '<button type="button" class="btn' + (p === v ? ' on' : '') + '" data-v="' + p + '">' + { max: 'Max', pro: 'Pro', free: 'Normal' }[p] + '</button>').join('') + '</span></div></div>' : '') ;
     sec.appendChild(r);
-    r.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { try { localStorage.setItem('xv-admin-view', b.dataset.v) } catch (e) { } location.reload() })
   }
 
   function onHash() { guard() }

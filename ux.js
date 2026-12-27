@@ -1,7 +1,7 @@
 /* XorVathor menu and help:
    1. Categories in the side menu fold open and closed (like Discord). The open page always stays visible. Saved on this device.
-   2. A new account menu under your name: who you are, your plan, Settings, Plans, Admin, Report a problem, Front page, Sign out.
-   3. "Report a problem" for everything: payments, bugs, games, Kiln, languages, lessons, ideas. Reports go to the admin dashboard. */
+   2. A new account menu under your name: who you are, Settings, Admin, Report a problem, Front page, Sign out.
+   3. "Report a problem" for everything: bugs, Kiln, languages, lessons, ideas. Reports go to the admin dashboard. */
 (function () {
   'use strict';
   const D = document, H = D.documentElement, KEY = 'xv-nav-closed';
@@ -91,17 +91,15 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
   }
   function toggle(g) { const k = keyOf(g); closed.has(k) ? closed.delete(k) : closed.add(k); try { localStorage.setItem(KEY, JSON.stringify([...closed])) } catch (e) { } paint(g) }
   /* ---------- 2. the account menu ---------- */
-  const PLAN = { max: 'MAX', pro: 'PRO', trial: 'FREE TRIAL', free: 'FREE', none: '' };
   function menu() {
     const m = D.querySelector('#tsChip .tsChipMenu'); if (!m || m.classList.contains('ux')) return;
     const p = prof() || {}; const old = [...m.querySelectorAll('.tsChipItem')]; const front = old[0], out = old[1]; m.classList.add('ux'); m.textContent = '';
-    const name = p.name || 'Explorer', plan = H.dataset.plan || 'free';
+    const name = p.name || 'Explorer';
     const head = D.createElement('div'); head.className = 'uxHead';
-    head.innerHTML = '<div class="uxAv">' + esc(name.trim().charAt(0).toUpperCase() || '★') + '</div><div class="uxWho"><b data-notr>' + esc(name) + '</b><span data-notr>' + esc(p.email || (p.via === 'local' ? T('On this device only') : '')) + '</span>' + (PLAN[plan] ? '<i class="uxPlan">' + esc(T(PLAN[plan])) + (p.admin ? ' · ADMIN' : '') + '</i>' : '') + '</div>';
+    head.innerHTML = '<div class="uxAv">' + esc(name.trim().charAt(0).toUpperCase() || '★') + '</div><div class="uxWho"><b data-notr>' + esc(name) + '</b><span data-notr>' + esc(p.email || (p.via === 'local' ? T('On this device only') : '')) + '</span>' + (p.admin && p.via !== 'local' ? '<i class="uxPlan">ADMIN</i>' : '') + '</div>';
     m.appendChild(head);
     const item = (ic, label, fn, cls) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'tsChipItem' + (cls ? ' ' + cls : ''); b.innerHTML = svg(IC[ic]) + '<span>' + esc(T(label)) + '</span>'; b.onclick = e => { e.stopPropagation(); m.hidden = true; fn() }; m.appendChild(b); return b };
     item('set', 'Settings', () => { location.hash = '#prefs' });
-    item('plan', plan === 'max' ? 'My plan' : 'Plans and pricing', () => { location.hash = '#pricing' });
     if (p.admin && p.via !== 'local') item('adm', 'Admin dashboard', () => { if (window.XV_ADMIN) window.XV_ADMIN.open() });
     item('rep', 'Report a problem', () => report());
     const sep = D.createElement('div'); sep.className = 'uxSep'; m.appendChild(sep);
@@ -109,18 +107,18 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
     if (out) { out.innerHTML = svg(IC.out) + '<span>' + esc(out.textContent) + '</span>'; out.classList.add('uxOut'); m.appendChild(out) }
   }
   /* ---------- 3. report a problem ---------- */
-  const KINDS = [['payment', 'I paid, but my plan did not change'], ['bug', 'Something is broken'], ['game', 'A problem in a game'], ['kiln', 'Kiln, the AI helper'], ['language', 'Language or translation'], ['lesson', 'A mistake in a lesson'], ['idea', 'An idea to make XorVathor better'], ['other', 'Something else']];
+  const KINDS = [['bug', 'Something is broken'], ['kiln', 'Kiln, the AI helper'], ['language', 'Language or translation'], ['lesson', 'A mistake in a lesson'], ['idea', 'An idea to make XorVathor better'], ['other', 'Something else']];
   function report(kind) {
     let r = D.getElementById('uxRep'); if (r) r.remove(); const p = prof() || {};
     r = D.createElement('div'); r.id = 'uxRep';
     r.innerHTML = '<form class="uxBox" role="dialog" aria-label="Report a problem"><h3>' + esc(T('Report a problem')) + '</h3><p class="uxS">' + esc(T('Tell us what happened. We read every report and fix what we can.')) + '</p>' +
       '<label>' + esc(T('What is it about?')) + '</label><select>' + KINDS.map(([k, l]) => '<option value="' + k + '"' + (k === kind ? ' selected' : '') + '>' + esc(T(l)) + '</option>').join('') + '</select>' +
-      '<label>' + esc(T('What happened?')) + '</label><textarea maxlength="3000" required placeholder="' + esc(T('For example: I pressed Go Pro and paid, but the site still says Free.')) + '"></textarea>' +
+      '<label>' + esc(T('What happened?')) + '</label><textarea maxlength="3000" required placeholder="' + esc(T('For example: the picture in lesson 4 does not move.')) + '"></textarea>' +
       '<label>' + esc(T('Your email, so we can answer you (optional)')) + '</label><input type="email" maxlength="200" value="' + esc(p.email || '') + '">' +
       '<div class="uxMsg"></div><div class="uxRow"><button type="button" class="btn uxNo">' + esc(T('Cancel')) + '</button><button type="submit" class="btn pri">' + esc(T('Send report')) + '</button></div></form>';
     D.body.appendChild(r); const f = r.querySelector('form'), sel = f.querySelector('select'), ta = f.querySelector('textarea'), em = f.querySelector('input'), msg = f.querySelector('.uxMsg');
     const close = () => r.remove(); f.querySelector('.uxNo').onclick = close; r.addEventListener('click', e => { if (e.target === r) close() }); setTimeout(() => ta.focus(), 50);
-    const hint = () => { if (sel.value === 'payment') msg.textContent = T('Please write the email you paid with, and roughly when you paid.'); else msg.textContent = '' }; sel.onchange = hint; hint();
+    
     f.onsubmit = async e => { e.preventDefault(); const text = ta.value.trim(); if (text.length < 5) { msg.textContent = T('Please write a little more.'); return }
       const btn = f.querySelector('[type=submit]'); btn.disabled = true; msg.textContent = T('Sending…');
       try {
@@ -141,7 +139,7 @@ html.pd-max .tsChipMe{background:rgba(12,9,30,.7)!important;border:1px solid rgb
   function settingsRow() {
     const sec = D.getElementById('st-account'); if (!sec || D.getElementById('uxRepRow')) return;
     const r = D.createElement('div'); r.className = 'stRow'; r.id = 'uxRepRow';
-    r.innerHTML = '<div class="stL"><b>' + esc(T('Report a problem')) + '</b><span>' + esc(T('A payment that did not work, a bug, a game, Kiln, or an idea')) + '</span></div><div class="stC"><button type="button" class="btn">' + esc(T('Report')) + '</button></div>';
+    r.innerHTML = '<div class="stL"><b>' + esc(T('Report a problem')) + '</b><span>' + esc(T('A bug, a mistake in a lesson, Kiln, or an idea')) + '</span></div><div class="stC"><button type="button" class="btn">' + esc(T('Report')) + '</button></div>';
     r.querySelector('button').onclick = () => report(); const adm = D.getElementById('admRow'); adm ? sec.insertBefore(r, adm) : sec.appendChild(r)
   }
   /* ---------- keep everything in place when the page redraws ---------- */
